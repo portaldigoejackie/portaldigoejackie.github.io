@@ -1839,33 +1839,7 @@
                 <span>21h30 — Brasília</span>
               </div>
             </div>
-
-            <div id="countdownArea">
-              <div class="countdown-heading">
-                <i class="bi bi-hourglass-split"></i>
-                CONTAGEM REGRESSIVA
-              </div>
-              <div class="countdown" id="liveCountdown">
-                <div class="countdown-unit">
-                  <span class="countdown-number" id="countDays">00</span>
-                  <span class="countdown-caption">Dias</span>
-                </div>
-                <div class="countdown-unit">
-                  <span class="countdown-number" id="countHours">00</span>
-                  <span class="countdown-caption">Horas</span>
-                </div>
-                <div class="countdown-unit">
-                  <span class="countdown-number" id="countMinutes">00</span>
-                  <span class="countdown-caption">Minutos</span>
-                </div>
-                <div class="countdown-unit">
-                  <span class="countdown-number" id="countSeconds">00</span>
-                  <span class="countdown-caption">Segundos</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="live-status" id="liveStatus">
+<div class="live-status" id="liveStatus">
               <i class="bi bi-info-circle"></i>
               Fique de olho na programação!
             </div>
@@ -2393,80 +2367,6 @@ const LIVE = {
 
   inicio: '2026-11-28T21:30:00-03:00'
 };
-
-
-/* ==========================================
-   CONTAGEM REGRESSIVA
-========================================== */
-
-const countdownElements = {
-  days: document.getElementById('countDays'),
-  hours: document.getElementById('countHours'),
-  minutes: document.getElementById('countMinutes'),
-  seconds: document.getElementById('countSeconds')
-};
-
-const countdownArea = document.getElementById('countdownArea');
-const liveStatus = document.getElementById('liveStatus');
-const liveBadge = document.getElementById('liveBadge');
-
-const liveStart = new Date(LIVE.inicio).getTime();
-
-let countdownTimer = null;
-
-function padNumber(value) {
-  return String(value).padStart(2, '0');
-}
-
-function updateCountdown() {
-
-  const now = Date.now();
-  const difference = liveStart - now;
-
-  if (difference > 0) {
-
-    const days = Math.floor(difference / 86400000);
-    const hours = Math.floor((difference % 86400000) / 3600000);
-    const minutes = Math.floor((difference % 3600000) / 60000);
-    const seconds = Math.floor((difference % 60000) / 1000);
-
-    countdownElements.days.textContent = padNumber(days);
-    countdownElements.hours.textContent = padNumber(hours);
-    countdownElements.minutes.textContent = padNumber(minutes);
-    countdownElements.seconds.textContent = padNumber(seconds);
-
-    liveStatus.innerHTML =
-      '<i class="bi bi-info-circle me-1"></i>' +
-      'A contagem está ativa! Prepare-se para acompanhar a transmissão.';
-
-    return;
-  }
-
-  clearInterval(countdownTimer);
-
-  countdownArea.innerHTML = `
-    <div class="countdown-heading">
-      <i class="bi bi-broadcast me-1"></i>
-      Horário programado da transmissão
-    </div>
-    <div class="live-schedule">
-      <div class="live-schedule-item">
-        <i class="bi bi-play-circle-fill"></i>
-        <span>Chegou a hora! Acesse a transmissão.</span>
-      </div>
-    </div>
-  `;
-
-  liveBadge.innerHTML =
-    '<span class="live-label-dot"></span> HORÁRIO DA TRANSMISSÃO';
-
-  liveStatus.innerHTML =
-    '<i class="bi bi-broadcast me-1"></i>' +
-    'A transmissão está programada para começar. Se o player ainda não iniciou, aguarde a liberação pelo YouTube.';
-}
-
-updateCountdown();
-countdownTimer = setInterval(updateCountdown, 1000);
 
 
 /* ==========================================
