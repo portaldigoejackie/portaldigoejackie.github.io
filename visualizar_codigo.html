@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código-fonte HTML</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 20px;
+    background: #111827;
+    color: #e5e7eb;
+    font-family: monospace;
+}
+header {
+    position: sticky;
+    top: 0;
+    background: #1f2937;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #0b1220;
+    padding: 18px;
+    border-radius: 8px;
+    line-height: 1.5;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+<header>
+<strong>Visualizador de código-fonte</strong><br>
+Arquivo: x.min.html<br>
+Caracteres: 82,440
+</header>
+<pre>&lt;!DOCTYPE html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Digo&amp;Jackie; | O Mundo e Suas Curiosidades&lt;/title&gt;&lt;meta name=&quot;description&quot; content=&quot;Digo&amp;Jackie: histórias surpreendentes, ciência, descobertas, entretenimento, curiosidades e transmissões ao vivo. Explore o mundo com a gente!&quot;&gt;&lt;meta name=&quot;keywords&quot; content=&quot;Digo e Jackie, curiosidades, história, ciência, entretenimento, notícias, arqueologia, cinema, televisão, cultura geek&quot;&gt;&lt;meta name=&quot;author&quot; content=&quot;Digo&amp;Jackie&quot;&gt;&lt;meta name=&quot;robots&quot; content=&quot;index, follow&quot;&gt;&lt;meta name=&quot;theme-color&quot; content=&quot;#071426&quot;&gt;&lt;link rel=&quot;canonical&quot; href=&quot;https://portaldigoejackie.github.io/&quot;&gt;&lt;meta property=&quot;og:type&quot; content=&quot;website&quot;&gt;&lt;meta property=&quot;og:locale&quot; content=&quot;pt_BR&quot;&gt;&lt;meta property=&quot;og:site_name&quot; content=&quot;Digo&amp;Jackie&quot;&gt;&lt;meta property=&quot;og:title&quot; content=&quot;Digo&amp;Jackie | O Mundo e Suas Curiosidades&quot;&gt;&lt;meta property=&quot;og:description&quot; content=&quot;Histórias, ciência, descobertas e curiosidades que merecem ser conhecidas.&quot;&gt;&lt;meta property=&quot;og:url&quot; content=&quot;https://portaldigoejackie.github.io/&quot;&gt;&lt;meta property=&quot;og:image&quot; content=&quot;https://portaldigoejackie.github.io/digo-jackie-play-review.jpg&quot;&gt;&lt;meta property=&quot;og:image:alt&quot; content=&quot;Digo&amp;Jackie - Portal de curiosidades&quot;&gt;&lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot;&gt;&lt;meta name=&quot;twitter:title&quot; content=&quot;Digo&amp;Jackie | O Mundo e Suas Curiosidades&quot;&gt;&lt;meta name=&quot;twitter:description&quot; content=&quot;Histórias, ciência, descobertas e curiosidades.&quot;&gt;&lt;meta name=&quot;twitter:image&quot; content=&quot;https://portaldigoejackie.github.io/digo-jackie-play-review.jpg&quot;&gt;&lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; href=&quot;https://portaldigoejackie.github.io/Logotipo-Digo%26Jackie.png&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://i.ytimg.com&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://www.youtube-nocookie.com&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://idxmzyjvlsjgsmklczkt.supabase.co&quot;&gt;&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css&quot; rel=&quot;stylesheet&quot;&gt;&lt;style&gt;
+    :root {
+      --navy: #071426;
+      --navy-light: #10243e;
+      --blue: #2878ff;
+      --cyan: #36c5f0;
+      --purple: #7559ed;
+      --red: #ed2638;
+      --dark-footer: #20252c;
+      --text: #202938;
+      --muted: #788494;
+      --border: #e8edf3;
+      --surface: #f6f8fb;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: &#x27;Inter&#x27;, sans-serif;
+      background: #fff;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: &#x27;Space Grotesk&#x27;, sans-serif;
+    }
+
+    a { text-decoration: none; }
+
+    /* HEADER */
+
+    .main-header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+
+    .navbar { min-height: 78px; }
+
+    .brand-logo {
+      width: 51px;
+      height: 51px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .brand-name {
+      font-family: &#x27;Space Grotesk&#x27;, sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -.8px;
+    }
+
+    .brand-name span { color: var(--cyan); }
+
+    .navbar .nav-link {
+      color: rgba(255,255,255,.76);
+      font-size: .88rem;
+      font-weight: 600;
+      padding: 10px 13px !important;
+      transition: .2s;
+    }
+
+    .navbar .nav-link:hover { color: white; }
+
+    .navbar-toggler { border-color: rgba(255,255,255,.3); }
+    .navbar-toggler:focus { box-shadow: none; }
+    .navbar-toggler-icon {
+  filter: none;
+  background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 30 30&#x27;%3E%3Cpath stroke=&#x27;%23ff8c00&#x27; stroke-linecap=&#x27;round&#x27; stroke-miterlimit=&#x27;10&#x27; stroke-width=&#x27;2&#x27; d=&#x27;M4 7h22M4 15h22M4 23h22&#x27;/%3E%3C/svg%3E&quot;);
+}
+
+    .btn-play {
+      background: linear-gradient(120deg, #2878ff, #7055ef);
+      border: 0;
+      color: white;
+      border-radius: 10px;
+      padding: 11px 17px;
+      font-weight: 700;
+      font-size: .87rem;
+      transition: .25s;
+    }
+
+    .btn-play:hover {
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 20px rgba(40,120,255,.3);
+    }
+
+    /* HERO */
+
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      background: #0b1a30;
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .hero-background {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(5,15,31,.95) 0%, rgba(5,15,31,.78) 47%, rgba(5,15,31,.12) 100%),
+        url(&#x27;https://portaldigoejackie.github.io/digo-jackie-play-review.jpg&#x27;);
+      background-size: cover;
+      background-position: center;
+      opacity: .95;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 65px 0;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(54,197,240,.13);
+      border: 1px solid rgba(54,197,240,.3);
+      color: #76dcfa;
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.3rem, 5vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      max-width: 680px;
+      margin-top: 22px;
+      letter-spacing: -2px;
+    }
+
+    .hero-content h1 span { color: #50c9f5; }
+
+    .hero-content p {
+      max-width: 550px;
+      color: rgba(255,255,255,.75);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-top: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .btn-hero {
+      padding: 13px 21px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .btn-hero-primary {
+      background: white;
+      color: var(--navy);
+    }
+
+    .btn-hero-primary:hover {
+      background: #eaf4ff;
+      color: var(--navy);
+    }
+
+    .btn-hero-outline {
+      border: 1px solid rgba(255,255,255,.4);
+      color: white;
+    }
+
+    .btn-hero-outline:hover {
+      background: rgba(255,255,255,.12);
+      color: white;
+    }
+
+    /* SEÇÕES */
+
+    .section-block { padding: 65px 0; }
+
+    .section-heading { margin-bottom: 30px; }
+
+    .section-eyebrow {
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin: 0;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: .93rem;
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    /* DESTAQUE ESPECIAL - LIVE */
+
+    .live-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 90% 5%, rgba(117,89,237,.10), transparent 35%),
+        radial-gradient(ellipse at 0% 100%, rgba(40,120,255,.09), transparent 38%),
+        #f4f7fc;
+    }
+
+    .live-card {
+      position: relative;
+      background: #091629;
+      border: 1px solid rgba(75,130,220,.22);
+      border-radius: 24px;
+      overflow: hidden;
+      color: white;
+      box-shadow: 0 22px 65px rgba(12,34,68,.16);
+    }
+
+    .live-card::before {
+      content: &quot;&quot;;
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: rgba(40,120,255,.10);
+      filter: blur(75px);
+      right: -130px;
+      top: -170px;
+      pointer-events: none;
+    }
+
+    .live-card::after {
+      content: &quot;&quot;;
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(117,89,237,.12);
+      filter: blur(70px);
+      left: -120px;
+      bottom: -150px;
+      pointer-events: none;
+    }
+
+    .live-card .row {
+      position: relative;
+      z-index: 1;
+    }
+
+    .live-visual-column {
+      padding: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .live-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .live-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .live-screen:hover img { transform: scale(1.035); }
+
+    .live-screen-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.6), transparent 60%);
+      pointer-events: none;
+    }
+
+    .live-screen-button {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .live-play-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.96);
+      color: #e62117;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 6px;
+      font-size: 2.6rem;
+      box-shadow: 0 8px 35px rgba(0,0,0,.4);
+      transition: .25s;
+    }
+
+    .live-screen-button:hover .live-play-icon {
+      transform: scale(1.13);
+      box-shadow: 0 0 0 12px rgba(255,255,255,.14), 0 8px 35px rgba(0,0,0,.4);
+    }
+
+    .live-screen-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: -5px;
+    }
+
+    .live-screen-label {
+      position: absolute;
+      left: 15px;
+      bottom: 13px;
+      z-index: 3;
+      color: white;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .live-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: none;
+      background: #000;
+    }
+
+    .live-screen.playing .live-player { display: block; }
+    .live-screen.playing #liveThumbnail,
+    .live-screen.playing .live-screen-overlay,
+    .live-screen.playing .live-screen-button,
+    .live-screen.playing .live-screen-label { display: none; }
+
+    .live-info {
+      padding: 34px 35px 34px 12px;
+    }
+
+    .live-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(237,38,56,.13);
+      border: 1px solid rgba(237,38,56,.32);
+      color: #ff7782;
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: 1.1px;
+      border-radius: 30px;
+      padding: 8px 13px;
+    }
+
+    .live-label-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff3349;
+      box-shadow: 0 0 0 4px rgba(255,51,73,.14);
+      animation: livePulse 1.5s infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(255,51,73,.14); }
+      50% { box-shadow: 0 0 0 8px rgba(255,51,73,.03); }
+    }
+
+    .live-title {
+      font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -.8px;
+      margin: 19px 0 12px;
+      color: white;
+    }
+
+    .live-description {
+      color: rgba(255,255,255,.68);
+      font-size: .88rem;
+      line-height: 1.8;
+      margin-bottom: 19px;
+    }
+
+    .live-schedule {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 12px;
+      background: rgba(255,255,255,.045);
+      margin-bottom: 18px;
+    }
+
+    .live-schedule-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(255,255,255,.8);
+      font-size: .79rem;
+      font-weight: 600;
+    }
+
+    .live-schedule-item i {
+      color: #55c8f3;
+      font-size: 1.05rem;
+    }
+
+    .countdown-heading {
+      color: #a9b9d1;
+      font-size: .69rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 17px;
+    }
+
+    .countdown-unit {
+      text-align: center;
+      padding: 12px 5px 10px;
+      background: linear-gradient(145deg, rgba(40,120,255,.17), rgba(117,89,237,.14));
+      border: 1px solid rgba(91,142,242,.23);
+      border-radius: 11px;
+      min-width: 0;
+    }
+
+    .countdown-number {
+      display: block;
+      color: white;
+      font-family: &#x27;Space Grotesk&#x27;, sans-serif;
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-caption {
+      display: block;
+      color: #9fb0c9;
+      font-size: .61rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-top: 7px;
+    }
+
+    .live-status {
+      color: #8da0ba;
+      font-size: .78rem;
+      line-height: 1.6;
+      min-height: 25px;
+      margin-bottom: 17px;
+    }
+
+    .live-status i { color: #53cbf4; }
+
+    .live-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-live {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 19px;
+      background: #e62117;
+      color: white;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: .84rem;
+      border: 0;
+      transition: .2s;
+    }
+
+    .btn-live:hover {
+      color: white;
+      background: #c91d15;
+      transform: translateY(-2px);
+    }
+
+    .btn-live-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 17px;
+      border: 1px solid rgba(255,255,255,.24);
+      color: white;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: .84rem;
+      background: rgba(255,255,255,.06);
+      transition: .2s;
+    }
+
+    .btn-live-secondary:hover {
+      color: white;
+      background: rgba(255,255,255,.14);
+      border-color: rgba(255,255,255,.45);
+    }
+
+    .live-footnote {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: #8294ad;
+      font-size: .7rem;
+    }
+
+    .live-footnote i { color: #53cbf4; }
+
+    /* NEWS FILTERS */
+
+    .news-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .filter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 1px solid #e1e7ef;
+      color: #637084;
+      border-radius: 30px;
+      padding: 9px 15px;
+      font-size: .8rem;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    .search-box {
+      position: relative;
+      width: min(100%, 270px);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8995a5;
+    }
+
+    .search-box input {
+      border: 1px solid #e1e7ef;
+      border-radius: 30px;
+      padding: 10px 15px 10px 38px;
+      width: 100%;
+      outline: none;
+      font-size: .82rem;
+    }
+
+    .search-box input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(40,120,255,.08);
+    }
+
+    /* NEWS CARDS */
+
+    .news-card {
+      height: 100%;
+      background: white;
+      border: 1px solid #e9edf3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: .25s;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(20,40,70,.09);
+      border-color: #d9e5f6;
+    }
+
+    .news-image-wrap {
+      height: 205px;
+      overflow: hidden;
+      background: #e8edf4;
+      position: relative;
+    }
+
+    .news-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .news-card:hover .news-image { transform: scale(1.05); }
+
+    .news-category {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: white;
+      font-size: .68rem;
+      font-weight: 800;
+      background: var(--blue);
+      box-shadow: 0 3px 10px rgba(0,0,0,.12);
+    }
+
+    .news-category.history { background: #98632d; }
+    .news-category.science { background: #176dbe; }
+    .news-category.entertainment { background: #8151d9; }
+    .news-category.curiosities { background: #16866b; }
+
+    .news-content {
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .72rem;
+      color: #8b96a5;
+      margin-bottom: 11px;
+    }
+
+    .news-title {
+      font-size: 1.12rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: #1c293a;
+      margin-bottom: 10px;
+    }
+
+    .news-description {
+      color: #758194;
+      font-size: .83rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-read {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: .8rem;
+    }
+
+    .news-read i { transition: transform .2s; }
+    .news-card:hover .news-read i { transform: translateX(5px); }
+
+    .no-results {
+      text-align: center;
+      padding: 55px 15px;
+      color: var(--muted);
+    }
+
+    /* CURIOSITY BANNER */
+
+    .curiosity-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #0b1d37, #172f53);
+      border-radius: 22px;
+      color: white;
+      padding: 36px;
+    }
+
+    .curiosity-banner::after {
+      content: &#x27;&#x27;;
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+      right: -70px;
+      top: -110px;
+      box-shadow: 0 0 0 30px rgba(255,255,255,.025),
+                  0 0 0 60px rgba(255,255,255,.02);
+    }
+
+    .curiosity-banner h3 {
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .curiosity-banner p {
+      color: rgba(255,255,255,.7);
+      line-height: 1.8;
+      max-width: 650px;
+      font-size: .9rem;
+    }
+
+    .curiosity-icon {
+      font-size: 3.5rem;
+      color: #5acaf4;
+    }
+
+    /* FOOTER */
+
+    .main-footer {
+      background: var(--dark-footer);
+      color: white;
+      padding: 55px 0 0;
+    }
+
+    .footer-logo {
+      width: 53px;
+      height: 53px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .footer-description {
+      color: #aeb7c3;
+      font-size: .84rem;
+      line-height: 1.8;
+      max-width: 340px;
+    }
+
+    .footer-title {
+      font-family: &#x27;Space Grotesk&#x27;, sans-serif;
+      font-size: .96rem;
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li { margin-bottom: 12px; }
+
+    .footer-links a {
+      color: #aeb7c3;
+      font-size: .83rem;
+      transition: .2s;
+    }
+
+    .footer-links a:hover { color: #57c9f4; }
+
+    .social-links {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      width: 39px;
+      height: 39px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.05rem;
+      transition: .2s;
+    }
+
+    .social-links a:hover {
+      background: var(--blue);
+      transform: translateY(-3px);
+    }
+
+    /* FORMULÁRIO DE CONTATO */
+
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      margin-top: 48px;
+      padding: 36px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(54,197,240,.12), transparent 35%),
+        linear-gradient(135deg, #101e31, #17283e);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .contact-heading {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 25px;
+    }
+
+    .contact-heading .section-eyebrow {
+      color: #55c9f2;
+    }
+
+    .contact-heading h3 {
+      color: white;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -.7px;
+      margin-bottom: 10px;
+    }
+
+    .contact-heading p {
+      color: #aebdce;
+      font-size: .88rem;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0;
+    }
+
+    .contact-form {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-form label {
+      display: block;
+      color: #e1eaf5;
+      font-size: .8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-form .form-control {
+      min-height: 48px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 10px;
+      color: white;
+      font-family: &#x27;Inter&#x27;, sans-serif;
+      font-size: .88rem;
+      padding: 12px 14px;
+      transition: .2s;
+    }
+
+    .contact-form .form-control::placeholder {
+      color: #8797aa;
+      opacity: 1;
+    }
+
+    .contact-form .form-control:focus {
+      background: rgba(255,255,255,.09);
+      border-color: #42bff0;
+      box-shadow: 0 0 0 3px rgba(54,197,240,.12);
+      color: white;
+    }
+
+    .contact-form textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form .form-control:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .contact-counter {
+      display: flex;
+      justify-content: flex-end;
+      color: #94a6ba;
+      font-size: .7rem;
+      margin-top: 7px;
+    }
+
+    .contact-counter.limit {
+      color: #ff9c9c;
+    }
+
+    .contact-help {
+      color: #8fa1b6;
+      font-size: .72rem;
+      margin-top: 7px;
+      line-height: 1.6;
+    }
+
+    .contact-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 23px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(120deg, #2878ff, #7055ef);
+      color: white;
+      font-weight: 800;
+      font-size: .86rem;
+      transition: .25s;
+    }
+
+    .contact-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(40,120,255,.28);
+    }
+
+    .contact-submit:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .contact-feedback {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: .83rem;
+      line-height: 1.6;
+    }
+
+    .contact-feedback.success {
+      display: block;
+      background: rgba(25,135,84,.15);
+      border: 1px solid rgba(68,190,130,.3);
+      color: #8be0b4;
+    }
+
+    .contact-feedback.error {
+      display: block;
+      background: rgba(220,53,69,.13);
+      border: 1px solid rgba(220,53,69,.3);
+      color: #ffaaaa;
+    }
+
+    .contact-feedback i {
+      margin-right: 7px;
+    }
+
+    .contact-privacy {
+      color: #8799ad;
+      font-size: .72rem;
+      line-height: 1.6;
+      margin-top: 17px;
+    }
+
+    .contact-privacy i {
+      color: #57c9f4;
+      margin-right: 5px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.09);
+      margin-top: 40px;
+      padding: 20px 0;
+      color: #8995a3;
+      font-size: .76rem;
+    }
+
+    /* MODAL NOTÍCIAS */
+
+    .modal-content {
+      border: 0;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      border-bottom: 1px solid #edf0f5;
+      padding: 19px 23px;
+    }
+
+    .modal-body { padding: 23px; }
+
+    .modal-news-image {
+      width: 100%;
+      max-height: 310px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .modal-news-category {
+      display: inline-block;
+      background: #edf4ff;
+      color: #2878ff;
+      font-size: .73rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .modal-news-text {
+      color: #657386;
+      line-height: 1.85;
+      font-size: .92rem;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 17px;
+      background: var(--navy);
+      color: white;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+
+    .source-link:hover {
+      color: white;
+      background: #17345a;
+    }
+
+    /* VOLTAR AO TOPO */
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 43px;
+      height: 43px;
+      background: var(--navy);
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1020;
+      box-shadow: 0 5px 18px rgba(0,0,0,.2);
+    }
+
+    .back-top.show { display: flex; }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 991px) {
+      .navbar-collapse { padding: 15px 0 20px; }
+      .hero-section { min-height: 360px; }
+      .hero-background { background-position: 65% center; }
+
+      .live-info {
+        padding: 15px 25px 28px;
+      }
+
+      .live-visual-column { padding: 22px 22px 12px; }
+    }
+
+    @media (max-width: 767px) {
+      .section-block { padding: 45px 0; }
+
+      .hero-content {
+        padding-top: 55px;
+        padding-bottom: 55px;
+      }
+
+      .hero-background {
+        background-image:
+          linear-gradient(90deg, rgba(5,15,31,.91), rgba(5,15,31,.69)),
+          url(&#x27;https://portaldigoejackie.github.io/digo-jackie-play-review.jpg&#x27;);
+        background-position: center;
+      }
+
+      .hero-content h1 { letter-spacing: -1.3px; }
+
+      .live-visual-column { padding: 15px 15px 10px; }
+      .live-info { padding: 16px 20px 24px; }
+
+      .live-title { font-size: 1.65rem; }
+
+      .live-play-icon {
+        width: 66px;
+        height: 66px;
+        font-size: 2.1rem;
+      }
+
+      .countdown { gap: 6px; }
+
+      .countdown-unit { padding: 12px 3px 9px; }
+
+      .countdown-number { font-size: 1.55rem; }
+      .countdown-caption { font-size: .55rem; }
+
+      .live-actions .btn-live,
+      .live-actions .btn-live-secondary {
+        flex: 1 1 100%;
+      }
+
+      .news-image-wrap { height: 195px; }
+
+      .news-toolbar { align-items: stretch; }
+      .search-box { width: 100%; }
+
+      .curiosity-banner { padding: 26px; }
+
+      .contact-section {
+        margin-top: 35px;
+        padding: 24px 19px;
+        border-radius: 17px;
+      }
+
+      .contact-submit {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-name { font-size: 1.15rem; }
+      .brand-logo { width: 43px; height: 43px; }
+      .live-schedule { gap: 10px; }
+      .live-schedule-item { font-size: .72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  &lt;/style&gt;&lt;script type=&quot;application/ld+json&quot;&gt;
+  {
+    &quot;@context&quot;: &quot;https://schema.org&quot;,
+    &quot;@type&quot;: &quot;WebSite&quot;,
+    &quot;name&quot;: &quot;Digo&amp;Jackie&quot;,
+    &quot;alternateName&quot;: &quot;Digo e Jackie&quot;,
+    &quot;url&quot;: &quot;https://portaldigoejackie.github.io/&quot;,
+    &quot;description&quot;: &quot;Portal de curiosidades, história, ciência, entretenimento e descobertas.&quot;,
+    &quot;publisher&quot;: {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;name&quot;: &quot;Digo&amp;Jackie&quot;,
+      &quot;url&quot;: &quot;https://portaldigoejackie.github.io/&quot;,
+      &quot;logo&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://portaldigoejackie.github.io/Logotipo-Digo%26Jackie.png&quot;
+      },
+      &quot;sameAs&quot;: [
+        &quot;https://www.facebook.com/digoejackie&quot;,
+        &quot;https://www.instagram.com/digoejackie&quot;,
+        &quot;https://www.youtube.com/@digoejackie&quot;,
+        &quot;https://x.com/digoejackie&quot;
+      ]
+    }
+  }
+  &lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;header class=&quot;main-header&quot;&gt;&lt;nav class=&quot;navbar navbar-expand-lg navbar-dark container&quot;&gt;&lt;a class=&quot;navbar-brand d-flex align-items-center gap-2&quot; href=&quot;#inicio&quot; aria-label=&quot;Digo e Jackie - início&quot;&gt;&lt;img src=&quot;https://portaldigoejackie.github.io/Logotipo-Digo%26Jackie.png&quot; alt=&quot;Logotipo Digo e Jackie&quot; class=&quot;brand-logo&quot; width=&quot;51&quot; height=&quot;51&quot;&gt;&lt;span class=&quot;brand-name&quot;&gt;Digo&lt;span&gt;&amp;&lt;/span&gt;Jackie&lt;/span&gt;&lt;/a&gt;&lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#mainNavbar&quot; aria-controls=&quot;mainNavbar&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Abrir menu&quot;&gt;&lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;mainNavbar&quot;&gt;&lt;ul class=&quot;navbar-nav ms-auto align-items-lg-center&quot;&gt;&lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;#inicio&quot;&gt;Início&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;#live&quot;&gt;Ao vivo&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;#noticias&quot;&gt;Notícias&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;#curiosidades&quot;&gt;Curiosidades&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;#contato&quot;&gt;Contato&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;nav-item ms-lg-3 mt-3 mt-lg-0&quot;&gt;&lt;a class=&quot;btn btn-play&quot; href=&quot;https://portaldigoejackie.github.io/digo-jackie-play.html&quot;&gt;&lt;i class=&quot;bi bi-play-circle-fill me-1&quot;&gt;&lt;/i&gt;
+            Digo&amp;Jackie; Play
+          &lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/nav&gt;&lt;/header&gt;&lt;section class=&quot;hero-section&quot; id=&quot;inicio&quot;&gt;&lt;div class=&quot;hero-background&quot;&gt;&lt;/div&gt;&lt;div class=&quot;container hero-content&quot;&gt;&lt;span class=&quot;hero-tag&quot;&gt;&lt;i class=&quot;bi bi-stars&quot;&gt;&lt;/i&gt;
+      Conhecimento sem fronteiras
+    &lt;/span&gt;&lt;h1&gt;
+      O mundo é cheio de histórias.
+      &lt;span&gt;Vamos descobrir?&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;
+      Ciência, história, mistérios, entretenimento e curiosidades.
+      Informação interessante para quem nunca se contenta em saber pouco.
+    &lt;/p&gt;&lt;div class=&quot;hero-actions&quot;&gt;&lt;a href=&quot;#noticias&quot; class=&quot;btn btn-hero btn-hero-primary&quot;&gt;&lt;i class=&quot;bi bi-compass me-1&quot;&gt;&lt;/i&gt;
+        Explorar novidades
+      &lt;/a&gt;&lt;a href=&quot;https://portaldigoejackie.github.io/digo-jackie-play.html&quot; class=&quot;btn btn-hero btn-hero-outline&quot;&gt;&lt;i class=&quot;bi bi-play-btn me-1&quot;&gt;&lt;/i&gt;
+        Conhecer o Play
+      &lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;main class=&quot;dj-main&quot;&gt;&lt;style&gt;
+.dj-main{
+ --dj-blue:#092b59;--dj-blue2:#10549a;--dj-blue3:#1877c9;
+ --dj-orange:#ff842e;--dj-orange2:#ffad58;
+ --dj-white:#fff;--dj-ink:#172d49;--dj-muted:#718096;
+ --dj-line:#e7edf5;--dj-soft:#f4f8fd;
+ color:var(--dj-ink);background:#fff;
+ font-family:&#x27;Inter&#x27;,sans-serif;overflow:hidden;
+}
+.dj-main *{box-sizing:border-box}
+.dj-main a{text-decoration:none}
+.dj-main .container{position:relative;z-index:2}
+.dj-main .section-block{padding:88px 0}
+.dj-main .section-heading{margin-bottom:38px}
+.dj-main .section-eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ color:#e66d1d;background:#fff0e4;border:1px solid #ffdfc6;
+ border-radius:30px;padding:8px 15px;font-size:.72rem;
+ font-weight:800;letter-spacing:1.3px;text-transform:uppercase;
+ margin-bottom:16px;
+}
+.dj-main .section-title{
+ color:var(--dj-ink);font-size:clamp(1.9rem,3.5vw,2.8rem);
+ font-weight:800;letter-spacing:-1.5px;line-height:1.12;
+}
+.dj-main .section-description{
+ color:var(--dj-muted);line-height:1.85;font-size:.96rem;max-width:680px;
+}
+
+/* HERO — PRESERVADA */
+.dj-main .hero-section{
+ min-height:530px;position:relative;display:flex;align-items:center;
+ background:
+ radial-gradient(circle at 80% 25%,rgba(255,132,46,.17),transparent 25%),
+ linear-gradient(115deg,#f5f9ff 0%,#fff 55%,#fff2e8 100%);
+}
+.dj-main .hero-background{
+ position:absolute;inset:0 0 0 auto;width:58%;
+ background:
+ linear-gradient(90deg,#f5f9ff 0%,rgba(245,249,255,.65) 23%,rgba(245,249,255,.04) 100%),
+ url(&#x27;https://portaldigoejackie.github.io/digo-jackie-play-review.jpg&#x27;) center/cover;
+ opacity:.9;mask-image:linear-gradient(90deg,transparent,#000 35%);
+}
+.dj-main .hero-content{padding:95px 12px;max-width:1140px}
+.dj-main .hero-tag{
+ display:inline-flex;align-items:center;gap:9px;background:#fff;
+ color:#d9671d;border:1px solid #ffdbbd;padding:10px 16px;
+ border-radius:30px;font-size:.76rem;font-weight:800;letter-spacing:1px;
+ box-shadow:0 8px 25px rgba(35,70,110,.07);
+}
+.dj-main .hero-content h1{
+ color:#102e55;max-width:700px;font-size:clamp(2.7rem,5.4vw,4.7rem);
+ font-weight:800;letter-spacing:-2.8px;line-height:1.03;margin:25px 0 20px;
+}
+.dj-main .hero-content h1 span{display:block;color:var(--dj-orange)}
+.dj-main .hero-content p{
+ max-width:560px;color:#61748b;font-size:1.02rem;line-height:1.9;
+}
+.dj-main .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.dj-main .btn-hero{
+ display:inline-flex;justify-content:center;align-items:center;gap:9px;
+ padding:14px 22px;border-radius:12px;font-size:.9rem;font-weight:800;
+ transition:.25s;
+}
+.dj-main .btn-hero:hover{transform:translateY(-4px)}
+.dj-main .btn-hero-primary{
+ background:linear-gradient(120deg,#ff842e,#ffad58);color:#fff;
+ box-shadow:0 9px 22px rgba(255,132,46,.23);
+}
+.dj-main .btn-hero-primary:hover{color:#fff;box-shadow:0 14px 28px rgba(255,132,46,.32)}
+.dj-main .btn-hero-outline{color:#164475;background:#fff;border:1px solid #dce7f4}
+.dj-main .btn-hero-outline:hover{background:#edf5ff;color:#164475}
+.dj-main .hero-highlights{display:flex;flex-wrap:wrap;gap:23px;margin-top:38px}
+.dj-main .hero-highlights div{
+ display:flex;align-items:center;gap:8px;color:#60748d;
+ font-size:.8rem;font-weight:700;
+}
+.dj-main .hero-highlights i{color:var(--dj-orange);font-size:1.1rem}
+.dj-main .hero-decoration{position:absolute;border:1px solid rgba(255,132,46,.2);border-radius:50%;pointer-events:none}
+.dj-main .hero-decoration-one{
+ width:260px;height:260px;right:7%;top:8%;
+ box-shadow:0 0 0 25px rgba(255,132,46,.035),0 0 0 55px rgba(255,132,46,.025);
+}
+.dj-main .hero-decoration-two{
+ width:95px;height:95px;right:35%;bottom:7%;background:rgba(255,132,46,.07);
+}
+
+/* TRANSMISSÃO AO VIVO */
+.dj-main .live-section{
+ position:relative;background:#f3f7fc;overflow:hidden;
+}
+.dj-main .live-section:before{
+ content:&quot;&quot;;position:absolute;width:450px;height:450px;border-radius:50%;
+ background:rgba(255,132,46,.07);top:-220px;right:-130px;
+}
+.dj-main .live-section:after{
+ content:&quot;&quot;;position:absolute;width:350px;height:350px;border-radius:50%;
+ border:1px solid rgba(16,84,154,.09);bottom:-190px;left:-120px;
+}
+.dj-main .live-card{
+ position:relative;overflow:hidden;color:#fff;border-radius:28px;
+ background:
+ radial-gradient(circle at 90% 5%,rgba(255,132,46,.22),transparent 27%),
+ radial-gradient(circle at 5% 100%,rgba(24,119,201,.4),transparent 35%),
+ linear-gradient(125deg,#082650 0%,#0b3c76 52%,#10599c 100%);
+ border:1px solid rgba(255,255,255,.15);
+ box-shadow:0 25px 65px rgba(8,43,89,.24);
+}
+.dj-main .live-card:before{
+ content:&quot;&quot;;position:absolute;width:370px;height:370px;
+ border:1px solid rgba(255,255,255,.09);border-radius:50%;
+ right:-110px;top:-210px;
+ box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02);
+ pointer-events:none;
+}
+.dj-main .live-card:after{
+ content:&quot;&quot;;position:absolute;width:7px;height:120px;
+ background:var(--dj-orange);left:0;top:50px;border-radius:0 8px 8px 0;
+}
+.dj-main .live-card&gt;.row{position:relative;z-index:1}
+.dj-main .live-visual-column{padding:30px;display:flex;align-items:center}
+.dj-main .live-screen{
+ position:relative;width:100%;aspect-ratio:16/9;background:#06172c;
+ border:1px solid rgba(255,255,255,.22);border-radius:19px;
+ overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3);
+}
+.dj-main .live-screen img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ display:block;transition:transform .5s;
+}
+.dj-main .live-screen:hover img{transform:scale(1.035)}
+.dj-main .live-screen-overlay{
+ position:absolute;inset:0;
+ background:linear-gradient(0deg,rgba(3,17,35,.75),transparent 65%);
+ pointer-events:none;
+}
+.dj-main .live-screen-button{
+ position:absolute;inset:0;width:100%;height:100%;
+ display:flex;align-items:center;justify-content:center;
+ border:0;background:transparent;cursor:pointer;z-index:2;
+}
+.dj-main .live-play-icon{
+ display:flex;justify-content:center;align-items:center;
+ width:78px;height:78px;padding-left:5px;border-radius:50%;
+ background:linear-gradient(135deg,#fff,#ffe9d8);color:#ed6322;
+ font-size:2.8rem;box-shadow:0 0 0 12px rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.25);
+ transition:.25s;
+}
+.dj-main .live-screen-button:hover .live-play-icon{transform:scale(1.13)}
+.dj-main .live-screen-label{
+ position:absolute;left:17px;bottom:15px;color:#fff;
+ font-size:.72rem;font-weight:800;letter-spacing:1px;z-index:3;
+}
+.dj-main .live-screen-label i{color:var(--dj-orange)}
+.dj-main .live-player{
+ position:absolute;inset:0;width:100%;height:100%;
+ border:0;display:none;background:#000;
+}
+.dj-main .live-screen.playing .live-player{display:block}
+.dj-main .live-screen.playing #liveThumbnail,
+.dj-main .live-screen.playing .live-screen-overlay,
+.dj-main .live-screen.playing .live-screen-button,
+.dj-main .live-screen.playing .live-screen-label{display:none}
+.dj-main .live-info{padding:42px 38px 38px 12px}
+.dj-main .live-label{
+ display:inline-flex;align-items:center;gap:9px;color:#ffb17c;
+ background:rgba(255,132,46,.13);border:1px solid rgba(255,155,88,.35);
+ border-radius:30px;padding:9px 14px;font-size:.69rem;
+ font-weight:900;letter-spacing:1px;
+}
+.dj-main .live-label-dot{
+ width:8px;height:8px;border-radius:50%;background:#ff843e;
+ box-shadow:0 0 0 5px rgba(255,132,46,.15);animation:djPulse 1.5s infinite;
+}
+@keyframes djPulse{50%{box-shadow:0 0 0 9px rgba(255,132,46,.03)}}
+.dj-main .live-title{
+ color:#fff;font-size:clamp(1.65rem,2.7vw,2.35rem);
+ font-weight:800;line-height:1.16;letter-spacing:-.9px;margin:22px 0 13px;
+}
+.dj-main .live-description{color:rgba(255,255,255,.73);line-height:1.8;font-size:.89rem;margin-bottom:21px}
+.dj-main .live-schedule{
+ display:flex;flex-wrap:wrap;gap:13px;padding:15px;
+ background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+ border-radius:14px;margin-bottom:20px;
+}
+.dj-main .live-schedule-item{display:flex;align-items:center;gap:9px;color:#e3edf9;font-size:.79rem;font-weight:600}
+.dj-main .live-schedule-item i{color:var(--dj-orange);font-size:1.1rem}
+.dj-main .countdown-heading{color:#ffb17c;font-size:.69rem;font-weight:900;letter-spacing:1.5px;margin-bottom:11px}
+.dj-main .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:18px}
+.dj-main .countdown-unit{
+ text-align:center;padding:14px 4px 12px;
+ background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055));
+ border:1px solid rgba(255,255,255,.15);border-radius:13px;
+}
+.dj-main .countdown-number{
+ display:block;color:#fff;font-size:clamp(1.45rem,2.4vw,2rem);
+ font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+}
+.dj-main .countdown-caption{
+ display:block;color:#b7cde4;font-size:.6rem;font-weight:800;
+ letter-spacing:1px;text-transform:uppercase;margin-top:8px;
+}
+.dj-main .live-status{color:#c0d1e4;font-size:.78rem;min-height:24px;margin-bottom:17px}
+.dj-main .live-status i{color:var(--dj-orange)}
+.dj-main .live-actions{display:flex;flex-wrap:wrap;gap:10px}
+.dj-main .btn-live,.dj-main .btn-live-secondary{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ padding:13px 18px;border-radius:11px;font-size:.83rem;font-weight:900;
+ transition:.25s;
+}
+.dj-main .btn-live{
+ border:0;background:linear-gradient(120deg,#ff842e,#ffad58);color:#fff;
+}
+.dj-main .btn-live:hover{
+ color:#fff;transform:translateY(-3px);
+ box-shadow:0 9px 22px rgba(255,132,46,.25);
+}
+.dj-main .btn-live-secondary{
+ color:#fff;background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,255,255,.23);
+}
+.dj-main .btn-live-secondary:hover{color:#fff;background:rgba(255,255,255,.16)}
+.dj-main .live-footnote{display:flex;align-items:center;gap:8px;color:#a9bfd8;font-size:.72rem;margin-top:19px}
+.dj-main .live-footnote i{color:var(--dj-orange)}
+
+/* NOTÍCIAS */
+.dj-main .news-section{
+ background:radial-gradient(circle at 0% 30%,rgba(24,119,201,.045),transparent 25%),#fff;
+}
+.dj-main .news-section .section-heading{max-width:760px}
+.dj-main .news-toolbar{
+ display:flex;flex-wrap:wrap;justify-content:space-between;
+ align-items:center;gap:16px;padding:17px;background:#f5f8fc;
+ border:1px solid #e8eef6;border-radius:18px;margin-bottom:28px;
+}
+.dj-main .filter-list{display:flex;flex-wrap:wrap;gap:8px}
+.dj-main .filter-btn{
+ padding:10px 16px;background:#fff;border:1px solid #e1e8f1;
+ border-radius:30px;color:#60748b;font-size:.78rem;font-weight:800;
+ transition:.2s;cursor:pointer;
+}
+.dj-main .filter-btn:hover,.dj-main .filter-btn.active{
+ color:#fff;background:linear-gradient(120deg,#0c3c73,#176bb2);
+ border-color:#176bb2;box-shadow:0 5px 14px rgba(16,84,154,.16);
+}
+.dj-main .search-box{position:relative;width:min(100%,280px)}
+.dj-main .search-box i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#8b9bb0}
+.dj-main .search-box input{
+ width:100%;min-height:43px;padding:10px 15px 10px 40px;
+ border:1px solid #dfe7f0;border-radius:30px;background:#fff;outline:none;font-size:.82rem;
+}
+.dj-main .search-box input:focus{border-color:var(--dj-orange);box-shadow:0 0 0 4px rgba(255,132,46,.1)}
+.dj-main #newsGrid&gt;[class*=&quot;col-&quot;]{display:flex}
+.dj-main .news-card{
+ position:relative;display:flex;flex-direction:column;width:100%;height:100%;
+ overflow:hidden;background:#fff;border:1px solid #e6edf5;border-radius:20px;
+ box-shadow:0 7px 24px rgba(20,50,85,.055);
+ transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.dj-main .news-card:before{
+ content:&quot;&quot;;position:absolute;top:0;left:0;right:0;height:4px;
+ background:linear-gradient(90deg,#ff842e,#ffb36b,#1877c9);z-index:2;
+}
+.dj-main .news-card:hover{
+ transform:translateY(-8px);border-color:#ffc99f;
+ box-shadow:0 20px 40px rgba(20,50,85,.13);
+}
+.dj-main .news-image-wrap{position:relative;height:220px;overflow:hidden;background:#eaf0f7}
+.dj-main .news-image{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dj-main .news-card:hover .news-image{transform:scale(1.07)}
+.dj-main .news-category{
+ position:absolute;top:15px;left:15px;padding:7px 12px;color:#fff;
+ background:#176bb2;border-radius:7px;font-size:.68rem;font-weight:900;
+ box-shadow:0 4px 13px rgba(0,0,0,.17);
+}
+.dj-main .news-category.history{background:#b66a2c}
+.dj-main .news-category.science{background:#176bb2}
+.dj-main .news-category.entertainment{background:#7854c9}
+.dj-main .news-category.curiosities{background:#16866b}
+.dj-main .news-content{display:flex;flex-direction:column;flex:1;padding:21px}
+.dj-main .news-meta{display:flex;align-items:center;gap:7px;color:#91a0b2;font-size:.72rem;margin-bottom:12px}
+.dj-main .news-title{color:#193653;font-size:1.14rem;font-weight:800;line-height:1.4;margin-bottom:10px}
+.dj-main .news-description{color:#718096;font-size:.84rem;line-height:1.8;margin-bottom:18px}
+.dj-main .news-read{
+ display:flex;justify-content:space-between;align-items:center;margin-top:auto;
+ padding-top:13px;border-top:1px solid #edf1f6;color:#e56d20;font-size:.8rem;font-weight:900;
+}
+.dj-main .news-read i{transition:transform .2s}
+.dj-main .news-card:hover .news-read i{transform:translateX(5px)}
+.dj-main .no-results{text-align:center;padding:55px 15px;color:#718096;background:#f5f8fc;border-radius:20px}
+.dj-main .no-results&gt;i{font-size:2rem;color:var(--dj-orange)}
+.dj-main .no-results h3{margin-top:13px;color:#193653}
+
+/* CURIOSIDADES */
+.dj-main .curiosity-section{background:linear-gradient(180deg,#fff 0%,#f4f8fd 100%)}
+.dj-main .curiosity-banner{
+ position:relative;overflow:hidden;padding:48px;border-radius:26px;color:#fff;
+ background:
+ radial-gradient(circle at 90% 10%,rgba(255,132,46,.3),transparent 24%),
+ linear-gradient(120deg,#082650,#104d88 65%,#176bb2);
+ box-shadow:0 20px 45px rgba(8,43,89,.15);
+}
+.dj-main .curiosity-banner:before{
+ content:&quot;&quot;;position:absolute;width:300px;height:300px;
+ border:1px solid rgba(255,255,255,.12);border-radius:50%;
+ right:-90px;top:-170px;
+ box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02);
+}
+.dj-main .curiosity-banner .section-eyebrow{
+ color:#ffb57f;background:rgba(255,132,46,.12);border-color:rgba(255,160,95,.3);
+}
+.dj-main .curiosity-banner h3{
+ color:#fff;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;
+ line-height:1.2;letter-spacing:-1px;max-width:650px;
+}
+.dj-main .curiosity-banner p{color:#d0e0f1;line-height:1.9;max-width:650px}
+.dj-main .curiosity-icon{color:#ff9a4c;font-size:5.2rem;filter:drop-shadow(0 10px 15px rgba(0,0,0,.2))}
+.dj-main .curiosity-caption{display:block;color:#d4e3f3;font-size:.72rem;font-weight:800;letter-spacing:1px;margin-top:12px}
+.dj-main .btn-curiosity{
+ display:inline-flex;align-items:center;gap:10px;padding:12px 19px;
+ color:#fff;background:linear-gradient(120deg,#ff842e,#ffad58);
+ border-radius:10px;font-size:.83rem;font-weight:900;transition:.25s;
+}
+.dj-main .btn-curiosity:hover{color:#fff;transform:translateY(-3px);box-shadow:0 10px 20px rgba(255,132,46,.25)}
+
+/* DIGO&amp;JACKIE PLAY */
+.dj-main .play-promo-section{background:#fff}
+.dj-main .play-promo{
+ position:relative;overflow:hidden;margin:0;padding:38px;border-radius:27px;
+ background:
+ radial-gradient(circle at 100% 0%,rgba(255,132,46,.13),transparent 28%),
+ linear-gradient(120deg,#f1f6fc,#fff 60%,#fff3e8);
+ border:1px solid #e7edf5;box-shadow:0 16px 42px rgba(20,50,85,.07);
+}
+.dj-main .play-promo-content{padding:15px}
+.dj-main .play-promo .section-title{color:#12375f}
+.dj-main .play-promo .section-description{margin-left:0}
+.dj-main .play-promo-visual&gt;a{
+ position:relative;display:block;overflow:hidden;border-radius:20px;
+ box-shadow:0 17px 38px rgba(20,50,85,.17);
+}
+.dj-main .play-promo-visual img{display:block;width:100%;border-radius:20px;transition:transform .5s}
+.dj-main .play-promo-visual&gt;a:hover img{transform:scale(1.045)}
+.dj-main .play-image-overlay{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ background:rgba(5,31,65,.12);color:#fff;font-size:4rem;opacity:0;transition:.25s;
+}
+.dj-main .play-promo-visual&gt;a:hover .play-image-overlay{opacity:1}
+.dj-main .btn-play{
+ display:inline-flex;align-items:center;gap:10px;padding:14px 20px;color:#fff;
+ background:linear-gradient(120deg,#ff842e,#f5a34e);border:0;border-radius:11px;
+ font-size:.85rem;font-weight:900;box-shadow:0 8px 20px rgba(255,132,46,.2);
+ transition:.25s;
+}
+.dj-main .btn-play:hover{color:#fff;transform:translateY(-3px);box-shadow:0 13px 25px rgba(255,132,46,.3)}
+
+/* RESPONSIVIDADE */
+@media(max-width:991px){
+ .dj-main .hero-section{min-height:460px}
+ .dj-main .hero-background{width:70%}
+ .dj-main .live-info{padding:25px 30px 32px}
+ .dj-main .live-visual-column{padding:25px 25px 10px}
+}
+@media(max-width:767px){
+ .dj-main .section-block{padding:58px 0}
+ .dj-main .hero-section{min-height:0}
+ .dj-main .hero-background{width:100%;opacity:.23;mask-image:linear-gradient(90deg,transparent,#000)}
+ .dj-main .hero-content{padding:65px 20px}
+ .dj-main .hero-content h1{font-size:clamp(2.4rem,10vw,3.5rem);letter-spacing:-1.7px}
+ .dj-main .hero-content p{font-size:.94rem}
+ .dj-main .hero-actions .btn-hero{width:100%}
+ .dj-main .hero-highlights{gap:13px 18px}
+ .dj-main .section-heading{text-align:left;margin-bottom:27px}
+ .dj-main .section-description{margin-left:0}
+ .dj-main .live-card{border-radius:21px}
+ .dj-main .live-visual-column{padding:15px 15px 5px}
+ .dj-main .live-info{padding:20px 19px 25px}
+ .dj-main .live-title{font-size:1.65rem}
+ .dj-main .live-schedule{gap:11px}
+ .dj-main .countdown{gap:6px}
+ .dj-main .countdown-unit{padding:12px 3px}
+ .dj-main .countdown-caption{font-size:.55rem}
+ .dj-main .news-toolbar{padding:13px}
+ .dj-main .filter-list{gap:7px}
+ .dj-main .filter-btn{padding:9px 12px;font-size:.73rem}
+ .dj-main .search-box{width:100%}
+ .dj-main .news-image-wrap{height:210px}
+ .dj-main .curiosity-banner{padding:29px 22px}
+ .dj-main .curiosity-icon{font-size:3.7rem}
+ .dj-main .play-promo{padding:22px 17px}
+ .dj-main .play-promo-content{padding:7px}
+}
+@media(max-width:380px){
+ .dj-main .hero-content{padding:55px 17px}
+ .dj-main .hero-content h1{font-size:2.25rem}
+ .dj-main .countdown-number{font-size:1.3rem}
+ .dj-main .live-actions&gt;*{width:100%}
+ .dj-main .curiosity-banner{padding:23px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .dj-main *, .dj-main *:before, .dj-main *:after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+ }
+}
+&lt;/style&gt;&lt;section class=&quot;section-block live-section&quot; id=&quot;live&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;section-heading&quot;&gt;&lt;span class=&quot;section-eyebrow&quot;&gt;&lt;i class=&quot;bi bi-broadcast&quot;&gt;&lt;/i&gt;
+        Nossa programação
+      &lt;/span&gt;&lt;h2 class=&quot;section-title&quot;&gt;O próximo encontro está chegando!&lt;/h2&gt;&lt;p class=&quot;section-description&quot;&gt;
+        Prepare-se para acompanhar nossa transmissão e viver
+        mais uma experiência de descobertas com a gente.
+      &lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;live-card&quot;&gt;&lt;div class=&quot;row g-0 align-items-stretch&quot;&gt;&lt;div class=&quot;col-lg-6 live-visual-column&quot;&gt;&lt;div class=&quot;live-screen&quot; id=&quot;liveScreen&quot;&gt;&lt;img id=&quot;liveThumbnail&quot; src=&quot;https://i.ytimg.com/vi/jA_7ujQL4DQ/maxresdefault.jpg&quot; alt=&quot;Thumbnail da transmissão ao vivo&quot;&gt;&lt;div class=&quot;live-screen-overlay&quot;&gt;&lt;/div&gt;&lt;button class=&quot;live-screen-button&quot; id=&quot;playLiveButton&quot; type=&quot;button&quot; aria-label=&quot;Reproduzir transmissão&quot;&gt;&lt;span class=&quot;live-play-icon&quot;&gt;&lt;i class=&quot;bi bi-play-fill&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/button&gt;&lt;span class=&quot;live-screen-label&quot;&gt;&lt;i class=&quot;bi bi-broadcast&quot;&gt;&lt;/i&gt;
+              Digo&amp;Jackie; — Ao vivo
+            &lt;/span&gt;&lt;iframe id=&quot;livePlayer&quot; class=&quot;live-player&quot; title=&quot;Transmissão ao vivo&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-6&quot;&gt;&lt;div class=&quot;live-info&quot;&gt;&lt;span class=&quot;live-label&quot; id=&quot;liveBadge&quot;&gt;&lt;span class=&quot;live-label-dot&quot;&gt;&lt;/span&gt;
+              AGUARDANDO TRANSMISSÃO
+            &lt;/span&gt;&lt;h2 class=&quot;live-title&quot; id=&quot;liveTitle&quot;&gt;
+              Prepare-se para uma experiência especial!
+            &lt;/h2&gt;&lt;p class=&quot;live-description&quot;&gt;
+              Marque na agenda e venha participar.
+              Nosso próximo encontro já tem data e horário.
+            &lt;/p&gt;&lt;div class=&quot;live-schedule&quot;&gt;&lt;div class=&quot;live-schedule-item&quot;&gt;&lt;i class=&quot;bi bi-calendar-event&quot;&gt;&lt;/i&gt;&lt;span&gt;Sábado, 28 de novembro de 2026&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;live-schedule-item&quot;&gt;&lt;i class=&quot;bi bi-clock&quot;&gt;&lt;/i&gt;&lt;span&gt;21h30 — Brasília&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;live-status&quot; id=&quot;liveStatus&quot;&gt;&lt;i class=&quot;bi bi-info-circle&quot;&gt;&lt;/i&gt;
+              Fique de olho na programação!
+            &lt;/div&gt;&lt;div class=&quot;live-actions&quot;&gt;&lt;button class=&quot;btn-live&quot; id=&quot;watchOnSite&quot; type=&quot;button&quot;&gt;&lt;i class=&quot;bi bi-play-circle-fill&quot;&gt;&lt;/i&gt;
+                Assistir no portal
+              &lt;/button&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=jA_7ujQL4DQ&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;btn-live-secondary&quot;&gt;&lt;i class=&quot;bi bi-youtube&quot;&gt;&lt;/i&gt;
+                YouTube
+              &lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;live-footnote&quot;&gt;&lt;i class=&quot;bi bi-bell-fill&quot;&gt;&lt;/i&gt;
+              Ative o lembrete e não perca a transmissão.
+            &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;section-block news-section&quot; id=&quot;noticias&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;section-heading&quot;&gt;&lt;span class=&quot;section-eyebrow&quot;&gt;&lt;i class=&quot;bi bi-compass&quot;&gt;&lt;/i&gt;
+        Explore o portal
+      &lt;/span&gt;&lt;h2 class=&quot;section-title&quot;&gt;Um universo de histórias esperando por você.&lt;/h2&gt;&lt;p class=&quot;section-description&quot;&gt;
+        Descubra conteúdos de diferentes áreas, explore assuntos
+        fascinantes e encontre sua próxima leitura.
+      &lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;news-toolbar&quot;&gt;&lt;div class=&quot;filter-list&quot;&gt;&lt;button class=&quot;filter-btn active&quot; data-filter=&quot;all&quot; type=&quot;button&quot;&gt;Todos&lt;/button&gt;&lt;button class=&quot;filter-btn&quot; data-filter=&quot;science&quot; type=&quot;button&quot;&gt;Ciência&lt;/button&gt;&lt;button class=&quot;filter-btn&quot; data-filter=&quot;history&quot; type=&quot;button&quot;&gt;História&lt;/button&gt;&lt;button class=&quot;filter-btn&quot; data-filter=&quot;entertainment&quot; type=&quot;button&quot;&gt;Entretenimento&lt;/button&gt;&lt;button class=&quot;filter-btn&quot; data-filter=&quot;curiosities&quot; type=&quot;button&quot;&gt;Curiosidades&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;search-box&quot;&gt;&lt;i class=&quot;bi bi-search&quot;&gt;&lt;/i&gt;&lt;input type=&quot;search&quot; id=&quot;newsSearch&quot; placeholder=&quot;O que você quer descobrir?&quot; aria-label=&quot;Pesquisar conteúdos&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;row g-4&quot; id=&quot;newsGrid&quot;&gt;&lt;/div&gt;&lt;div class=&quot;no-results d-none&quot; id=&quot;noResults&quot;&gt;&lt;i class=&quot;bi bi-search&quot;&gt;&lt;/i&gt;&lt;h3&gt;Nenhum conteúdo encontrado&lt;/h3&gt;&lt;p&gt;Experimente outra palavra ou categoria.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;section-block pt-0 curiosity-section&quot; id=&quot;curiosidades&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;curiosity-banner&quot;&gt;&lt;div class=&quot;row align-items-center g-4&quot;&gt;&lt;div class=&quot;col-md-9&quot;&gt;&lt;span class=&quot;section-eyebrow&quot;&gt;&lt;i class=&quot;bi bi-stars&quot;&gt;&lt;/i&gt;
+            A curiosidade move o mundo
+          &lt;/span&gt;&lt;h3&gt;Cada descoberta abre caminho para uma nova história.&lt;/h3&gt;&lt;p&gt;
+            O mundo está cheio de acontecimentos extraordinários,
+            personagens fascinantes e fatos surpreendentes.
+            Continue explorando e descubra o que existe além
+            do que você já conhece.
+          &lt;/p&gt;&lt;a href=&quot;#noticias&quot; class=&quot;btn btn-curiosity&quot;&gt;
+            Explorar descobertas &lt;i class=&quot;bi bi-arrow-right&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;col-md-3 text-center&quot;&gt;&lt;div class=&quot;curiosity-icon&quot;&gt;&lt;i class=&quot;bi bi-globe-americas&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span class=&quot;curiosity-caption&quot;&gt;EXPLORE • DESCUBRA • APRENDA&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;section-block pt-0 play-promo-section&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;play-promo row align-items-center g-4&quot;&gt;&lt;div class=&quot;col-md-6 play-promo-content&quot;&gt;&lt;span class=&quot;section-eyebrow&quot;&gt;&lt;i class=&quot;bi bi-play-circle-fill&quot;&gt;&lt;/i&gt;
+          CONHEÇA NOSSA PLATAFORMA
+        &lt;/span&gt;&lt;h2 class=&quot;section-title mb-3&quot;&gt;Seu próximo conteúdo favorito está aqui.&lt;/h2&gt;&lt;p class=&quot;section-description mb-4&quot;&gt;
+          Conheça o Digo&amp;Jackie; Play, uma plataforma criada para
+          reunir vídeos, programas e produções em uma experiência
+          organizada e fácil de explorar.
+        &lt;/p&gt;&lt;a href=&quot;digo-jackie-play.html&quot; class=&quot;btn btn-play&quot;&gt;&lt;i class=&quot;bi bi-play-fill&quot;&gt;&lt;/i&gt;
+          Entrar no Digo&amp;Jackie; Play
+          &lt;i class=&quot;bi bi-arrow-right&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;col-md-6 play-promo-visual&quot;&gt;&lt;a href=&quot;digo-jackie-play.html&quot; aria-label=&quot;Acessar Digo e Jackie Play&quot;&gt;&lt;img src=&quot;https://portaldigoejackie.github.io/digo-jackie-play-review.jpg&quot; class=&quot;img-fluid&quot; alt=&quot;Conheça o Digo&amp;Jackie Play&quot; loading=&quot;lazy&quot;&gt;&lt;span class=&quot;play-image-overlay&quot;&gt;&lt;i class=&quot;bi bi-play-circle-fill&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;/main&gt;&lt;footer class=&quot;main-footer&quot; id=&quot;contato&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row g-4&quot;&gt;&lt;div class=&quot;col-lg-5 col-md-6&quot;&gt;&lt;img src=&quot;https://portaldigoejackie.github.io/Logotipo-Digo%26Jackie.png&quot; alt=&quot;Digo e Jackie&quot; class=&quot;footer-logo&quot; width=&quot;53&quot; height=&quot;53&quot; loading=&quot;lazy&quot;&gt;&lt;h4 class=&quot;brand-name mb-3&quot;&gt;
+          Digo&lt;span&gt;&amp;&lt;/span&gt;Jackie
+        &lt;/h4&gt;&lt;p class=&quot;footer-description&quot;&gt;
+          Um universo de histórias, descobertas, ciência,
+          entretenimento e curiosidades. Porque o mundo tem
+          muito mais a oferecer do que imaginamos.
+        &lt;/p&gt;&lt;div class=&quot;social-links mt-4&quot;&gt;&lt;a href=&quot;https://www.facebook.com/digoejackie&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; aria-label=&quot;Facebook&quot;&gt;&lt;i class=&quot;bi bi-facebook&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;a href=&quot;https://www.instagram.com/digoejackie&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; aria-label=&quot;Instagram&quot;&gt;&lt;i class=&quot;bi bi-instagram&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;a href=&quot;https://www.youtube.com/@digoejackie&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; aria-label=&quot;YouTube&quot;&gt;&lt;i class=&quot;bi bi-youtube&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;a href=&quot;https://x.com/digoejackie&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; aria-label=&quot;X&quot;&gt;&lt;i class=&quot;bi bi-twitter-x&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-3 col-md-6&quot;&gt;&lt;h5 class=&quot;footer-title&quot;&gt;Navegação&lt;/h5&gt;&lt;ul class=&quot;footer-links&quot;&gt;&lt;li&gt;&lt;a href=&quot;#inicio&quot;&gt;Início&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#live&quot;&gt;Transmissões ao vivo&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#noticias&quot;&gt;Notícias e descobertas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#curiosidades&quot;&gt;Curiosidades&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://portaldigoejackie.github.io/digo-jackie-play.html&quot;&gt;Digo&amp;Jackie; Play&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-4 col-md-6&quot;&gt;&lt;h5 class=&quot;footer-title&quot;&gt;Explore o universo Digo&amp;Jackie;&lt;/h5&gt;&lt;p class=&quot;footer-description&quot;&gt;
+          Acompanhe nossas redes sociais e fique por dentro
+          dos conteúdos e das próximas transmissões.
+        &lt;/p&gt;&lt;a href=&quot;https://www.youtube.com/@digoejackie&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;btn btn-play mt-2&quot;&gt;&lt;i class=&quot;bi bi-youtube me-2&quot;&gt;&lt;/i&gt;
+          Nosso canal
+
+        &lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;section class=&quot;contact-section&quot; aria-labelledby=&quot;contactTitle&quot;&gt;&lt;div class=&quot;contact-heading&quot;&gt;&lt;span class=&quot;section-eyebrow&quot;&gt;&lt;i class=&quot;bi bi-chat-square-text me-1&quot;&gt;&lt;/i&gt;
+          Fale com a gente
+        &lt;/span&gt;&lt;h3 id=&quot;contactTitle&quot;&gt;
+          Tem algo para nos contar?
+        &lt;/h3&gt;&lt;p&gt;
+          Envie sua mensagem, compartilhe uma sugestão, tire uma dúvida
+          ou entre em contato com a equipe Digo&amp;Jackie.;
+          Será um prazer receber seu contato!
+        &lt;/p&gt;&lt;/div&gt;&lt;form id=&quot;contactForm&quot; class=&quot;contact-form&quot; novalidate&gt;&lt;div class=&quot;row g-3&quot;&gt;&lt;div class=&quot;col-md-6&quot;&gt;&lt;label for=&quot;contactName&quot;&gt;
+              Seu nome
+            &lt;/label&gt;&lt;input type=&quot;text&quot; class=&quot;form-control&quot; id=&quot;contactName&quot; name=&quot;nome&quot; placeholder=&quot;Como podemos chamar você?&quot; minlength=&quot;2&quot; maxlength=&quot;100&quot; autocomplete=&quot;name&quot; required&gt;&lt;/div&gt;&lt;div class=&quot;col-md-6&quot;&gt;&lt;label for=&quot;contactEmail&quot;&gt;
+              Seu e-mail
+            &lt;/label&gt;&lt;input type=&quot;email&quot; class=&quot;form-control&quot; id=&quot;contactEmail&quot; name=&quot;email&quot; placeholder=&quot;voce@gmail.com&quot; maxlength=&quot;254&quot; autocomplete=&quot;email&quot; required&gt;&lt;div class=&quot;contact-help&quot;&gt;
+              Gmail, Yahoo, Hotmail, Outlook e outros provedores autorizados.
+            &lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-12&quot;&gt;&lt;label for=&quot;contactMessage&quot;&gt;
+              Sua mensagem
+            &lt;/label&gt;&lt;textarea class=&quot;form-control&quot; id=&quot;contactMessage&quot; name=&quot;mensagem&quot; placeholder=&quot;Escreva sua mensagem aqui...&quot; maxlength=&quot;200&quot; rows=&quot;4&quot; required&gt;&lt;/textarea&gt;&lt;div class=&quot;contact-counter&quot; id=&quot;messageCounter&quot;&gt;
+              0 / 200 caracteres
+            &lt;/div&gt;&lt;div class=&quot;contact-help&quot;&gt;
+              Até 200 caracteres. Não são permitidos emojis.
+            &lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-12 mt-4&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;contact-submit&quot; id=&quot;contactSubmit&quot;&gt;&lt;i class=&quot;bi bi-send-fill&quot;&gt;&lt;/i&gt;
+              Enviar mensagem
+
+            &lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div id=&quot;contactFeedback&quot; class=&quot;contact-feedback&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;p class=&quot;contact-privacy&quot;&gt;&lt;i class=&quot;bi bi-shield-lock-fill&quot;&gt;&lt;/i&gt;
+          Seus dados serão utilizados para identificar e responder
+          ao seu contato pela equipe Digo&amp;Jackie.;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;&lt;div class=&quot;footer-bottom&quot;&gt;&lt;div class=&quot;row align-items-center&quot;&gt;&lt;div class=&quot;col-md-6 text-center text-md-start&quot;&gt;
+          © &lt;span id=&quot;currentYear&quot;&gt;&lt;/span&gt; Digo&amp;Jackie.; Todos os direitos reservados.
+        &lt;/div&gt;&lt;div class=&quot;col-md-6 text-center text-md-end mt-2 mt-md-0&quot;&gt;
+          Feito para quem gosta de descobrir o mundo.
+        &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/footer&gt;&lt;div class=&quot;modal fade&quot; id=&quot;newsModal&quot; tabindex=&quot;-1&quot; aria-labelledby=&quot;newsModalTitle&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable&quot;&gt;&lt;div class=&quot;modal-content&quot;&gt;&lt;div class=&quot;modal-header&quot;&gt;&lt;span class=&quot;section-eyebrow mb-0&quot;&gt;Digo&amp;Jackie; | Notícia&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;modal&quot; aria-label=&quot;Fechar&quot;&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;modal-body&quot;&gt;&lt;img src=&quot;&quot; id=&quot;modalNewsImage&quot; class=&quot;modal-news-image&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;&lt;span class=&quot;modal-news-category&quot; id=&quot;modalNewsCategory&quot;&gt;&lt;/span&gt;&lt;div class=&quot;news-meta mb-3&quot;&gt;&lt;i class=&quot;bi bi-calendar3&quot;&gt;&lt;/i&gt;&lt;span id=&quot;modalNewsDate&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;h2 class=&quot;section-title fs-3 mb-3&quot; id=&quot;newsModalTitle&quot;&gt;&lt;/h2&gt;&lt;p class=&quot;modal-news-text&quot; id=&quot;modalNewsDescription&quot;&gt;&lt;/p&gt;&lt;div class=&quot;mt-4&quot;&gt;&lt;span class=&quot;text-secondary small d-block mb-3&quot;&gt;&lt;i class=&quot;bi bi-journal-text me-1&quot;&gt;&lt;/i&gt;
+            Fonte da reportagem
+          &lt;/span&gt;&lt;a href=&quot;#&quot; id=&quot;modalSource&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;source-link&quot;&gt;&lt;i class=&quot;bi bi-box-arrow-up-right&quot;&gt;&lt;/i&gt;
+            Ler matéria original
+
+          &lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;modal-footer border-0 pt-0&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; data-bs-dismiss=&quot;modal&quot;&gt;
+          Fechar
+        &lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;button class=&quot;back-top&quot; id=&quot;backTop&quot; type=&quot;button&quot; aria-label=&quot;Voltar ao topo&quot;&gt;&lt;i class=&quot;bi bi-arrow-up&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2&quot;&gt;&lt;/script&gt;&lt;script&gt;
+&#x27;use strict&#x27;;
+
+
+/* ==========================================
+   CONFIGURAÇÃO DA TRANSMISSÃO AO VIVO
+
+   Evento: 28/11/2026 às 21h30
+   Fuso: Brasília (UTC-3)
+
+   ID: jA_7ujQL4DQ
+========================================== */
+
+const LIVE = {
+  id: &#x27;jA_7ujQL4DQ&#x27;,
+
+  titulo: &#x27;O TEMPLO PROIBIDO DO TEMPO! GÖBEKLI TEPE E OS MISTÉRIOS DA HUMANIDADE&#x27;,
+
+  thumbnail: &#x27;https://i.ytimg.com/vi/jA_7ujQL4DQ/maxresdefault.jpg&#x27;,
+
+  youtube: &#x27;https://www.youtube.com/watch?v=jA_7ujQL4DQ&#x27;,
+
+  inicio: &#x27;2026-11-28T21:30:00-03:00&#x27;
+};
+
+
+/* ==========================================
+   PLAYER INCORPORADO
+========================================== */
+
+const liveScreen = document.getElementById(&#x27;liveScreen&#x27;);
+const livePlayer = document.getElementById(&#x27;livePlayer&#x27;);
+const playLiveButton = document.getElementById(&#x27;playLiveButton&#x27;);
+const watchOnSite = document.getElementById(&#x27;watchOnSite&#x27;);
+
+let playerStarted = false;
+
+function startLivePlayer() {
+
+  if (playerStarted) {
+    document.getElementById(&#x27;liveScreen&#x27;).scrollIntoView({
+      behavior: &#x27;smooth&#x27;,
+      block: &#x27;center&#x27;
+    });
+    return;
+  }
+
+  playerStarted = true;
+
+  livePlayer.src =
+    &#x27;https://www.youtube-nocookie.com/embed/&#x27; +
+    encodeURIComponent(LIVE.id) +
+    &#x27;?autoplay=1&amp;rel=0&#x27;;
+
+  liveScreen.classList.add(&#x27;playing&#x27;);
+
+  liveStatus.innerHTML =
+    &#x27;&lt;i class=&quot;bi bi-play-circle-fill me-1&quot;&gt;&lt;/i&gt;&#x27; +
+    &#x27;Player carregado. Acompanhe a transmissão diretamente pelo portal.&#x27;;
+
+}
+
+playLiveButton.addEventListener(&#x27;click&#x27;, startLivePlayer);
+watchOnSite.addEventListener(&#x27;click&#x27;, startLivePlayer);
+
+
+/* ==========================================
+   NOTÍCIAS
+========================================== */
+
+const news = [
+  {
+    &quot;id&quot;: 1,
+    &quot;category&quot;: &quot;entertainment&quot;,
+    &quot;categoryName&quot;: &quot;Cinema e cultura pop&quot;,
+    &quot;title&quot;: &quot;Avengers: Doomsday ganha trailer com Steve Rogers&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/DzSDskhw/steve-rogers-vingadores-doomsday.png&quot;,
+    &quot;description&quot;: &quot;O trailer de Avengers: Doomsday apresenta Steve Rogers ao lado de Peggy Carter e do filho do casal. A prévia aumenta a expectativa para o confronto com Doutor Destino e reúne personagens importantes do universo Marvel.&quot;,
+    &quot;source&quot;: &quot;ABC News&quot;,
+    &quot;url&quot;: &quot;https://abcnews.com/GMA/Culture/avengers-doomsday-final-trailer-released/story?id=138375955&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;category&quot;: &quot;entertainment&quot;,
+    &quot;categoryName&quot;: &quot;Música&quot;,
+    &quot;title&quot;: &quot;U2 anuncia turnê mundial e novo álbum&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/FKYqc5vz/U2.png&quot;,
+    &quot;description&quot;: &quot;O U2 anunciou a turnê The Greatest Show on Earth, prevista para começar em 2027, acompanhada pelo lançamento de Carnaval de Luz, seu 16º álbum de estúdio.&quot;,
+    &quot;source&quot;: &quot;U2&quot;,
+    &quot;url&quot;: &quot;https://www.u2.com/blogs/news/carnaval-de-luz-presents-the-greatest-show-on-earth&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;category&quot;: &quot;entertainment&quot;,
+    &quot;categoryName&quot;: &quot;Futebol&quot;,
+    &quot;title&quot;: &quot;Corinthians enfrenta o Atlético-MG em reta decisiva&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/jjD9N0Tq/corinthians.png&quot;,
+    &quot;description&quot;: &quot;O Corinthians chega à reta final do Campeonato Brasileiro em situação delicada. A equipe enfrenta o Atlético-MG em Belo Horizonte buscando melhorar sua posição na tabela.&quot;,
+    &quot;source&quot;: &quot;ge&quot;,
+    &quot;url&quot;: &quot;https://ge.globo.com/futebol/times/corinthians/noticia/2026/11/24/com-garro-corinthians-chega-a-belo-horizonte-para-jogo-contra-o-atletico-mg-veja-relacionados.ghtml&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;category&quot;: &quot;history&quot;,
+    &quot;categoryName&quot;: &quot;História&quot;,
+    &quot;title&quot;: &quot;Navio romano revela técnicas antigas de impermeabilização&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/HLrK5DmT/naufragio.png&quot;,
+    &quot;description&quot;: &quot;Pesquisadores analisaram os revestimentos de um antigo naufrágio romano encontrado na costa da Croácia. Os vestígios preservados oferecem pistas sobre técnicas de construção naval utilizadas há mais de dois milênios.&quot;,
+    &quot;source&quot;: &quot;ScienceDaily&quot;,
+    &quot;url&quot;: &quot;https://www.sciencedaily.com/releases/2026/11/261123232342.htm&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;category&quot;: &quot;curiosities&quot;,
+    &quot;categoryName&quot;: &quot;Mistérios&quot;,
+    &quot;title&quot;: &quot;Expedição encontra naufrágios desconhecidos no Mar Báltico&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/R0W8f5m5/mar-baltico.png&quot;,
+    &quot;description&quot;: &quot;Uma expedição arqueológica no Mar Báltico identificou quatro naufrágios até então desconhecidos. Um deles pode remontar à Idade Média. A investigação utiliza sonar e robôs subaquáticos.&quot;,
+    &quot;source&quot;: &quot;University of Gothenburg&quot;,
+    &quot;url&quot;: &quot;https://www.gu.se/en/news/new-technology-reveals-the-baltic-seas-hidden-shipwrecks&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;category&quot;: &quot;curiosities&quot;,
+    &quot;categoryName&quot;: &quot;Checagem de fatos&quot;,
+    &quot;title&quot;: &quot;Os Simpsons não previram um apagão global em 2026&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/MGn4R2w8/simpsons-apagao-conspiracoes.png&quot;,
+    &quot;description&quot;: &quot;Uma publicação viral afirmou que Os Simpsons teriam previsto um apagão mundial em novembro de 2026. A alegação foi contestada em uma checagem da Agência Lupa.&quot;,
+    &quot;source&quot;: &quot;Agência Lupa&quot;,
+    &quot;url&quot;: &quot;https://www.agencialupa.org/verificacao/2026/11/09/simpsons-nao-previram-apagao-global-em-2026/&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;category&quot;: &quot;science&quot;,
+    &quot;categoryName&quot;: &quot;Inteligência artificial&quot;,
+    &quot;title&quot;: &quot;Meta apresenta Muse, um agente pessoal de inteligência artificial&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/vm4j9Fyw/ia.png&quot;,
+    &quot;description&quot;: &quot;A Meta apresentou o Muse, um agente de inteligência artificial projetado para executar tarefas e auxiliar os usuários em atividades digitais, indo além das respostas tradicionais.&quot;,
+    &quot;source&quot;: &quot;Meta&quot;,
+    &quot;url&quot;: &quot;https://about.fb.com/br/news/2026/09/conheca-o-muse-o-primeiro-agente-de-ia-pessoal-do-mundo-feito-para-todos/&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;category&quot;: &quot;science&quot;,
+    &quot;categoryName&quot;: &quot;Tecnologia&quot;,
+    &quot;title&quot;: &quot;Pirelli apresenta pneu inteligente que transmite dados ao carro&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/pdm78bH3/tecnologia.png&quot;,
+    &quot;description&quot;: &quot;A tecnologia Cyber Tyre transforma o pneu em uma fonte de informações para os sistemas eletrônicos do veículo. Sensores coletam dados como pressão, temperatura e aceleração.&quot;,
+    &quot;source&quot;: &quot;TechRadar&quot;,
+    &quot;url&quot;: &quot;https://www.techradar.com/vehicle-tech/self-driving-vehicles/pirelli-announces-smart-cyber-tyre-in-us-traction-sensing-tread-detects-skid-risks-and-transfers-data-to-cars-via-bluetooth&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;category&quot;: &quot;science&quot;,
+    &quot;categoryName&quot;: &quot;Astronomia&quot;,
+    &quot;title&quot;: &quot;Quasar revela o Universo apenas 630 milhões de anos após o Big Bang&quot;,
+    &quot;date&quot;: &quot;Novembro de 2026&quot;,
+    &quot;image&quot;: &quot;https://i.postimg.cc/8zK9jkqq/quasar-astronomia.png&quot;,
+    &quot;description&quot;: &quot;O telescópio espacial Euclid identificou o quasar Dún Aonghasa, associado a um buraco negro extremamente massivo. Sua luz permite observar uma época muito antiga da história do Universo.&quot;,
+    &quot;source&quot;: &quot;Agência Espacial Europeia&quot;,
+    &quot;url&quot;: &quot;https://www.esa.int/et/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years&quot;
+  }
+];
+
+
+/* ==========================================
+   RENDERIZAÇÃO DOS CARDS
+========================================== */
+
+const newsGrid = document.getElementById(&#x27;newsGrid&#x27;);
+const noResults = document.getElementById(&#x27;noResults&#x27;);
+
+const categoryClass = {
+  science: &#x27;science&#x27;,
+  history: &#x27;history&#x27;,
+  entertainment: &#x27;entertainment&#x27;,
+  curiosities: &#x27;curiosities&#x27;
+};
+
+function renderNews(items) {
+
+  newsGrid.innerHTML = &#x27;&#x27;;
+
+  if (!items.length) {
+    noResults.classList.remove(&#x27;d-none&#x27;);
+    return;
+  }
+
+  noResults.classList.add(&#x27;d-none&#x27;);
+
+  items.forEach(item =&gt; {
+
+    const column = document.createElement(&#x27;div&#x27;);
+    column.className = &#x27;col-12 col-md-6 col-lg-4&#x27;;
+
+    const card = document.createElement(&#x27;article&#x27;);
+
+    card.className = &#x27;news-card&#x27;;
+    card.tabIndex = 0;
+    card.setAttribute(&#x27;role&#x27;, &#x27;button&#x27;);
+    card.setAttribute(&#x27;aria-label&#x27;, &#x27;Abrir notícia: &#x27; + item.title);
+
+    const imageWrap = document.createElement(&#x27;div&#x27;);
+    imageWrap.className = &#x27;news-image-wrap&#x27;;
+
+    const image = document.createElement(&#x27;img&#x27;);
+    image.className = &#x27;news-image&#x27;;
+    image.src = item.image;
+    image.alt = item.title;
+    image.loading = &#x27;lazy&#x27;;
+    image.decoding = &#x27;async&#x27;;
+
+    image.addEventListener(&#x27;error&#x27;, function () {
+      this.src = &#x27;https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=900&amp;q=80&#x27;;
+    }, { once: true });
+
+    const category = document.createElement(&#x27;span&#x27;);
+    category.className = &#x27;news-category &#x27; + categoryClass[item.category];
+    category.textContent = item.categoryName;
+
+    imageWrap.append(image, category);
+
+    const content = document.createElement(&#x27;div&#x27;);
+    content.className = &#x27;news-content&#x27;;
+
+    const meta = document.createElement(&#x27;div&#x27;);
+    meta.className = &#x27;news-meta&#x27;;
+
+    const calendar = document.createElement(&#x27;i&#x27;);
+    calendar.className = &#x27;bi bi-calendar3&#x27;;
+
+    const date = document.createElement(&#x27;span&#x27;);
+    date.textContent = item.date;
+
+    meta.append(calendar, date);
+
+    const title = document.createElement(&#x27;h3&#x27;);
+    title.className = &#x27;news-title&#x27;;
+    title.textContent = item.title;
+
+    const description = document.createElement(&#x27;p&#x27;);
+    description.className = &#x27;news-description&#x27;;
+    description.textContent = item.description.length &gt; 125
+      ? item.description.substring(0, 122) + &#x27;...&#x27;
+      : item.description;
+
+    const read = document.createElement(&#x27;div&#x27;);
+    read.className = &#x27;news-read&#x27;;
+
+    const readText = document.createElement(&#x27;span&#x27;);
+    readText.textContent = &#x27;Continuar lendo&#x27;;
+
+    const arrow = document.createElement(&#x27;i&#x27;);
+    arrow.className = &#x27;bi bi-arrow-right&#x27;;
+
+    read.append(readText, arrow);
+
+    content.append(meta, title, description, read);
+    card.append(imageWrap, content);
+
+    function openCard() {
+      openNewsModal(item);
+    }
+
+    card.addEventListener(&#x27;click&#x27;, openCard);
+
+    card.addEventListener(&#x27;keydown&#x27;, event =&gt; {
+      if (event.key === &#x27;Enter&#x27; || event.key === &#x27; &#x27;) {
+        event.preventDefault();
+        openCard();
+      }
+    });
+
+    column.appendChild(card);
+    newsGrid.appendChild(column);
+
+  });
+
+}
+
+
+/* ==========================================
+   MODAL DE NOTÍCIAS
+========================================== */
+
+function openNewsModal(item) {
+
+  document.getElementById(&#x27;modalNewsImage&#x27;).src = item.image;
+  document.getElementById(&#x27;modalNewsImage&#x27;).alt = item.title;
+
+  document.getElementById(&#x27;modalNewsCategory&#x27;).textContent = item.categoryName;
+  document.getElementById(&#x27;modalNewsDate&#x27;).textContent = item.date;
+  document.getElementById(&#x27;newsModalTitle&#x27;).textContent = item.title;
+  document.getElementById(&#x27;modalNewsDescription&#x27;).textContent = item.description;
+
+  const source = document.getElementById(&#x27;modalSource&#x27;);
+
+  source.href = item.url;
+  source.setAttribute(&#x27;aria-label&#x27;, &#x27;Ler matéria original em &#x27; + item.source);
+
+  source.innerHTML = &#x27;&#x27;;
+
+  const icon = document.createElement(&#x27;i&#x27;);
+  icon.className = &#x27;bi bi-box-arrow-up-right&#x27;;
+
+  source.append(icon, document.createTextNode(&#x27; Ler em &#x27; + item.source));
+
+  bootstrap.Modal.getOrCreateInstance(
+    document.getElementById(&#x27;newsModal&#x27;)
+  ).show();
+
+}
+
+
+/* ==========================================
+   FILTROS E PESQUISA
+========================================== */
+
+let activeFilter = &#x27;all&#x27;;
+
+const filterButtons = document.querySelectorAll(&#x27;.filter-btn&#x27;);
+const searchInput = document.getElementById(&#x27;newsSearch&#x27;);
+
+function filterNews() {
+
+  const search = searchInput.value
+    .trim()
+    .toLocaleLowerCase(&#x27;pt-BR&#x27;);
+
+  const filtered = news.filter(item =&gt; {
+
+    const categoryMatch =
+      activeFilter === &#x27;all&#x27; || item.category === activeFilter;
+
+    const searchMatch =
+      item.title.toLocaleLowerCase(&#x27;pt-BR&#x27;).includes(search) ||
+      item.description.toLocaleLowerCase(&#x27;pt-BR&#x27;).includes(search) ||
+      item.categoryName.toLocaleLowerCase(&#x27;pt-BR&#x27;).includes(search);
+
+    return categoryMatch &amp;&amp; searchMatch;
+
+  });
+
+  renderNews(filtered);
+
+}
+
+filterButtons.forEach(button =&gt; {
+
+  button.addEventListener(&#x27;click&#x27;, () =&gt; {
+
+    filterButtons.forEach(btn =&gt; btn.classList.remove(&#x27;active&#x27;));
+
+    button.classList.add(&#x27;active&#x27;);
+
+    activeFilter = button.dataset.filter;
+
+    filterNews();
+
+  });
+
+});
+
+searchInput.addEventListener(&#x27;input&#x27;, filterNews);
+
+
+/* ==========================================
+   SUPABASE - FORMULÁRIO DE CONTATO
+
+   Projeto:
+   idxmzyjvlsjgsmklczkt
+
+   Tabela:
+   public.mensagens_contato
+
+   Operação:
+   INSERT
+
+   Nenhuma autenticação necessária para
+   o visitante enviar uma mensagem.
+========================================== */
+
+const SUPABASE_URL =
+  &#x27;https://idxmzyjvlsjgsmklczkt.supabase.co&#x27;;
+
+const SUPABASE_PUBLISHABLE_KEY =
+  &#x27;sb_publishable_k8tkrY9EAacu-yDF2UM3eg_h-x00Trk&#x27;;
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* ==========================================
+   ELEMENTOS DO FORMULÁRIO
+========================================== */
+
+const contactForm = document.getElementById(&#x27;contactForm&#x27;);
+const contactName = document.getElementById(&#x27;contactName&#x27;);
+const contactEmail = document.getElementById(&#x27;contactEmail&#x27;);
+const contactMessage = document.getElementById(&#x27;contactMessage&#x27;);
+const contactCounter = document.getElementById(&#x27;messageCounter&#x27;);
+const contactSubmit = document.getElementById(&#x27;contactSubmit&#x27;);
+const contactFeedback = document.getElementById(&#x27;contactFeedback&#x27;);
+
+
+/* ==========================================
+   DOMÍNIOS DE E-MAIL AUTORIZADOS
+
+   Compatível com as validações da tabela.
+========================================== */
+
+const allowedEmailDomains = new Set([
+  &#x27;gmail.com&#x27;,
+  &#x27;googlemail.com&#x27;,
+  &#x27;yahoo.com&#x27;,
+  &#x27;yahoo.com.br&#x27;,
+  &#x27;ymail.com&#x27;,
+  &#x27;hotmail.com&#x27;,
+  &#x27;hotmail.com.br&#x27;,
+  &#x27;outlook.com&#x27;,
+  &#x27;outlook.com.br&#x27;,
+  &#x27;live.com&#x27;,
+  &#x27;live.com.br&#x27;,
+  &#x27;msn.com&#x27;,
+  &#x27;icloud.com&#x27;,
+  &#x27;me.com&#x27;,
+  &#x27;mac.com&#x27;,
+  &#x27;aol.com&#x27;,
+  &#x27;proton.me&#x27;,
+  &#x27;protonmail.com&#x27;,
+  &#x27;uol.com.br&#x27;,
+  &#x27;bol.com.br&#x27;,
+  &#x27;terra.com.br&#x27;,
+  &#x27;ig.com.br&#x27;,
+  &#x27;zipmail.com.br&#x27;
+]);
+
+
+/* ==========================================
+   DETECÇÃO DE EMOJIS
+
+   Inclui pictogramas, bandeiras,
+   modificadores, sequências e símbolos.
+========================================== */
+
+const emojiPattern =
+  /(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|\p{Emoji_Modifier}|\uFE0F|\u200D|[\u{1F1E6}-\u{1F1FF}]|[#*0-9]\uFE0F?\u20E3)/u;
+
+function containsEmoji(value) {
+  return emojiPattern.test(value);
+}
+
+
+/* ==========================================
+   CONTADOR DE CARACTERES
+========================================== */
+
+contactMessage.addEventListener(&#x27;input&#x27;, () =&gt; {
+
+  const length = contactMessage.value.length;
+
+  contactCounter.textContent = length + &#x27; / 200 caracteres&#x27;;
+
+  contactCounter.classList.toggle(&#x27;limit&#x27;, length &gt;= 180);
+
+});
+
+
+/* ==========================================
+   FEEDBACK DO FORMULÁRIO
+========================================== */
+
+function showContactFeedback(type, message, protocol = &#x27;&#x27;) {
+
+  contactFeedback.className = &#x27;contact-feedback &#x27; + type;
+
+  contactFeedback.innerHTML = &#x27;&#x27;;
+
+  const icon = document.createElement(&#x27;i&#x27;);
+
+  icon.className = type === &#x27;success&#x27;
+    ? &#x27;bi bi-check-circle-fill&#x27;
+    : &#x27;bi bi-exclamation-circle-fill&#x27;;
+
+  contactFeedback.appendChild(icon);
+
+  contactFeedback.appendChild(
+    document.createTextNode(message)
+  );
+
+  if (protocol) {
+
+    const protocolElement = document.createElement(&#x27;strong&#x27;);
+
+    protocolElement.textContent = &#x27; Protocolo: &#x27; + protocol;
+
+    contactFeedback.appendChild(protocolElement);
+
+  }
+
+  contactFeedback.scrollIntoView({
+    behavior: &#x27;smooth&#x27;,
+    block: &#x27;nearest&#x27;
+  });
+
+}
+
+
+/* ==========================================
+   VALIDAR E-MAIL
+========================================== */
+
+function validateContactEmail(value) {
+
+  const email = value.trim().toLowerCase();
+
+  const emailPattern =
+    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+  if (!emailPattern.test(email)) {
+    return {
+      valid: false,
+      message: &#x27;Informe um endereço de e-mail válido.&#x27;
+    };
+  }
+
+  if (email.includes(&#x27;..&#x27;)) {
+    return {
+      valid: false,
+      message: &#x27;O endereço de e-mail contém caracteres inválidos.&#x27;
+    };
+  }
+
+  const parts = email.split(&#x27;@&#x27;);
+
+  if (parts.length !== 2) {
+    return {
+      valid: false,
+      message: &#x27;Informe um endereço de e-mail válido.&#x27;
+    };
+  }
+
+  const domain = parts[1];
+
+  if (domain.startsWith(&#x27;.&#x27;) || domain.endsWith(&#x27;.&#x27;) || parts[0].endsWith(&#x27;.&#x27;)) {
+    return {
+      valid: false,
+      message: &#x27;O endereço de e-mail contém caracteres inválidos.&#x27;
+    };
+  }
+
+  if (!allowedEmailDomains.has(domain)) {
+    return {
+      valid: false,
+      message: &#x27;Utilize um provedor de e-mail autorizado, como Gmail, Yahoo, Hotmail ou Outlook.&#x27;
+    };
+  }
+
+  return {
+    valid: true,
+    email: email
+  };
+
+}
+
+
+/* ==========================================
+   ENVIO DA MENSAGEM AO SUPABASE
+========================================== */
+
+contactForm.addEventListener(&#x27;submit&#x27;, async event =&gt; {
+
+  event.preventDefault();
+
+  if (contactSubmit.disabled) {
+    return;
+  }
+
+  const nome = contactName.value.trim();
+  const emailValidation = validateContactEmail(contactEmail.value);
+  const mensagem = contactMessage.value.trim();
+
+  /* VALIDAR NOME */
+
+  if (nome.length &lt; 2 || nome.length &gt; 100) {
+
+    showContactFeedback(
+      &#x27;error&#x27;,
+      &#x27;Informe seu nome com pelo menos 2 caracteres.&#x27;
+    );
+
+    contactName.focus();
+    return;
+
+  }
+
+  /* VALIDAR E-MAIL */
+
+  if (!emailValidation.valid) {
+
+    showContactFeedback(
+      &#x27;error&#x27;,
+      emailValidation.message
+    );
+
+    contactEmail.focus();
+    return;
+
+  }
+
+  /* VALIDAR MENSAGEM */
+
+  if (!mensagem.length || mensagem.length &gt; 200) {
+
+    showContactFeedback(
+      &#x27;error&#x27;,
+      &#x27;Sua mensagem deve conter entre 1 e 200 caracteres.&#x27;
+    );
+
+    contactMessage.focus();
+    return;
+
+  }
+
+  /* BLOQUEAR EMOJIS */
+
+  if (containsEmoji(mensagem)) {
+
+    showContactFeedback(
+      &#x27;error&#x27;,
+      &#x27;Sua mensagem contém emojis. Remova-os antes de enviar.&#x27;
+    );
+
+    contactMessage.focus();
+    return;
+
+  }
+
+  /* INICIAR ENVIO */
+
+  contactSubmit.disabled = true;
+
+  contactName.disabled = true;
+  contactEmail.disabled = true;
+  contactMessage.disabled = true;
+
+  contactSubmit.innerHTML =
+    &#x27;&lt;span class=&quot;spinner-border spinner-border-sm&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt; Enviando mensagem...&#x27;;
+
+  contactFeedback.className = &#x27;contact-feedback&#x27;;
+  contactFeedback.textContent = &#x27;&#x27;;
+
+  try {
+
+    /* INSERIR REGISTRO NA TABELA */
+
+    const { data, error } = await supabaseClient
+      .from(&#x27;mensagens_contato&#x27;)
+      .insert([
+        {
+          nome: nome,
+          email: emailValidation.email,
+          mensagem: mensagem
+        }
+      ])
+      .select(&#x27;protocolo&#x27;)
+      .single();
+
+    if (error) {
+      throw error;
+    }
+
+    /* ENVIO CONFIRMADO */
+
+    showContactFeedback(
+      &#x27;success&#x27;,
+      &#x27;Sua mensagem foi recebida com sucesso! Agradecemos por entrar em contato com a equipe Digo&amp;Jackie.&#x27;,
+      data.protocolo
+    );
+
+    /* LIMPAR CAMPOS */
+
+    contactForm.reset();
+
+    contactCounter.textContent = &#x27;0 / 200 caracteres&#x27;;
+    contactCounter.classList.remove(&#x27;limit&#x27;);
+
+  } catch (error) {
+
+    console.error(&#x27;Erro ao enviar mensagem:&#x27;, error);
+
+    let errorMessage =
+      &#x27;Não foi possível enviar sua mensagem neste momento. Tente novamente em instantes.&#x27;;
+
+    if (error.code === &#x27;23514&#x27;) {
+
+      errorMessage =
+        &#x27;Os dados enviados não passaram pelas validações do formulário. Verifique o e-mail e o conteúdo da mensagem.&#x27;;
+
+    } else if (error.code === &#x27;42501&#x27; || error.code === &#x27;401&#x27; || error.code === &#x27;403&#x27;) {
+
+      errorMessage =
+        &#x27;O envio não foi autorizado pelo banco de dados. Verifique as permissões de acesso da tabela.&#x27;;
+
+    } else if (error.code === &#x27;23505&#x27;) {
+
+      errorMessage =
+        &#x27;Ocorreu um conflito ao registrar a mensagem. Tente novamente.&#x27;;
+
+    }
+
+    showContactFeedback(&#x27;error&#x27;, errorMessage);
+
+  } finally {
+
+    /* RESTAURAR FORMULÁRIO */
+
+    contactSubmit.disabled = false;
+
+    contactName.disabled = false;
+    contactEmail.disabled = false;
+    contactMessage.disabled = false;
+
+    contactSubmit.innerHTML =
+      &#x27;&lt;i class=&quot;bi bi-send-fill&quot;&gt;&lt;/i&gt; Enviar mensagem&#x27;;
+
+  }
+
+});
+
+
+/* ==========================================
+   VOLTAR AO TOPO
+========================================== */
+
+const backTop = document.getElementById(&#x27;backTop&#x27;);
+
+window.addEventListener(&#x27;scroll&#x27;, () =&gt; {
+
+  if (window.scrollY &gt; 450) {
+    backTop.classList.add(&#x27;show&#x27;);
+  } else {
+    backTop.classList.remove(&#x27;show&#x27;);
+  }
+
+}, { passive: true });
+
+backTop.addEventListener(&#x27;click&#x27;, () =&gt; {
+
+  window.scrollTo({
+    top: 0,
+    behavior: &#x27;smooth&#x27;
+  });
+
+});
+
+
+/* ==========================================
+   ANO AUTOMÁTICO
+========================================== */
+
+document.getElementById(&#x27;currentYear&#x27;).textContent =
+  new Date().getFullYear();
+
+
+/* ==========================================
+   INICIALIZAÇÃO
+========================================== */
+
+renderNews(news);
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</pre>
+</body>
+</html>
