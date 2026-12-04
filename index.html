@@ -1390,64 +1390,6 @@
  color:var(--dj-muted);line-height:1.85;font-size:.96rem;max-width:680px;
 }
 
-/* HERO — PRESERVADA */
-.dj-main .hero-section{
- min-height:530px;position:relative;display:flex;align-items:center;
- background:
- radial-gradient(circle at 80% 25%,rgba(255,132,46,.17),transparent 25%),
- linear-gradient(115deg,#f5f9ff 0%,#fff 55%,#fff2e8 100%);
-}
-.dj-main .hero-background{
- position:absolute;inset:0 0 0 auto;width:58%;
- background:
- linear-gradient(90deg,#f5f9ff 0%,rgba(245,249,255,.65) 23%,rgba(245,249,255,.04) 100%),
- url('https://portaldigoejackie.github.io/digo-jackie-play-review.jpg') center/cover;
- opacity:.9;mask-image:linear-gradient(90deg,transparent,#000 35%);
-}
-.dj-main .hero-content{padding:95px 12px;max-width:1140px}
-.dj-main .hero-tag{
- display:inline-flex;align-items:center;gap:9px;background:#fff;
- color:#d9671d;border:1px solid #ffdbbd;padding:10px 16px;
- border-radius:30px;font-size:.76rem;font-weight:800;letter-spacing:1px;
- box-shadow:0 8px 25px rgba(35,70,110,.07);
-}
-.dj-main .hero-content h1{
- color:#102e55;max-width:700px;font-size:clamp(2.7rem,5.4vw,4.7rem);
- font-weight:800;letter-spacing:-2.8px;line-height:1.03;margin:25px 0 20px;
-}
-.dj-main .hero-content h1 span{display:block;color:var(--dj-orange)}
-.dj-main .hero-content p{
- max-width:560px;color:#61748b;font-size:1.02rem;line-height:1.9;
-}
-.dj-main .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
-.dj-main .btn-hero{
- display:inline-flex;justify-content:center;align-items:center;gap:9px;
- padding:14px 22px;border-radius:12px;font-size:.9rem;font-weight:800;
- transition:.25s;
-}
-.dj-main .btn-hero:hover{transform:translateY(-4px)}
-.dj-main .btn-hero-primary{
- background:linear-gradient(120deg,#ff842e,#ffad58);color:#fff;
- box-shadow:0 9px 22px rgba(255,132,46,.23);
-}
-.dj-main .btn-hero-primary:hover{color:#fff;box-shadow:0 14px 28px rgba(255,132,46,.32)}
-.dj-main .btn-hero-outline{color:#164475;background:#fff;border:1px solid #dce7f4}
-.dj-main .btn-hero-outline:hover{background:#edf5ff;color:#164475}
-.dj-main .hero-highlights{display:flex;flex-wrap:wrap;gap:23px;margin-top:38px}
-.dj-main .hero-highlights div{
- display:flex;align-items:center;gap:8px;color:#60748d;
- font-size:.8rem;font-weight:700;
-}
-.dj-main .hero-highlights i{color:var(--dj-orange);font-size:1.1rem}
-.dj-main .hero-decoration{position:absolute;border:1px solid rgba(255,132,46,.2);border-radius:50%;pointer-events:none}
-.dj-main .hero-decoration-one{
- width:260px;height:260px;right:7%;top:8%;
- box-shadow:0 0 0 25px rgba(255,132,46,.035),0 0 0 55px rgba(255,132,46,.025);
-}
-.dj-main .hero-decoration-two{
- width:95px;height:95px;right:35%;bottom:7%;background:rgba(255,132,46,.07);
-}
-
 /* TRANSMISSÃO AO VIVO */
 .dj-main .live-section{
  position:relative;background:#f3f7fc;overflow:hidden;
@@ -1719,20 +1661,11 @@
 
 /* RESPONSIVIDADE */
 @media(max-width:991px){
- .dj-main .hero-section{min-height:460px}
- .dj-main .hero-background{width:70%}
  .dj-main .live-info{padding:25px 30px 32px}
  .dj-main .live-visual-column{padding:25px 25px 10px}
 }
 @media(max-width:767px){
  .dj-main .section-block{padding:58px 0}
- .dj-main .hero-section{min-height:0}
- .dj-main .hero-background{width:100%;opacity:.23;mask-image:linear-gradient(90deg,transparent,#000)}
- .dj-main .hero-content{padding:65px 20px}
- .dj-main .hero-content h1{font-size:clamp(2.4rem,10vw,3.5rem);letter-spacing:-1.7px}
- .dj-main .hero-content p{font-size:.94rem}
- .dj-main .hero-actions .btn-hero{width:100%}
- .dj-main .hero-highlights{gap:13px 18px}
  .dj-main .section-heading{text-align:left;margin-bottom:27px}
  .dj-main .section-description{margin-left:0}
  .dj-main .live-card{border-radius:21px}
@@ -1754,8 +1687,6 @@
  .dj-main .play-promo-content{padding:7px}
 }
 @media(max-width:380px){
- .dj-main .hero-content{padding:55px 17px}
- .dj-main .hero-content h1{font-size:2.25rem}
  .dj-main .countdown-number{font-size:1.3rem}
  .dj-main .live-actions>*{width:100%}
  .dj-main .curiosity-banner{padding:23px 18px}
@@ -1766,9 +1697,6 @@
  }
 }
 </style>
-
-<!-- HERO -->
-
 
 <!-- TRANSMISSÃO AO VIVO -->
 <!-- Transmissão ao vivo -->
