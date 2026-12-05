@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Documento de instruções técnicas para análise e reconstrução do sistema AtoNexo.">
+<title>AtoNexo | Instruções de Análise Técnica</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy: #10243a;
+  --blue: #1769aa;
+  --bg: #f1f4f8;
+  --text: #253344;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 28px 18px;
+  text-align: center;
+}
+header h1 { margin: 0 0 8px; font-size: 25px; }
+header p { margin: 0; color: #d4e2f0; }
+main {
+  width: min(100% - 28px, 1000px);
+  margin: 28px auto;
+}
+.documento {
+  background: white;
+  border-radius: 12px;
+  padding: clamp(18px, 4vw, 38px);
+  box-shadow: 0 4px 18px rgba(0,0,0,.07);
+  overflow-wrap: anywhere;
+}
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 15px/1.75 Arial, Helvetica, sans-serif;
+}
+footer {
+  background: var(--navy);
+  color: #d4e2f0;
+  text-align: center;
+  padding: 18px;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  header h1 { font-size: 21px; }
+  main { width: calc(100% - 18px); margin: 12px auto; }
+  .documento { padding: 16px; }
+  pre { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AtoNexo</h1>
+  <p>Instruções para análise técnica completa</p>
+</header>
+<main>
+  <article class="documento">
+    <pre>ATONEXO — SOLICITACAO DE ANALISE TECNICA COMPLETA
+DOCUMENTO DE ORIENTACAO PARA O MUSE
+================================================
+
+OBJETIVO PRINCIPAL
+------------------
+
+Analisar integralmente os materiais tecnicos do AtoNexo e propor
+uma arquitetura completa, funcional e compatível com o processo
+real de trabalho do cartorio.
+
+O objetivo e preparar a reconstrução do banco de dados Supabase,
+incluindo tabelas, relacionamentos, regras de negocio, funcoes,
+triggers, seguranca RLS, importacao de arquivos, distribuicao de
+intimacoes, diligencias, ocorrencias e relatorios.
+
+IMPORTANTE:
+O sistema deve se adaptar ao funcionamento real do cartorio.
+Nao devemos adaptar artificialmente o processo do cartorio ao
+modelo atual do AtoNexo.
+
+A reconstrução pode ser integral. Nao existe obrigacao de preservar
+a estrutura atual do banco caso ela seja inadequada.
+
+1. MATERIAIS QUE DEVEM SER ANALISADOS
+------------------------------------
+
+Considerar os materiais reunidos nos pacotes ZIP do AtoNexo:
+
+- ATONEXO_PACOTE_INICIAL_MUSE.zip
+- ATONEXO_PACOTE_02_BANCO_MUSE.zip
+- ATONEXO_PACOTE_03_DOCUMENTACAO_MUSE.zip
+- ATONEXO_PACOTE_04A_FEBRABAN_MUSE.zip
+- ATONEXO_PACOTE_04B_MAPEAMENTO_MUSE.zip
+- ATONEXO_PACOTE_04C_CRUZAMENTO_MUSE.zip
+- ATONEXO_PACOTE_04D_DEPENDENCIAS_MUSE.zip
+- ATONEXO_PACOTE_04E_CONTROLE_MUSE.zip
+- ATONEXO_PACOTE_05_FEBRABAN_MUSE.zip
+
+Considerar tambem:
+
+- Manual FEBRABAN v4.3 do IEPTB.
+- EmitirIntimacaoForm.class.php.
+- Estrutura e mapeamento do arquivo de remessa .261.
+- Relatorios de auditoria do Supabase.
+- Relatorio integrado de analise do AtoNexo.
+- Fluxo operacional descrito neste documento.
+
+Relatorios publicados para consulta:
+
+AUDITORIA SUPABASE:
+https://portaldigoejackie.github.io/relatorio-supabase-atonexo.html
+
+RELATORIO INTEGRADO:
+https://portaldigoejackie.github.io/relatorio-integrado-atonexo.html
+
+Se algum material nao estiver disponivel, identificar precisamente
+qual arquivo ou informacao esta faltando. Nao presumir seu conteudo.
+
+2. REGRAS OBRIGATORIAS DA ANALISE
+---------------------------------
+
+Diferenciar claramente:
+
+- FATO CONFIRMADO: comprovado diretamente por documento, codigo,
+  manual, estrutura de arquivo ou relatorio.
+- HIPOTESE: interpretacao tecnica ainda nao confirmada.
+- PENDENCIA: informacao que precisa de validacao.
+- RECOMENDACAO: proposta de arquitetura ou implementacao.
+
+Toda conclusao sobre layout, posicao, codigo, campo ou classificacao
+deve indicar sua fonte e evidencia.
+
+NAO INVENTAR:
+- Posicoes de campos no arquivo .261.
+- Significado de codigos.
+- Nome oficial de categorias.
+- Regras de classificacao.
+- Relacionamentos entre campos sem evidencia.
+- Informacoes ausentes dos documentos.
+
+Quando houver divergencia entre o manual, PHP, arquivo .261 e
+relatorios, apresentar a divergencia e explicar o que precisa ser
+confirmado.
+
+Preservar os dados originais e a rastreabilidade das interpretacoes.
+
+3. PERFIS E CONTROLE DE ACESSO
+------------------------------
+
+Todos os usuarios devem possuir uma identidade unica, preferencialmente
+o UUID de auth.users do Supabase, relacionado a um unico cadastro
+canônico de perfil.
+
+Nao criar tabelas duplicadas para representar o mesmo usuario.
+
+O cadastro de novos usuarios precisa passar por aprovacao ou rejeicao
+de um administrador. O administrador tambem define a funcao do usuario,
+inclusive quando se tratar de TI.
+
+Perfis operacionais:
+
+A) TI
+
+- Importar arquivos para o sistema.
+- Visualizar e administrar os registros importados.
+- Inserir intimacoes manualmente.
+- Editar intimacoes.
+- Excluir intimacoes, respeitando regras de auditoria.
+- Consultar resultados e erros de importacao.
+
+B) ADMINISTRADORES
+
+- Visualizar todas as intimacoes que entraram no sistema.
+- Visualizar os intimadores cadastrados.
+- Distribuir intimacoes entre intimadores.
+- Retirar uma intimacao de um intimador e atribui-la a outro.
+- Acompanhar o andamento das diligencias.
+- Cadastrar, aprovar, rejeitar e remover intimadores.
+- Gerenciar funcoes e permissoes de usuarios.
+- Gerar relatorios individuais e gerais.
+- Solicitar alteracoes em acoes realizadas por outros administradores.
+
+Um administrador nao deve alterar unilateralmente uma acao de outro
+administrador. Deve existir um fluxo de solicitacao, analise e aceite
+pelo administrador responsavel pela acao original, com registro
+completo de auditoria.
+
+C) INTIMADORES
+
+- Visualizar somente intimacoes atribuidas a si.
+- Receber notificacoes de novas atribuicoes.
+- Abrir e consultar os dados da intimacao.
+- Iniciar uma diligencia.
+- Registrar checkpoints geograficos.
+- Pausar ou interromper uma diligencia, informando o motivo.
+- Finalizar uma diligencia selecionando um codigo de ocorrencia.
+
+A seguranca deve ser implementada no Supabase, com RLS e funcoes
+confiaveis no servidor. Nao basta esconder informacoes no HTML.
+
+4. IMPORTACAO E NORMALIZACAO DOS ARQUIVOS
+-----------------------------------------
+
+A TI precisa importar arquivos de diferentes formatos:
+
+- CSV
+- JSON
+- PDF
+- Arquivos especificos do cartorio, incluindo FEBRABAN .261.
+
+O sistema deve interpretar os dados, validar, normalizar e converter
+as informacoes para um modelo canonico de intimacao.
+
+A importacao deve preservar:
+
+- Arquivo original.
+- Identificacao do lote de importacao.
+- Data e usuario responsavel.
+- Formato e origem.
+- Resultado do processamento.
+- Registros aceitos e rejeitados.
+- Erros e avisos de validacao.
+- Dados originais e dados normalizados.
+- Evidencias utilizadas na classificacao.
+- Possibilidade de auditoria e rastreabilidade.
+
+PDF com texto selecionavel deve permitir extracao textual.
+PDF digitalizado, composto por imagens, exige OCR.
+
+Identificar os formatos que podem ser processados diretamente,
+os que exigem OCR e os que dependem de conversao ou tratamento
+adicional.
+
+Para o arquivo FEBRABAN .261, analisar o layout real, o manual e
+o codigo PHP em conjunto. Nao considerar coincidencias numericas
+como prova de que uma posicao corresponde a determinado campo.
+
+5. MODELO CANONICO DAS INTIMACOES
+---------------------------------
+
+Propor uma estrutura que permita armazenar os dados essenciais
+da intimacao, independentemente do formato de origem.
+
+Considerar, conforme comprovacao nos materiais:
+
+- Nome do intimado/devedor.
+- CPF ou CNPJ.
+- Endereco completo.
+- CEP.
+- Numero e complemento.
+- Municipio e localidade.
+- Numero do estabelecimento.
+- Protocolo ou identificador.
+- CDA, quando existente.
+- Apresentante.
+- Especie ou tipo de titulo.
+- Valor, quando aplicavel.
+- Dados de origem e identificacao do arquivo.
+- Categoria operacional.
+- Situacao atual.
+- Intimador responsavel.
+- Historico de atribuicoes.
+- Historico de diligencias.
+- Codigos de ocorrencia.
+
+Nao presumir que todos esses campos estao presentes em todos
+os formatos. Identificar campos obrigatorios, opcionais e
+dependentes da origem.
+
+6. CLASSIFICACAO DAS INTIMACOES
+--------------------------------
+
+O sistema precisa trabalhar com tres categorias operacionais:
+
+G  = Grandes Prioritarios
+GC = Grandes CDA
+P  = Terceira categoria, cuja nomenclatura oficial ainda precisa
+     ser confirmada nos materiais do cartorio.
+
+Existe uma regra preliminar identificada no codigo PHP legado:
+
+- G: apresentante informado, com excecoes para especies 9 e 61.
+- GC: especies 9 ou 61, exceto apresentantes 274 e 287.
+- P: apresentante nao informado.
+
+ATENCAO:
+Esses criterios sao provisoriamente identificados no codigo legado.
+Nao devem ser tratados como regra oficial confirmada sem validacao.
+
+Analisar:
+- Como o PHP determina essas categorias.
+- Quais campos alimentam cada criterio.
+- Se existem outras excecoes.
+- Se a regra depende da origem do arquivo.
+- Qual e a nomenclatura oficial da terceira categoria.
+- Se o manual ou outros documentos confirmam ou contradizem
+  esses criterios.
+
+Propor um mecanismo centralizado de classificacao, aplicado
+durante a importacao e mantido no registro da intimacao.
+
+Registrar, quando tecnicamente adequado:
+- Regra utilizada.
+- Versao da regra.
+- Dados considerados.
+- Resultado da classificacao.
+- Data do processamento.
+- Justificativa ou evidencia.
+
+Nao espalhar regras de classificacao em condicoes isoladas no HTML.
+
+7. DISTRIBUICAO E CONTROLE DE ATRIBUICOES
+-----------------------------------------
+
+Os administradores recebem os registros importados pela TI e
+podem distribuir as intimacoes entre os intimadores.
+
+Deve ser possivel:
+
+- Atribuir uma intimacao.
+- Retirar uma atribuicao.
+- Transferir para outro intimador.
+- Consultar quem realizou cada operacao.
+- Consultar quando ocorreu.
+- Consultar o motivo de uma transferencia, quando aplicavel.
+- Impedir atribuicoes conflitantes.
+
+A estrutura deve preservar o historico das atribuicoes, sem perder
+a rastreabilidade das anteriores.
+
+8. EXECUCAO DAS DILIGENCIAS
+---------------------------
+
+Ao entrar no sistema, o intimador deve visualizar notificacoes
+e intimacoes atribuidas a ele.
+
+Na listagem, deve ter acesso pelo menos a:
+
+- Nome do intimado.
+- CPF/CNPJ.
+- Endereco completo.
+- CEP.
+- Numero do estabelecimento.
+- Situacao da intimacao.
+
+Deve existir uma acao para iniciar a diligencia.
+
+REGRA DE CONCORRENCIA:
+
+Cada intimador pode manter somente uma diligencia ativa por vez.
+Nao pode iniciar outra enquanto a atual estiver ativa.
+
+A implementacao deve impedir essa situacao tambem no banco,
+inclusive em acessos simultaneos.
+
+A diligencia pode ser pausada ou interrompida, sempre com
+registro de uma justificativa breve.
+
+Quando pausada ou interrompida, a intimacao deve poder voltar
+a disponibilidade para outros intimadores, conforme as regras
+operacionais que forem confirmadas.
+
+O sistema deve registrar:
+- Inicio.
+- Pausas.
+- Retomadas, se permitidas.
+- Interrupcoes.
+- Finalizacao.
+- Responsavel.
+- Datas e horarios.
+- Motivos.
+- Historico de eventos.
+
+9. CHECKPOINTS E GEOLOCALIZACAO
+-------------------------------
+
+Durante a diligencia, o intimador deve poder registrar checkpoints.
+
+O checkpoint deve armazenar:
+- Latitude.
+- Longitude.
+- Data e horario.
+- Usuario responsavel.
+- Identificacao da diligencia.
+- Endereco ou localidade, quando resolvidos.
+- Estado do processamento da localizacao.
+
+Utilizar recursos gratuitos do OpenStreetMap para associar
+coordenadas a informacoes de endereco/localidade.
+
+DIFERENCA TECNICA IMPORTANTE:
+
+A captura das coordenadas GPS e realizada pelo recurso de
+geolocalizacao do dispositivo. O OpenStreetMap e utilizado
+para consulta e associacao de informacoes geograficas, como
+endereco e localidade.
+
+Se a consulta ao OpenStreetMap falhar:
+- Nao perder as coordenadas capturadas.
+- Registrar o checkpoint normalmente.
+- Marcar a resolucao do endereco como pendente.
+- Permitir nova tentativa ou atualizacao manual posterior.
+
+A falha do servico de geocodificacao nao pode impedir o registro
+do checkpoint.
+
+10. CODIGOS DE OCORRENCIA E FINALIZACAO
+---------------------------------------
+
+Ao finalizar uma diligencia, o intimador deve selecionar um
+codigo de ocorrencia em uma tabela especifica.
+
+Os codigos devem ser armazenados em estrutura propria, permitindo
+consulta, manutencao e validacao.
+
+REGRA OPERACIONAL INFORMADA:
+
+- Quando a ocorrencia for ASSINADA, a diligencia e a intimacao
+  devem ser encerradas.
+- Uma intimacao encerrada por assinatura nao deve ficar disponivel
+  para nova atribuicao, salvo reativacao por administrador.
+- Quando a ocorrencia for diferente de ASSINADA, a intimacao
+  retorna a situacao pendente e pode ser trabalhada novamente.
+
+Analisar os codigos reais disponiveis nos materiais e identificar
+qual codigo representa assinatura.
+
+Nao inventar codigos nem descricoes.
+
+Propor uma maquina de estados que diferencie claramente:
+- Pendente.
+- Atribuida.
+- Em diligencia.
+- Pausada ou interrompida.
+- Finalizada com assinatura.
+- Finalizada com outra ocorrencia e retornada a pendencia.
+- Reativada por administrador.
+
+Identificar eventuais ambiguidades entre pausa, interrupcao,
+finalizacao e retorno a pendencia.
+
+11. RELATORIOS E EXPORTACOES
+----------------------------
+
+Administradores devem gerar:
+
+- Relatorio individual por intimador.
+- Relatorio geral diario com todos os intimadores.
+- Relatorios de andamento.
+- Relatorios de ocorrencias.
+- Relatorios de atribuicoes e transferencias.
+- Relatorios de importacao e validacao.
+
+Formatos desejados:
+- CSV.
+- JSON.
+- PDF estruturado.
+
+O arquivo FEBRABAN e principalmente um formato de entrada.
+Nao presumir que os relatorios de saida precisem seguir o layout
+FEBRABAN.
+
+Os relatorios devem permitir rastrear periodo, responsavel,
+intimacoes, diligencias e resultados.
+
+12. AUDITORIA E SEGURANCA
+-------------------------
+
+Projetar auditoria para operacoes importantes:
+
+- Importacao.
+- Edicao e exclusao.
+- Classificacao.
+- Atribuicao e transferencia.
+- Inicio e finalizacao de diligencia.
+- Checkpoints.
+- Ocorrencias.
+- Reativacoes.
+- Aprovacao e rejeicao de usuarios.
+- Mudancas de permissao.
+- Solicitacoes entre administradores.
+
+Proteger dados pessoais e aplicar o principio do menor privilegio.
+
+Definir claramente as permissoes de TI, administradores e intimadores.
+
+Verificar:
+- RLS em todas as tabelas que contenham dados operacionais.
+- Funcoes executadas com privilegios controlados.
+- Validacao de identidade e papel.
+- Integridade referencial.
+- Restricoes contra duplicidade.
+- Protecao contra atribuicoes concorrentes.
+- Protecao contra alteracoes indevidas.
+
+13. VOLUME E DESEMPENHO
+----------------------
+
+Considerar o volume operacional estimado:
+
+- 2.000 a 3.000 diligencias por dia.
+- Picos superiores a 6.000 registros/dia.
+- Aproximadamente 20 intimadores.
+- Necessidade de consultas rapidas e relatorios diarios.
+
+A arquitetura deve ser adequada ao Supabase, considerando o plano
+gratuito como ambiente inicial.
+
+Avaliar indices, consultas, paginacao, funcoes, armazenamento
+de arquivos e limites operacionais.
+
+14. ENTREGAVEIS SOLICITADOS AO MUSE
+-----------------------------------
+
+Produzir um documento tecnico completo em Markdown (.md).
+
+O documento deve conter:
+
+A) DIAGNOSTICO DOS MATERIAIS
+- Arquivos analisados.
+- Arquivos ausentes.
+- Fatos confirmados.
+- Hipoteses.
+- Divergencias.
+- Pendencias.
+
+B) INTERPRETACAO DOS ARQUIVOS DO CARTORIO
+- Layout FEBRABAN.
+- Estrutura do .261.
+- Campos identificados.
+- Posicoes confirmadas.
+- Tipos e tamanhos.
+- Regras de leitura.
+- Validacoes.
+- Mapeamento para o modelo canonico.
+
+C) REGRAS DE NEGOCIO
+- Classificacao G, GC e P.
+- Atribuicoes.
+- Diligencias.
+- Checkpoints.
+- Ocorrencias.
+- Reativacoes.
+- Controle de usuarios.
+- Solicitacoes entre administradores.
+
+D) NOVA ARQUITETURA SUPABASE
+Apresentar proposta completa de banco, incluindo:
+- Nome de cada tabela.
+- Finalidade.
+- Colunas.
+- Tipos de dados.
+- Chaves primarias.
+- Chaves estrangeiras.
+- Relacionamentos.
+- Restricoes.
+- Indices.
+- Campos obrigatorios e opcionais.
+
+Evitar tabelas duplicadas ou entidades representadas de formas
+diferentes sem necessidade.
+
+E) SEGURANCA E PERMISSOES
+- Matriz de permissoes por perfil.
+- Politicas RLS.
+- Funcoes e triggers necessarios.
+- Limites de visibilidade de cada perfil.
+- Fluxo de aprovacao de usuarios.
+
+F) FLUXOS OPERACIONAIS
+Descrever passo a passo:
+- Importacao pela TI.
+- Validacao e classificacao.
+- Disponibilizacao aos administradores.
+- Distribuicao aos intimadores.
+- Execucao da diligencia.
+- Registro de checkpoints.
+- Finalizacao e ocorrencias.
+- Retorno a pendencia.
+- Reativacao.
+- Geracao de relatorios.
+
+G) PLANO DE IMPLEMENTACAO
+Organizar a implementacao em etapas, indicando dependencias,
+riscos, testes e criterios de validacao.
+
+H) PENDENCIAS PARA O CARTORIO
+Listar somente perguntas que nao possam ser respondidas com
+os materiais fornecidos.
+
+15. FORMATO E CRITERIOS DA RESPOSTA
+-----------------------------------
+
+Entregar um arquivo Markdown (.md), organizado com titulos,
+subtitulos, tabelas e listas quando necessario.
+
+O documento precisa ser suficientemente detalhado para servir
+como especificacao tecnica antes da criacao do novo banco.
+
+Nao gerar SQL definitivo nesta primeira analise.
+
+Nao executar alteracoes no Supabase.
+
+Nao propor exclusao ou redefinicao do banco atual nesta etapa.
+
+Nao transformar hipoteses em regras confirmadas.
+
+Nao omitir problemas encontrados apenas para apresentar uma
+arquitetura aparentemente completa.
+
+Quando uma decisao depender de confirmacao do cartorio, destacar
+a pendencia e apresentar alternativas tecnicas sem escolher
+arbitrariamente.
+
+OBJETIVO FINAL
+--------------
+
+Precisamos sair desta analise com uma especificacao tecnica
+confiavel para reconstruir o AtoNexo no Supabase.
+
+Somente depois da validacao dessa arquitetura iremos desenvolver
+o banco, testar as regras e, por ultimo, reconstruir as interfaces
+HTML dos tres perfis: TI, administrador e intimador.
+
+A prioridade e fidelidade ao processo real, integridade dos dados,
+seguranca, rastreabilidade e funcionamento operacional.
+</pre>
+  </article>
+</main>
+<footer>
+  AtoNexo — Documento de referência técnica
+</footer>
+</body>
+</html>
