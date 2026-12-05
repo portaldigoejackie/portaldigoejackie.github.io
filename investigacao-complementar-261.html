@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Investigação complementar — .261 e classificação G, GC e P</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#202938;font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+header{background:#142b4a;color:#fff;padding:30px 20px}
+header h1{max-width:1050px;margin:auto;font-size:clamp(23px,4vw,34px);line-height:1.3}
+main{max-width:1050px;margin:28px auto;padding:35px;background:#fff;border-radius:12px;box-shadow:0 3px 18px #172b4a12;overflow-wrap:anywhere}
+h1,h2,h3,h4{line-height:1.35}
+h2{color:#173c65;margin-top:32px;border-bottom:1px solid #e5eaf0;padding-bottom:8px}
+h3{color:#244d75;margin-top:25px}
+p{margin:12px 0}
+li{margin:6px 0}
+a{color:#1769aa;overflow-wrap:anywhere}
+code{background:#edf1f5;padding:2px 5px;border-radius:4px;font-family:Consolas,monospace}
+pre{background:#172333;color:#f0f4fa;padding:18px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+pre code{background:none;padding:0;color:inherit}
+.table-wrap{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #dce3eb;padding:10px;text-align:left;vertical-align:top}
+th{background:#eaf0f6;color:#173c65}
+blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid #4779a8;background:#f2f6fa}
+hr{border:0;border-top:1px solid #dce3eb;margin:25px 0}
+footer{text-align:center;color:#68778a;font-size:13px;padding:20px}
+@media(max-width:600px){main{margin:12px;padding:20px 16px;border-radius:8px}header{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header><h1>Investigação complementar — .261 e classificação G, GC e P</h1></header>
+<main>
+<h1>AtoNexo — Investigação Complementar: Layout FEBRABAN &quot;.261&quot; e Classificação G, GC e P</h1>
+<p><strong>Data:</strong> 05/12/2026 · <strong>Arquivo novo:</strong> <code>RELATORIO_261_ANONIMIZADO.txt</code> (cópia de trabalho em <code>~/workspace/atonexo/RELATORIO_261_ANONIMIZADO.txt</code>; original preservado em <code>workspace/user/files/RELATORIO_261_ANONIMIZADO_0_scof.txt</code>)</p>
+<p><strong>Base anterior:</strong> <code>relatorio-integrado.md</code> (05/12/2026) + <code>analise-completa-atonexo.md</code> (05/12/2026, seções A–H, dúvidas D-01 a D-40, pendências P-01 a P-22) + pacotes extraídos em <code>~/workspace/atonexo/extraido/</code> (41 arquivos).</p>
+<p><strong>Objetivo:</strong> descobrir como identificar, diretamente nos registros FEBRABAN &quot;.261&quot;, os dados necessários para determinar a categoria operacional de cada intimado — G (Grandes Prioritários), GC (Grandes CDA), P (Pequenos, nomenclatura ainda sujeita a confirmação oficial) — e estabelecer correspondência tecnicamente comprovada entre os campos do &quot;.261&quot; e os identificadores do PHP legado.</p>
+<p><strong>Legenda:</strong> <strong>FATO CONFIRMADO</strong> = comprovado diretamente por documento, código, manual ou contagem exata sobre o arquivo, com fonte citada · <strong>HIPÓTESE</strong> = interpretação plausível, não confirmada · <strong>DESCONHECIDO</strong> = nenhuma fonte do material permite afirmar · <strong>PENDÊNCIA</strong> = precisa de validação do cartório. Nenhum dado pessoal real (documento, nome completo ou endereço de pessoa) é reproduzido neste relatório; valores legíveis são citados apenas como padrões/posições (ex.: <code>CDA####/####</code>, <code>PORTO ALEGRE</code>, <code>RS</code>).</p>
+<hr>
+<h2>0. Metodologia</h2>
+<ol>
+<li>O arquivo anonimizado (15 MB, 273.239 linhas) <strong>não foi lido na íntegra</strong>: suas 4.968 fichas de registro <code>1D29</code> foram reconstruídas por script Python a partir dos blocos &quot;CONTEÚDO INTEGRAL POR POSIÇÃO&quot; (30 blocos de 20 posições, 001–600), gerando <code>~/workspace/atonexo/registros-261-reconstruidos.jsonl</code> (1 linha JSON por ficha, <code>{&quot;fid&quot;: n, &quot;rec&quot;: &quot;&lt;600 caracteres&gt;&quot;}</code>). Todas as contagens deste relatório são contagens exatas (<code>collections.Counter</code>) sobre essas 4.968 fichas reconstruídas.</li>
+<li>O PHP <code>EmitirIntimacaoForm.class.php</code> (768 linhas) foi relido integralmente, assim como os pacotes 04B (mapeamento), 04C (cruzamento), 04D (dependências), 04E (classes) e o manual FEBRABAN 4.3 protegido (pacote 05).</li>
+<li>Cada janela foi testada contra o layout do manual 4.3 (Header 17 campos, Transação 52 campos, Trailler 8 campos) e contra as afirmações dos relatórios anteriores — incluindo a verificação de conflitos entre o 04B e o novo relatório anonimizado.</li>
+</ol>
+<h3>0.1 Limitação central da anonimização (afeta todas as posições)</h3>
+<p><strong>FATO CONFIRMADO:</strong> os blocos integrais do relatório anonimizado foram impressos com os espaços à esquerda/direita colapsados — um bloco cujo conteúdo começa com espaços aparece deslocado para a esquerda na reconstrução. Consequências:</p>
+<ul>
+<li>Valores que começam com caractere não-espaço têm posição confiável (âncoras: <code>1D29</code> em 001–004, <code>09072026</code> em 228–235, <code>001</code> em 244–246, <code>PORTO ALEGRE</code> em 424–435).</li>
+<li>A posição exata de valores precedidos por espaços dentro de um bloco <strong>não pode ser certificada</strong> a partir deste relatório (casos: o sequencial <code>0002</code> no bloco 581–600 — valor certo, posição incerta entre 581–584 na reconstrução e 597–600 no manual; o <code>90110</code> no bloco 401–420; o <code>CDA</code> em 211 vs 212; o tipo de identificação do devedor em 341–343 vs 343–345; o prefixo do CEP do devedor; o token <code>P00</code> em 508–517; a primeira letra do bairro em 487 vs 488).</li>
+<li>O arquivo anonimizado contém <strong>somente as 4.968 fichas <code>1D29</code></strong> (detalhes). Nada sobre o header (<code>0D29</code>) ou o trailer (<code>9D29</code>) pode ser afirmado a partir dele.</li>
+<li><strong>Saldo destruído:</strong> 261–274 é <code>X</code>×14 em 100% das fichas — o saldo do título é irrecuperável; nenhuma comparação valor × saldo é possível.</li>
+<li><strong>Documentos mascarados:</strong> credor (005–018) 100% com <code>X</code>; documento do devedor (360–370) 100% com <code>X</code>; o documento principal do devedor (344–357, 14 caracteres) <strong>não</strong> foi mascarado com <code>X</code> — apenas sua posição foi embaralhada pelo deslocamento de bloco. O nome do devedor (298–342) está mascarado com <code>X</code>, mas o código de 3 letras em 290–292 <strong>não foi mascarado</strong> e é estável por devedor. Cruzando código + documento + endereço + bairro, devedores permanecem singularizáveis em muitos casos — por isso nenhum desses valores é reproduzido aqui.</li>
+<li><strong>CEP do devedor:</strong> sufixo <code>XXX</code> em 100%; só o prefixo de 5 dígitos sobreviveu, e sua posição é incerta. O CEP completo (8 dígitos) <strong>não</strong> é recuperável.</li>
+</ul>
+<h3>0.2 Resumo executivo (10 linhas)</h3>
+<ol>
+<li><strong>O PHP não calcula a categoria por registro: o operador escolhe G, GC ou P no formulário</strong> (<code>TRadioGroup</code>, linhas 59–61) e o PHP filtra os protocolos; não há gravação de categoria por protocolo no arquivo.</li>
+<li>Regra exata do PHP: <strong>G</strong> = <code>apresentante_id IS NOT NULL AND (especietitulo_id NOT IN (9,61) OR apresentante_id IN (274,287))</code>; <strong>GC</strong> = <code>apresentante_id IS NOT NULL AND (especietitulo_id IN (9,61) AND apresentante_id NOT IN (274,287))</code>; <strong>P</strong> = <code>apresentante_id IS NULL</code> (qualquer espécie).</li>
+<li><code>apresentante_id</code> e <code>especietitulo_id</code> são colunas da entidade <code>Protocolo</code> no banco legado <code>tab</code> — <strong>o PHP não contém</strong> mapeamento documento→apresentante, nem correspondência FEBRABAN→espécie, nem leitura de arquivo <code>.261</code> (zero ocorrências de <code>substr</code>/<code>fopen</code>/<code>FEBRABAN</code>/<code>remessa</code>/<code>261</code>).</li>
+<li>O arquivo anonimizado tem <strong>um único credor</strong> (ente municipal, 100% das fichas) com documento totalmente mascarado (005–018) — <strong>o apresentante não pode ser identificado pelo documento do credor neste arquivo</strong>.</li>
+<li><strong>Todos os 3.302 títulos do arquivo são textualmente CDA</strong> (<code>CDA#### #/####</code>, 100% das fichas), mas a janela 214–216 (espécie no manual) contém fragmentos do número da CDA (<code>A</code> + dígitos), <strong>não</strong> <code>CDA</code> — o manual 4.3 não descreve literalmente este arquivo nessa janela.</li>
+<li><strong>Não existe, no arquivo, nenhum campo que isole 9, 61, 274 ou 287</strong> — busca exaustiva: qualquer casamento é coincidência numérica (taxa compatível com o acaso).</li>
+<li>O bloco do sacador/credor (161–200) <strong>diverge do manual em ~8 posições</strong> (CEP em 161–168, cidade em 169–188, UF em 190–191) e <strong>conflita com o 04B</strong>, que afirmava CEP em 169–176 — conflito não resolvido, pendente do arquivo original.</li>
+<li>A declaração do portador <code>I</code> (posição 477, prevista no manual para CDA) está <strong>em branco em 100%</strong> das fichas.</li>
+<li><strong>Classificação automática na importação é possível, mas só com tabelas auxiliares</strong>: cadastro de apresentantes (documento → <code>apresentante_id</code>, incluindo 274/287) e tabela de espécies (código FEBRABAN → <code>especietitulo_id</code>, incluindo 9/61) — nenhuma das duas existe nos materiais.</li>
+<li>Com apenas este arquivo, <strong>nenhum registro pode ser classificado em G/GC/P</strong>: todos têm o mesmo credor e todos são textualmente CDA; sem as tabelas auxiliares, a única classificação derivável seria &quot;CDA, credor único, apresentante a confirmar&quot;.</li>
+</ol>
+<hr>
+<h2>1. Diagnóstico dos campos relevantes</h2>
+<h3>1.1 O que o arquivo anonimizado realmente contém</h3>
+<p><strong>FATO CONFIRMADO</strong> (contagens exatas sobre as 4.968 fichas reconstruídas):</p>
+<ul>
+<li><strong>4.968 fichas, todas <code>1D29</code></strong> (tipo 1, detalhe), sem header/trailer. Linhas originais 2–4.969 do arquivo <code>.261</code> (o arquivo-exemplo <code>CD291007.261</code> tem 4.970 registros: 1 header + 4.968 detalhes + 1 trailer, conforme o 04A).</li>
+<li><strong>3.302 títulos distintos</strong> (número 201–209), cada um com <strong>1 a 5 fichas</strong> (1 ficha: 2.154 títulos; 2: 824; 3: 200; 4: 54; 5: 70). <strong>Bijeção perfeita 1-para-1:</strong> cada número 201–209 corresponde a exatamente 1 identificador CDA (211–227) e a exatamente 1 protocolo (448–457), e vice-versa (3.302 ⟷ 3.302 ⟷ 3.302).</li>
+<li>Dentro de um título, <strong>valor (247–260), vencimento (236–243), CDA e protocolo são únicos</strong> (3.302/3.302 grupos); <strong>o que muda é o devedor</strong> (nome, documento, endereço, bairro) e o dígito em 289 (<code>A1</code>–<code>A5</code>), que é o <strong>rank do devedor dentro do título</strong> (1º devedor: 3.302 títulos; 2º: 1.148; 3º: 324; 4º: 124; 5º: 70; 0 divergências em 4.968 fichas). <strong>HIPÓTESE:</strong> 1 ficha por devedor do mesmo título — compatível com o campo 22 do manual (Nº de Controle do(s) Devedor(es), posição 297).</li>
+<li><strong>Data de emissão única:</strong> <code>09072026</code> em 100% das fichas (uma só data de emissão para o arquivo inteiro). <strong>Moeda única:</strong> <code>001</code> em 100%.</li>
+<li><strong>Valor do título (247–260, 14 dígitos, 2 decimais):</strong> todos numéricos; mín. R$ 608,77; máx. R$ 39.574,62; mediana R$ 1.171,72 por ficha. Por título distinto: soma R$ 5.837.639,01; mediana R$ 1.154,52; 1.403 títulos (42,5%) abaixo de R$ 1.000; 31 títulos ≥ R$ 10.000. A soma por ficha (R$ 8.974.568,27, com títulos repetidos 1–5×) <strong>não</strong> é o total de títulos distintos.</li>
+<li><strong>Vencimento (236–243):</strong> 64 datas distintas; 89,8% em março (dia 13: 3.464 fichas; dia 14: 912); anos 2025 (3.018), 2024 (1.449), 2023 (356), 2022 (119), 2021 (10), 2003–2010 (16). Ano do vencimento ≤ ano da CDA em todos os casos.</li>
+</ul>
+<h3>1.2 Tabela de janelas — o que foi medido</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Janela</th>
+<th>Distintos</th>
+<th>Conteúdo (padrão)</th>
+<th>Status</th>
+</tr></thead><tbody>
+<tr><td>001–004</td><td>1</td><td><code>1D29</code> — 100%</td><td>FATO, âncora</td></tr>
+<tr><td>005–018</td><td>1</td><td><code>X</code>×14 — 100% (doc. credor mascarado)</td><td>FATO</td></tr>
+<tr><td>020–064</td><td>1</td><td>Nome do credor (ente municipal) — 100%</td><td>FATO</td></tr>
+<tr><td>065–109</td><td>1</td><td>Mesmo nome do credor repetido — 100%</td><td>FATO</td></tr>
+<tr><td>110–123</td><td>1</td><td><code>XX</code> + espaços + <code>160</code> (121–123) — 100%</td><td>FATO</td></tr>
+<tr><td>124–168</td><td>1</td><td>Endereço do credor — 100% (contém nº <code>1300</code> e <code>5 ANDAR</code>)</td><td>FATO</td></tr>
+<tr><td>161–168</td><td>1</td><td>CEP do credor, 8 dígitos — 100%</td><td>FATO (posição) / <strong>diverge do manual</strong></td></tr>
+<tr><td>169–188</td><td>1</td><td>Cidade: <code>PORT</code> + espaços + <code>O ALEGRE</code> — 100%</td><td>FATO</td></tr>
+<tr><td>190–191</td><td>1</td><td><code>RS</code> — 100%</td><td>FATO</td></tr>
+<tr><td>199–200</td><td>1</td><td>Espaços — 100%</td><td>FATO</td></tr>
+<tr><td>201–209</td><td>3.302</td><td>Nº de 9 dígitos; prefixo = ano do vencimento (2 dígitos) em 99,78%</td><td>FATO</td></tr>
+<tr><td>211–227</td><td>3.302</td><td><code>CDA#### #/####</code> (ver §3)</td><td>FATO</td></tr>
+<tr><td>228–235</td><td>1</td><td><code>09072026</code> — 100%</td><td>FATO, âncora</td></tr>
+<tr><td>236–243</td><td>64</td><td>Datas de vencimento (ver §1.1)</td><td>FATO</td></tr>
+<tr><td>244–246</td><td>1</td><td><code>001</code> — 100%</td><td>FATO, âncora</td></tr>
+<tr><td>247–260</td><td>3.098</td><td>Valor do título, 14 dígitos</td><td>FATO</td></tr>
+<tr><td>261–274</td><td>1</td><td><code>X</code>×14 — 100% (saldo mascarado)</td><td>FATO</td></tr>
+<tr><td>275–294</td><td>1.169</td><td>Praça: <code>PORTO ALEGRE</code> + <code>A&lt;n&gt;</code> + código de 3 letras</td><td>FATO</td></tr>
+<tr><td>288–289</td><td>5</td><td><code>A1</code> 3.302; <code>A2</code> 1.148; <code>A3</code> 324; <code>A4</code> 124; <code>A5</code> 70</td><td>FATO</td></tr>
+<tr><td>295/296/297</td><td>1 cada</td><td>Espaço — 100% cada</td><td>FATO</td></tr>
+<tr><td>298–342</td><td>2.140</td><td>Nome do devedor mascarado; sempre inicia com 3 espaços</td><td>FATO (contagem)</td></tr>
+<tr><td>343–345 (literal)</td><td>71</td><td><code>200</code> 4.023 (80,98%); <code>001</code> 243; <code>100</code> 121; …</td><td><strong>Artefato — cruza 2 campos</strong> (ver §1.3)</td></tr>
+<tr><td>346–359 (literal)</td><td>3.720</td><td>13 dígitos + espaço: 4.679 (94,19%); 14 dígitos: 289 (5,81%)</td><td>Média (posição ±2)</td></tr>
+<tr><td>360–370</td><td>2</td><td><code> X</code>×10: 4.709; <code>0X</code>×10: 259</td><td>FATO</td></tr>
+<tr><td>371–415</td><td>3.608</td><td>Endereço do devedor mascarado; contém dígitos em 100%</td><td>FATO (contagem)</td></tr>
+<tr><td>416–423</td><td>89</td><td><code>     XXX</code> 4.667 (93,94%); <code>0    XXX</code> 64; demais 5 dígitos + <code>XXX</code></td><td>Baixa (posição)</td></tr>
+<tr><td>424–435</td><td>1</td><td><code>PORTO ALEGRE</code> — 100%</td><td>FATO, âncora</td></tr>
+<tr><td>441–442</td><td>1</td><td><code>RS</code> — 100%</td><td>FATO</td></tr>
+<tr><td>444–445</td><td>1</td><td><code>20</code> — 100%</td><td>FATO</td></tr>
+<tr><td>446–447</td><td>1</td><td><code>08</code> — 100%</td><td>FATO</td></tr>
+<tr><td>448–457</td><td>3.302</td><td>7 dígitos + espaço + <code>10</code> (456–457 = <code>10</code>, 100%)</td><td>FATO</td></tr>
+<tr><td>459–466</td><td>1</td><td><code>  072026</code> — 100% (461–466 = <code>072026</code>)</td><td>FATO</td></tr>
+<tr><td>467–476</td><td>1</td><td><code>0000000000</code> — 100%</td><td>FATO</td></tr>
+<tr><td>477</td><td>1</td><td>Espaço — 100% (<strong>manual prevê <code>I</code> p/ CDA — não observado</strong>)</td><td>FATO</td></tr>
+<tr><td>478–485</td><td>1</td><td><code>00000000</code> — 100%</td><td>FATO</td></tr>
+<tr><td>486–487</td><td>18</td><td>Espaço + letra (<code> C</code> 998; <code> S</code> 610; <code> P</code> 539; <code> M</code> 516; …; <code>  </code> 73)</td><td>Média</td></tr>
+<tr><td>488–507</td><td>93</td><td>Bairro (início real em 487, não 488); 73 fichas com bairro vazio (1,47%)</td><td>Média</td></tr>
+<tr><td>508–517</td><td>3</td><td><code>000P00    </code> 3.767 (75,83%); <code>000000P00 </code> 760; <code>00000P00  </code> 441 — <strong>nunca só zeros</strong></td><td>Média</td></tr>
+<tr><td>518–523</td><td>1</td><td><code>   000</code> — 100%</td><td>FATO</td></tr>
+<tr><td>524–556</td><td>1 cada</td><td>Zeros — 100%</td><td>FATO</td></tr>
+<tr><td>557/566/567</td><td>1 cada</td><td>Espaço — 100%</td><td>FATO</td></tr>
+<tr><td>558–565 / 568–577</td><td>1 cada</td><td>Espaços — 100%</td><td>FATO</td></tr>
+<tr><td>578–596</td><td>4.968</td><td>3 espaços + 4 dígitos + espaços (sequencial, valor = nº da ficha + 1)</td><td>Alta (valor) / Baixa (posição)</td></tr>
+<tr><td>597–600</td><td>1</td><td>Espaços — 100% (na reconstrução)</td><td>Baixa (posição)</td></tr>
+</tbody></table></div>
+<h3>1.3 Leitura corrigida do tipo de identificação do devedor</h3>
+<p><strong>FATO CONFIRMADO:</strong> a janela literal 343–345 (71 valores, <code>200</code> em 80,98%) <strong>cruza dois campos</strong> por deslocamento de bloco e não pode ser lida como tipo de identificação. A leitura corrigida, com forte evidência, é:</p>
+<ul>
+<li>Tipo de identificação verdadeiro <code>001</code>/<code>002</code>, lido em 341–343 (4.679 fichas com nome curto), 343–345 (259 fichas com nome longo) ou 342–344 (30 fichas intermediárias): <strong>tipo <code>002</code>: 4.039 (81,30%); tipo <code>001</code>: 929 (18,70%)</strong>.</li>
+<li>Evidência: (i) nas 289 fichas de nome longo a janela literal 343–345 já mostra <code>001</code> (243) / <code>002</code> (16) com documento de 14 dígitos em 346–359; (ii) nas 4.679 restantes, 341–343 é <code>002</code> (4.023) / <code>001</code> (656) e o documento corrigido em 344–357 tem 14 dígitos em 100% das fichas, com zeros à esquerda compatíveis com CPF zero-padded (tipo <code>002</code>: 11 dígitos significativos em 3.112, 10 em 609, 9 em 277, 8 em 25) e CNPJ (tipo <code>001</code>: 14 em 412, 13 em 123, 12 em 117).</li>
+<li><strong>Documentos distintos (344–357): 3.720</strong> para 4.968 fichas; o documento mais frequente aparece em 111 fichas. Mesmo documento → mesmo padrão de nome (0/3.720 com &gt;1 padrão) e mesmo código 290–292 (0/3.720 com &gt;1 código).</li>
+<li>No manual, campo 24 (343–345): <code>001</code> = CNPJ, <code>002</code> = CPF, ou zeros. <strong>HIPÓTESE:</strong> a leitura corrigida corresponde aos códigos do manual — mas a posição exata (±2) depende do deslocamento de bloco e precisa de confirmação com registros conhecidos.</li>
+</ul>
+<h3>1.4 O que o arquivo NÃO contém (ausências confirmadas)</h3>
+<p><strong>FATO CONFIRMADO:</strong></p>
+<ul>
+<li>Nenhum campo de <strong>apresentante</strong> (código ou nome) em nenhuma janela.</li>
+<li>Nenhum campo de <strong>espécie numérica</strong> (9, 61 ou qualquer outro ID inteiro de espécie).</li>
+<li>Nenhum campo de <strong>classificação</strong> (G, GC, P, valor de corte, quantidade de CDAs).</li>
+<li>Nenhum campo com o nome &quot;número da CDA&quot; — o identificador da CDA é textual (<code>CDA#### #/####</code>, §3).</li>
+<li>Declaração do portador <code>I</code> ausente (477 em branco em 100%), contrariando o manual para CDA.</li>
+<li>Saldo do título destruído pela anonimização (261–274).</li>
+<li>Header e trailer ausentes do arquivo anonimizado.</li>
+</ul>
+<hr>
+<h2>2. Mapeamento comprovado do credor/apresentante</h2>
+<h3>2.1 O que está no arquivo (credor)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Campo (rótulo do relatório preliminar)</th>
+<th>Posições (relatório preliminar)</th>
+<th>Posições (reconstrução por script)</th>
+<th>Tamanho</th>
+<th>Conteúdo</th>
+<th>Fonte</th>
+<th>Grau de confiança</th>
+</tr></thead><tbody>
+<tr><td>Credor — documento</td><td>5–18 (rótulo <code>XXXX</code>)</td><td>005–018</td><td>14</td><td><code>X</code>×14 em 100% das fichas — <strong>totalmente mascarado</strong></td><td>Relatório anonimizado, §1 &quot;CAMPOS IDENTIFICADOS&quot; + contagem</td><td><strong>Alta</strong> (mascarado)</td></tr>
+<tr><td>Credor — nome</td><td>20–59 (rótulo <code>XXXXX</code>)</td><td>020–064</td><td>45</td><td>Nome do credor (ente municipal), idêntico em 100%</td><td>Reconstrução, contagem exata</td><td><strong>Alta</strong></td></tr>
+<tr><td>Credor — endereço</td><td>(rótulo <code>XXXXXXX</code>)</td><td>124–168</td><td>45</td><td>Endereço do credor, idêntico em 100% (nº <code>1300</code>, <code>5 ANDAR</code>)</td><td>Reconstrução, contagem exata</td><td><strong>Alta</strong></td></tr>
+<tr><td>Credor — CEP</td><td>(rótulo <code>XXXXXXX</code>)</td><td>161–168</td><td>8</td><td>CEP do credor, 8 dígitos, idêntico em 100%</td><td>Reconstrução, contagem exata</td><td><strong>Alta</strong> (posição) / diverge do manual</td></tr>
+<tr><td>Credor — cidade/UF</td><td>—</td><td>169–188 / 190–191</td><td>20 / 2</td><td>Cidade + <code>RS</code>, idênticos em 100%</td><td>Reconstrução, contagem exata</td><td><strong>Alta</strong></td></tr>
+</tbody></table></div>
+<p><strong>FATO CONFIRMADO — 1 credor distinto no arquivo inteiro.</strong> Documento, nome, endereço, CEP, cidade e UF do credor são <strong>idênticos em 100%</strong> das 4.968 fichas. O nome do credor aparece repetido nos dois campos de nome (020–064, nome do cedente/favorecido no manual; e 065–109, nome do sacador/vendedor — o manual manda repetir o nome do cedente quando não há sacador). O credor é, portanto, ao mesmo tempo cedente e sacador neste arquivo.</p>
+<h3>2.2 O documento do credor pode localizar o <code>apresentante_id</code>?</h3>
+<p><strong>NÃO — neste arquivo, não. FATO CONFIRMADO:</strong></p>
+<ol>
+<li>O documento do credor está <strong>100% mascarado</strong> (<code>X</code>×14 em 005–018, em todas as fichas). Não há nenhum dígito legível para cruzar com qualquer cadastro. <strong>A anonimização impede, por si só, qualquer identificação do apresentante pelo documento do credor neste arquivo.</strong></li>
+<li>Mesmo sem o mascaramento, há <strong>um único credor</strong> no arquivo — não há variação que permita distinguir apresentantes, nem testar se documentos diferentes levam a apresentantes diferentes.</li>
+<li><strong>No PHP não existe</strong> nenhuma tabela, cadastro ou regra que relacione documentos de credores a <code>apresentante_id</code>: zero ocorrências de <code>credor</code>, <code>sacador</code> e <code>cedente</code>; nenhum lookup por documento ou por nome para obter <code>apresentante_id</code>; o <code>apresentante_id</code> chega pronto no <code>protocolo</code> (banco <code>tab</code>). Os únicos usos de <code>documento</code> no PHP são sobre o <strong>devedor/coobrigado</strong> (desvio de massa falida, linhas 471–479). <strong>FATO CONFIRMADO</strong> (PHP, releitura integral).</li>
+<li><strong>No manual FEBRABAN 4.3 não existe campo &quot;credor&quot;</strong> (a palavra aparece 1 única vez, no Anexo 3, letra C) e <strong>não existe campo &quot;apresentante&quot; no layout posicional da Remessa</strong> (ver §2.4). Não há tabela de correspondência código → apresentante no manual.</li>
+</ol>
+<h3>2.3 O nome do credor corresponde ao nome cadastrado do apresentante?</h3>
+<p><strong>DESCONHECIDO — não há evidência nos materiais.</strong> <strong>FATO CONFIRMADO:</strong> o nome do credor é legível e único no arquivo, mas <strong>não existe, em nenhum pacote, um cadastro de apresentantes</strong> (nome, documento ou ID) contra o qual confrontá-lo. Os nomes <code>apresentante</code> e <code>especietitulo</code> <strong>não aparecem em nenhuma linha do PHP</strong> como tabela. A classe <code>Protocolo</code> (que definiria os atributos) não está no pacote, assim como o schema do banco <code>tab</code>. Portanto:</p>
+<ul>
+<li>Não se pode afirmar que credor = apresentante; são entidades de sistemas diferentes (o <code>.261</code> fala em cedente/favorecido, sacador e portador; o PHP fala em <code>apresentante_id</code>).</li>
+<li><strong>HIPÓTESE (não comprovada):</strong> o credor deste arquivo (ente municipal) seria o apresentante dos títulos — plausível, mas sem nenhuma evidência documental. <strong>Não deve ser tratada como fato.</strong></li>
+<li><strong>DESCONHECIDO:</strong> se o mesmo documento/nome pode corresponder a mais de um <code>apresentante_id</code> (ex.: o mesmo ente com convênios distintos), ou se apresentantes diferentes compartilham o mesmo documento.</li>
+</ul>
+<h3>2.4 O identificador do apresentante aparece diretamente em outra posição do registro?</h3>
+<p><strong>NÃO — FATO CONFIRMADO.</strong> Busca exaustiva por <code>274</code> e <code>287</code> (valores exatos e substrings) em todas as janelas plausíveis e no registro inteiro: <strong>nenhum casamento exato como valor de campo</strong>; substrings <code>274</code> em 21 protocolos (0,42%) e <code>287</code> em 18 (0,36%) em 448–457, taxa compatível com o acaso em números de 7 dígitos; no registro inteiro (600 caracteres), <code>274</code>/<code>287</code> ocorrem em 112/120 fichas — esperado ao acaso. <strong>Qualquer casamento é coincidência numérica, não evidência.</strong></p>
+<p>O único campo do manual que poderia ser um &quot;código de apresentante&quot; é o <strong>campo 02, Número do Código do Portador (002–004)</strong>:</p>
+<ul>
+<li><strong>FATO (manual):</strong> no layout posicional é &quot;Código do Portador&quot; (código de compensação do banco ou nº de identificação do portador), tipo numérico, <strong>&quot;ALFANUMÉRICO PARA CDA&quot;</strong>.</li>
+<li><strong>FATO (manual, outros layouts):</strong> nos layouts de Desistência e Cancelamento existe &quot;Código do Apresentante 002–004&quot; e &quot;Nome do Apresentante 005–049&quot;; na parte XML, <code>h02</code>/<code>t02</code> = &quot;<strong>Código do apresentante</strong> (informar <code>999</code> se tiver mais de 3 dígitos)&quot;, <code>h03</code>/<code>t03</code> = &quot;Nome do apresentante&quot;, <code>h13</code> = &quot;Número de identificação do apresentante (opcional)&quot;; a mensagem de erro XML <code>1102</code> chama o campo 02 do Header de &quot;<strong>CÓDIGO DO APRESENTANTE INVÁLIDO</strong>&quot;.</li>
+<li><strong>HIPÓTESE (plausível, não confirmada):</strong> o código do portador (002–004) é o código do apresentante — mesma posição em todos os registros e layouts, e as mensagens XML usam o termo &quot;apresentante&quot; para o mesmo campo. Mas o layout posicional <strong>nunca afirma a equivalência</strong>, não há tabela de códigos no manual, e no arquivo <code>.261</code> as posições 002–004 trazem <code>D29</code> (não numérico), o que impede até validar o campo 02 contra o arquivo-exemplo.</li>
+<li><strong>FATO:</strong> os IDs <code>274</code> e <code>287</code> <strong>cabem</strong> em 3 posições, mas compatibilidade de tamanho não é evidência de correspondência — e o XML prevê códigos com mais de 3 dígitos (via <code>999</code> + <code>h13</code>).</li>
+</ul>
+<h3>2.5 Como tratar credores não cadastrados ou com documentos repetidos?</h3>
+<p><strong>DESCONHECIDO nos materiais — recomendação (não fato):</strong> como não existe cadastro de apresentantes nos pacotes, o tratamento deve ser definido pelo cartório (ver §7 e §8). O desenho recomendado é: documento do credor → lookup no cadastro de apresentantes; se não encontrado, o registro entra como <strong>&quot;apresentante não identificado&quot;</strong> (fila de revisão, nunca classificado automaticamente como P — porque P, no PHP, significa <code>apresentante_id IS NULL</code> no protocolo, o que é um estado do cadastro legado, não um &quot;não encontrado na importação&quot;); se o documento estiver associado a mais de um apresentante, o registro também vai para revisão, com a ambiguidade registrada. <strong>PENDÊNCIA</strong> para o cartório (P-01, P-02 em §7).</p>
+<hr>
+<h2>3. Mapeamento comprovado da espécie</h2>
+<h3>3.1 O que o manual diz sobre a espécie</h3>
+<p><strong>FATO CONFIRMADO (manual FEBRABAN 4.3, Anexo 1, págs. 23–24):</strong></p>
+<ul>
+<li>A espécie do título é o <strong>campo 12 da Transação, posições 214–216 (3 caracteres), tipo Alfabético</strong> no layout posicional (também Alfabético no Retorno e no XML <code>t12</code>). Correção a relatório anterior: <code>analise-completa-atonexo.md</code> §B.4.1 listava o campo 12 como &quot;Alfanumérico&quot; — o manual diz <strong>Alfabético</strong> nas três ocorrências.</li>
+<li>O Anexo 1 é uma tabela de <strong>39 códigos de 3 caracteres</strong> (ex.: <code>DM</code>, <code>DMI</code>, <code>DRI</code>, <code>CBI</code>, <code>DS</code>, <code>LC</code>, <code>NP</code>, <code>CH</code>, <code>CD</code>, <code>CDA</code>…).</li>
+<li><strong>Existe um código de espécie que significa CDA: <code>CDA</code> = &quot;Certidão da Dívida Ativa&quot;</strong> (Anexo 1, pág. 24). <strong>Não confundir com <code>CD</code></strong> = &quot;Confissão de Dívida – Apenas para fins de falência&quot;.</li>
+<li>As espécies <code>DMI</code>, <code>DRI</code> e <code>CBI</code> são as &quot;indicações&quot; (Header campo 11); as demais são &quot;originais&quot; (Header campo 12). <code>CDA</code> não é indicação — cai em &quot;originais&quot;.</li>
+</ul>
+<p><strong>FATO CONFIRMADO — marcadores de CDA no manual (7 menções, todas na Remessa posicional + XML):</strong></p>
+<ol>
+<li>Header campo 02: tipo &quot;Numérico / <strong>ALFANUMÉRICO PARA CDA</strong>&quot;.</li>
+<li>Transação campo 03: <strong>&quot;PARA CDA USAR VAZIO&quot;</strong> — Agência/Código do Cedente fica vazio para CDA.</li>
+<li>Transação campo 15: <strong>&quot;PARA &#x27;CDA&#x27; SEMPRE UTILIZAR VENCIMENTO À VISTA&quot;</strong> — valor de 8 dígitos, <strong>mascarado pela proteção como <code>[CEP_PROTEGIDO]</code></strong> no texto protegido.</li>
+<li>Transação campo 21: aceite <strong>&quot;PARA CDA USAR VAZIO&quot;</strong>.</li>
+<li>Transação campo 36: <strong>&quot;PARA CDA UTILIZAR A LETRA &#x27;I&#x27; (ENVIA IMAGEM)&quot;</strong> — mas a tabela do <strong>Anexo 3</strong> (Declaração do Portador) lista apenas as letras <strong>C, D, T, R, A, E, N, P</strong>; <strong>&quot;I&quot; não consta da tabela</strong>. O &quot;I&quot; existe só na descrição do campo 36 e no XML (<code>t36</code> = &quot;Fixo I – Imagem&quot;). Não confundir com o &quot;I&quot; do campo 49 (solicitar 2ª via do Instrumento) nem com o &quot;I&quot; do Anexo 2.</li>
+<li>Anexo 1: <code>CDA</code> = Certidão da Dívida Ativa.</li>
+<li>XML, <code>t15</code>: &quot;Para CDAs preencher com 9. Ex: 9999999 (a vista)&quot; — o exemplo exibe <strong>7 dígitos</strong> para um campo de 8. <strong>DESCONHECIDO qual é o valor correto</strong> (o texto protegido destruiu o valor nas duas ocorrências).</li>
+</ol>
+<p><strong>Conclusão do manual:</strong> &quot;CDA&quot; é identificável no arquivo por uma <strong>combinação</strong> de marcadores (espécie <code>CDA</code> no campo 12 + vencimento à vista no campo 15 + campo 03 vazio + campo 21 vazio + campo 36 = <code>I</code>), <strong>não</strong> por um campo único chamado &quot;CDA&quot; e <strong>não</strong> por um &quot;número da CDA&quot; — <strong>não existe campo com esse nome no manual</strong>.</p>
+<p><strong>FATO:</strong> a &quot;regra candidata de CDA (vencimento à vista + moeda vazia)&quot;, citada no relatório integrado §7.3 como pendente de validação, <strong>contradiz o manual em um ponto</strong>: o manual prevê moeda <code>001</code> (campo 16) e não prevê moeda vazia para CDA; o valor de vencimento à vista está mascarado, logo a regra não pode ser verificada a partir deste pacote.</p>
+<h3>3.2 O que o arquivo anonimizado mostra na janela 201–260</h3>
+<p><strong>FATO CONFIRMADO (contagens exatas):</strong> a janela 201–227 contém, em 100% das fichas, nesta ordem: um número de 9–10 dígitos (201–210), 1 espaço, o texto <code>CDA</code>, um sequencial de 4 dígitos, espaços, 1 dígito, <code>/</code> e o ano (4 dígitos). Formato-padrão: <strong><code>CDA#### #/####</code></strong>. O padrão casa <strong>4.968/4.968</strong> fichas.</p>
+<ul>
+<li><strong><code>CDA</code> em 212–214: 4.914 fichas (98,91%); em 211–213: 54 fichas (1,09%).</strong> As 54 são exatamente os fids <strong>1–16 e 4.931–4.968</strong>. Correlação perfeita: caractere 210 = espaço ⟺ <code>CDA</code> em 211 (54/54); caractere 210 = dígito ⟺ <code>CDA</code> em 212 (4.914/4.914).</li>
+<li><strong>Âncora fixa:</strong> <code>/AAAA</code> está em <strong>222–226 em 100%</strong> das fichas: <code>/2026</code>: 4.924 (99,11%); <code>/2025</code>: 32; <code>/2024</code>: 9; <code>/2023</code>: 3. O dígito em 221 é 0–9 quase uniforme (456–531 cada). Entre o sequencial e esse dígito há 2 espaços (4.914 fichas) ou 3 espaços (54 fichas) — a soma se compensa, mantendo <code>/AAAA</code> fixo.</li>
+<li><strong>Sequencial CDA:</strong> 4 dígitos, <strong>999 distintos</strong>, faixa 5.419–9.021 (início <code>8</code>: 4.802; <code>9</code>: 120; <code>5</code>: 26; <code>6</code>: 18; <code>7</code>: 2).</li>
+<li><strong>Número 201–209:</strong> 9 dígitos, <strong>3.302 distintos</strong>. <strong>Prefixo = ano do vencimento com 2 dígitos em 99,78%</strong> das 4.914 fichas principais (<code>25</code>⟷2025: 3.000; <code>24</code>⟷2024: 1.433; <code>23</code>⟷2023: 350; <code>22</code>⟷2022: 110; <code>21</code>⟷2021: 10; 11 exceções com prefixo <code>24</code> e vencimento 2025). Nas 54 fichas os prefixos são <code>02</code> (39), <code>03</code>/<code>04</code>/<code>07</code>/<code>09</code> (3 cada), <code>05</code> (2), <code>06</code> (1) e <strong>não</strong> seguem essa regra.</li>
+<li><strong>Por que 54 fichas diferem?</strong> <strong>FATO:</strong> são os fids 1–16 e 4.931–4.968 (início e fim do arquivo), com número de 9 dígitos + espaço em 210 e <code>CDA</code> em 211; as 38 últimas ainda trazem <code>RS22</code> em 192–193 em vez de <code>RS20</code>. <strong>HIPÓTESE:</strong> efeito de borda de impressão/lote (primeiras e últimas páginas do relatório impresso) combinado ao colapso de 1 espaço inicial no bloco 201–220 — ou campo numérico de comprimento variável (9 vs 10 dígitos) com <code>CDA</code> logo após 1 espaço. As duas leituras explicam os dados; o que é certo é a correlação 210-espaço ⟺ CDA-em-211 e a âncora <code>/AAAA</code> fixa em 222–226. <strong>DESCONHECIDO</strong> qual mecanismo é o verdadeiro.</li>
+<li><strong>Coincidência a não confundir:</strong> há 54 títulos com 4 devedores <strong>e</strong> 54 fichas com <code>CDA</code> em 211 — são dois &quot;54&quot; sem relação (216 fichas vs 54 fichas).</li>
+<li><strong>O que é o dígito em 221 (0–9, uniforme)?</strong> <strong>DESCONHECIDO</strong> — parcela, dígito verificador ou sequencial dentro do ano? <strong>PENDÊNCIA</strong> (D-02 em §7).</li>
+<li><strong>O que é o dígito em 210 (<code>0</code> em ~19% vs ~9% nos demais dígitos)?</strong> <strong>DESCONHECIDO</strong> — parte do número ou campo próprio? <strong>PENDÊNCIA</strong> (D-03 em §7).</li>
+</ul>
+<h3>3.3 A espécie pode ser identificada diretamente no &quot;.261&quot;?</h3>
+<p><strong>SIM — mas não onde o manual diz, e não como <code>especietitulo_id</code>.</strong> <strong>FATO CONFIRMADO:</strong></p>
+<ul>
+<li><strong>Todos os 3.302 títulos do arquivo são textualmente CDA</strong> (nenhum outro texto de espécie aparece em nenhuma ficha). A espécie textual é identificável com confiança alta pelo padrão <code>CDA#### #/####</code> em 211/212–226.</li>
+<li><strong>Mas a janela 214–216 (espécie no manual) contém fragmentos do identificador</strong> (<code>A</code> + 2 dígitos do sequencial CDA), <strong>não</strong> <code>CDA</code>. Ou seja: <strong>o manual 4.3 não descreve literalmente este arquivo nessa janela</strong> — o identificador da CDA está deslocado ~2 posições para a esquerda em relação ao layout do manual (ou o arquivo segue uma variante de layout).</li>
+<li><strong>Os marcadores de CDA do manual NÃO se confirmam neste arquivo:</strong> campo 03 (005–019) <strong>não</strong> está vazio (contém o documento mascarado do credor); campo 21 (296) está em branco — compatível com &quot;vazio para CDA&quot;, mas branco também é o padrão de &quot;sem aceite&quot;; campo 36 (477) está <strong>em branco em 100%</strong> (o manual prevê <code>I</code>); campo 15 (236–243) traz datas reais de vencimento (ex.: <code>13032025</code>), <strong>não</strong> vencimento à vista. <strong>Conclusão: neste arquivo, a única evidência de CDA é o texto <code>CDA#### #/####</code> — os demais marcadores do manual não se confirmam.</strong></li>
+<li><strong>Não existe correspondência entre o código FEBRABAN <code>CDA</code> e os <code>especietitulo_id</code> 9/61 em nenhuma fonte:</strong> são sistemas de codificação distintos (3 letras vs. inteiros), e nenhuma fonte do pacote os relaciona. A equivalência 9/61 = CDA no PHP é inferida de nomes de variáveis (<code>dt_venc_cda</code>) e comentários, não de cadastro legível. <strong>DESCONHECIDO</strong> se 9 e 61 são duas espécies distintas de CDA ou a mesma coisa com dois códigos — e <strong>DESCONHECIDO</strong> qual dos dois corresponderia a cada título deste arquivo (todos são textualmente <code>CDA</code>, sem distinção interna).</li>
+</ul>
+<h3>3.4 Não confundir: espécie × ocorrência × título × CDA</h3>
+<p><strong>FATO CONFIRMADO:</strong></p>
+<ul>
+<li><strong>Código de espécie</strong> (manual campo 12, 214–216; Anexo 1): sigla de 3 letras do tipo de título (<code>CDA</code>, <code>DMI</code>, …).</li>
+<li><strong>Código de ocorrência</strong> (manual campo 33 na Remessa, 458 — em branco; Anexo 2 no Retorno): não aparece neste arquivo (458 em branco em 100%).</li>
+<li><strong>Número do título</strong> (manual campo 13, 217–227): nesta arquivo, a janela 217–227 contém parte do identificador CDA (<code>4   8/2026 </code> e semelhantes) — não é um número de título isolável.</li>
+<li><strong>Identificação da CDA</strong>: o texto <code>CDA#### #/####</code> (211/212–226) — é o identificador do título <strong>neste</strong> arquivo, não um campo do manual.</li>
+<li><strong>Nosso Número</strong> (manual campo 11, 199–213): nesta arquivo, 199–213 contém <code>  </code> + número de 9 dígitos (201–209) + espaço + <code>CD</code> — o número de 9 dígitos (3.302 distintos, 1-para-1 com o título) é o melhor candidato a &quot;nosso número&quot;, mas <strong>HIPÓTESE</strong> (o manual não define &quot;número da CDA&quot;, e o 04B já alertava que interpretar 199–209 como documento seria erro — é sub-janela de um campo alfanumérico de 15 posições).</li>
+</ul>
+<hr>
+<h2>4. Cruzamento com as regras PHP</h2>
+<h3>4.1 Transcrição literal da regra de classificação (correção da formulação recebida)</h3>
+<p><strong>FATO CONFIRMADO</strong> — <code>EmitirIntimacaoForm.class.php</code>, linhas 59–61 e 316–330 (1ª ocorrência) / 399–414 (2ª ocorrência, texto idêntico):</p>
+<pre><code>
+// linhas 59-61 — a opção nasce aqui, escolhida pelo operador
+
+$opcao = new TRadioGroup(&#x27;opcao&#x27;);
+
+$opcao-&gt;addItems(array(&#x27;G&#x27; =&gt; &#x27;Grandes (Prioritários)&#x27;, &#x27;GC&#x27; =&gt; &#x27;Grandes (CDA)&#x27;, &#x27;P&#x27; =&gt; &#x27;Pequenos&#x27;));
+
+$opcao-&gt;setValue(&#x27;G&#x27;);
+
+</code></pre>
+<pre><code>
+// linhas 316-330 — filtro aplicado duas vezes (verificação de &quot;protocolos não zoneados&quot; e seleção)
+
+if($data-&gt;opcao == &#x27;G&#x27;)
+
+{
+
+    $crit-&gt;add(new TFilter(&#x27;apresentante_id&#x27;, &#x27;is not&#x27;, NULL));
+
+    $crit-&gt;add(new TFilter(&#x27;&#x27;, &#x27;&#x27;, &quot;NOESC:(especietitulo_id not in (9, 61) or apresentante_id in (274, 287))&quot;));
+
+}
+
+else if($data-&gt;opcao == &#x27;GC&#x27;)
+
+{
+
+    $crit-&gt;add(new TFilter(&#x27;apresentante_id&#x27;, &#x27;is not&#x27;, NULL));
+
+    $crit-&gt;add(new TFilter(&#x27;&#x27;, &#x27;&#x27;, &quot;NOESC:(especietitulo_id in (9, 61) and apresentante_id not in (274, 287))&quot;));
+
+}
+
+else if($data-&gt;opcao == &#x27;P&#x27;)
+
+{
+
+    $crit-&gt;add(new TFilter(&#x27;apresentante_id&#x27;, &#x27;is&#x27;, NULL));
+
+}
+
+else
+
+{
+
+    throw new Exception(&#x27;Selecione uma opção.&#x27;);
+
+}
+
+</code></pre>
+<p><strong>Regra exata:</strong></p>
+<div class="table-wrap"><table><thead><tr>
+<th>Opção</th>
+<th>Rótulo (linha 60)</th>
+<th>Condição exata</th>
+</tr></thead><tbody>
+<tr><td><strong>G</strong></td><td>Grandes (Prioritários)</td><td><code>apresentante_id IS NOT NULL</code> <strong>E</strong> (<code>especietitulo_id NOT IN (9, 61)</code> <strong>OU</strong> <code>apresentante_id IN (274, 287)</code>)</td></tr>
+<tr><td><strong>GC</strong></td><td>Grandes (CDA)</td><td><code>apresentante_id IS NOT NULL</code> <strong>E</strong> (<code>especietitulo_id IN (9, 61)</code> <strong>E</strong> <code>apresentante_id NOT IN (274, 287)</code>)</td></tr>
+<tr><td><strong>P</strong></td><td>Pequenos</td><td><code>apresentante_id IS NULL</code> (sem qualquer condição de espécie)</td></tr>
+</tbody></table></div>
+<p><strong>Tabela-verdade</strong> (derivação direta dos filtros):</p>
+<div class="table-wrap"><table><thead><tr>
+<th><code>apresentante_id</code></th>
+<th><code>especietitulo_id</code></th>
+<th>Resultado</th>
+</tr></thead><tbody>
+<tr><td>informado, ≠ 274 e ≠ 287</td><td>≠ 9 e ≠ 61</td><td><strong>G</strong></td></tr>
+<tr><td>informado, ≠ 274 e ≠ 287</td><td>9 ou 61</td><td><strong>GC</strong></td></tr>
+<tr><td>274 ou 287</td><td>9 ou 61</td><td><strong>G</strong></td></tr>
+<tr><td>274 ou 287</td><td>≠ 9 e ≠ 61</td><td><strong>G</strong></td></tr>
+<tr><td><code>NULL</code></td><td>qualquer valor (inclusive 9 ou 61)</td><td><strong>P</strong></td></tr>
+</tbody></table></div>
+<h3>4.2 Correção da formulação recebida</h3>
+<p><strong>FATO CONFIRMADO:</strong> a formulação recebida para esta investigação (&quot;G: apresentante informado, com exceções para espécies 9 e 61, além dos apresentantes 274 e 287; GC: espécies 9 ou 61, exceto apresentantes 274 e 287&quot;) é ambígua e induz ao erro. O correto, lido no código, é:</p>
+<ul>
+<li><strong>Espécies 9 e 61 são a condição de GC e a exclusão de G</strong> — não uma &quot;exceção&quot; genérica. Em G elas são excluídas (<code>NOT IN (9,61)</code>); em GC elas são exigidas (<code>IN (9,61)</code>).</li>
+<li><strong>Apresentantes 274 e 287 não são exceção só de G nem só de GC: são a mesma exceção nas duas branches, com polaridade oposta.</strong> Em G aparecem como resgate por <code>OR</code> (<code>... or apresentante_id in (274, 287)</code>): um título 9/61 de 274/287 volta para G. Em GC aparecem como exclusão por <code>AND NOT</code> (<code>... and apresentante_id not in (274, 287)</code>): o mesmo título 9/61 de 274/287 sai de GC. É <strong>uma única regra de fronteira</strong> (&quot;9/61 de 274/287 é G, não GC&quot;), expressa duas vezes.</li>
+<li><strong>P não tem exceção de espécie.</strong> Um protocolo com espécie 9 ou 61 e <code>apresentante_id IS NULL</code> cai em P, não em GC.</li>
+<li>Dentro de <code>apresentante_id IS NOT NULL</code>, G e GC são complementares e exaustivos: todo protocolo com apresentante informado cai em exatamente um dos dois. <strong>Não há &quot;não classificado&quot; no PHP.</strong></li>
+</ul>
+<h3>4.3 O ponto mais importante: a classificação NÃO é calculada por registro no PHP</h3>
+<p><strong>FATO CONFIRMADO:</strong> a classificação <strong>não é calculada nem gravada por registro</strong>. O operador escolhe <code>G</code>, <code>GC</code> ou <code>P</code> no formulário e o PHP filtra os protocolos que se enquadram na opção escolhida (<code>emitirIntimacao($params)</code>, linhas 96–747). Não há nenhum <code>INSERT</code>/<code>UPDATE</code> de categoria por protocolo neste arquivo; o que se grava por opção é apenas o nome do processo executado (<code>Processo::gravaExecucao</code>, linhas 369–382: <code>IntimacaoGrandesBancos</code> / <code>IntimacaoGrandesCDA</code> / <code>IntimacaoPequenos</code>).</p>
+<p><strong>Consequência para o AtoNexo:</strong> a automação da classificação na importação é um comportamento <strong>novo</strong>, não uma transposição do PHP — o PHP nunca classificou um protocolo individualmente; ele filtrou lotes por opção escolhida. No novo Supabase, a classificação deve ser <strong>computada por intimação na importação</strong> (com regra, versão e evidência registradas), como já recomendado na análise completa (§C.1 e §D).</p>
+<h3>4.4 Origem de <code>apresentante_id</code> e <code>especietitulo_id</code></h3>
+<p><strong>FATO CONFIRMADO:</strong></p>
+<ul>
+<li><strong>Banco e transação:</strong> <code>TTransaction::open(&#x27;tab&#x27;)</code> (linhas 101–102; reabertura na linha 692). Todo o processo lê o <strong>banco legado <code>tab</code></strong>, não o Supabase/AtoNexo.</li>
+<li><strong>Modelo:</strong> <code>$repository = new TRepository(&#x27;Protocolo&#x27;)</code> (linha 273); <code>$protocolos = $repository-&gt;load($criteria)</code> (linha 421). <code>apresentante_id</code> e <code>especietitulo_id</code> são filtros do repositório <code>Protocolo</code> — atributos do objeto <code>$prot</code> / colunas da entidade <code>protocolo</code>. A espécie é qualificada explicitamente só na linha 392 (<code>protocolo.especietitulo_id</code>).</li>
+<li><strong>Único JOIN do arquivo:</strong> <code>protocolo,agente_cambiario</code> (linha 308), junção <code>protocolo_id = protocolo.id</code> (linha 311). <strong>Não há JOIN com nenhuma tabela de apresentante ou de espécie, nem <code>SELECT</code> que liste essas colunas.</strong></li>
+<li><strong>HIPÓTESE (não confirmada):</strong> pelos nomes (<code>*_id</code>) e pelos literais inteiros, são chaves estrangeiras inteiras — <code>protocolo.apresentante_id</code> para um cadastro de apresentantes e <code>protocolo.especietitulo_id</code> para um cadastro de espécies de título no banco <code>tab</code>.</li>
+<li><strong>DESCONHECIDO:</strong> os nomes das tabelas referenciadas (<code>apresentante</code>? <code>especietitulo</code>? — nenhum dos dois nomes aparece em nenhuma linha do PHP), a existência/conteúdo desses cadastros, as FKs, e <strong>onde e quando <code>apresentante_id</code> e <code>especietitulo_id</code> são preenchidos no protocolo</strong> (em que importação/apontamento anterior — este arquivo só os consome, já populados). A classe <code>Protocolo</code> <strong>não está no pacote</strong>.</li>
+</ul>
+<h3>4.5 O que são 9, 61, 274 e 287 — e o que NÃO se sabe</h3>
+<p><strong>FATO CONFIRMADO — só existem como números no PHP.</strong> Ocorrências: 9/61 nas linhas 319, 324, 402, 407, 518, 613, 678 (comentada); 274/287 nas linhas 319, 324, 402, 407; 10 apenas no bloco comentado (linha 658).</p>
+<ul>
+<li><strong>Espécies 9 e 61:</strong> nenhum nome, descrição ou cadastro no arquivo. O que o código permite afirmar é apenas o comportamento: são as espécies que (i) definem GC quando o apresentante não é 274/287, (ii) recebem as datas preferenciais <code>$dt_venc_cda</code>/<code>$dt_int_cda</code> (linhas 518 e 613), e (iii) eram excluídas do registro Pinpag comentado. O rótulo <code>GC =&gt; &#x27;Grandes (CDA)&#x27;</code> (linha 60), o processo <code>IntimacaoGrandesCDA</code> e os comentários &quot;calcula vencimento cda/cj&quot; / &quot;se CDA, data preferencial CDA&quot; associam 9/61 à sigla CDA. <strong>A sigla &quot;CDA&quot; nunca é expandida no arquivo</strong> — afirmar que significa &quot;Certidão de Dívida Ativa&quot; é <strong>HIPÓTESE</strong> (plausível, não provada aqui).</li>
+<li><strong>Apresentantes 274 e 287:</strong> nenhum nome, documento, motivo ou cadastro no arquivo. Sabe-se apenas o comportamento: com espécie 9/61, saem de GC e vão para G. <strong>DESCONHECIDO</strong> quem são e por que escapam de GC.</li>
+<li><strong>Não há tabela de espécies nem de apresentantes no PHP</strong> (nenhum array/mapa <code>id =&gt; nome</code>, nenhuma query a essas tabelas).</li>
+<li><strong>DESCONHECIDO:</strong> se os IDs inteiros 9/61 correspondem a algum código do Anexo 1 do manual FEBRABAN 4.3 — são sistemas de codificação distintos e nenhuma fonte do pacote os relaciona.</li>
+</ul>
+<h3>4.6 O PHP lê o arquivo <code>.261</code>? <strong>NÃO</strong></h3>
+<p><strong>FATO CONFIRMADO:</strong> zero ocorrências de <code>FEBRABAN</code>, <code>febraban</code>, <code>remessa</code>, <code>261</code>, <code>substr</code>, <code>str_pad</code>, <code>fopen</code>, <code>file_get_contents</code> e de qualquer código de espécie de 3 caracteres / Anexo 1 no PHP. As únicas fontes de dados são o banco <code>tab</code> (<code>protocolo</code>, <code>agente_cambiario</code>, <code>boleto</code>, <code>configuracao</code>, <code>classe_valor</code>/<code>intervalo_classe_valor</code>, <code>magistrado</code>, <code>procuracao</code>) e as 20 chaves de <code>Configuracao::newFromChave(...)</code> (linhas 110–129, valores <strong>DESCONHECIDOS</strong>). A saída do processo é a emissão de intimações e boletos, não um arquivo.</p>
+<h3>4.7 Filtros que acompanham a classificação (não são classificação, mas condicionam quem entra)</h3>
+<p><strong>FATO CONFIRMADO:</strong> em ambas as ocorrências o filtro G/GC/P soma-se a <code>estadoprotocolo_id = $ESTADO_PROTOCOLO_APONTADO</code> (valor vindo de <code>Configuracao</code>, linhas 310 e 398; valor <strong>DESCONHECIDO</strong>) e a data de apresentação (linhas 312 e 389–399). Na 1ª ocorrência somam-se ainda <code>dt_apresentacao = hoje</code>, <code>tipoagentecambiario_id IN (devedor, coobrigado)</code> e <code>zonaintimacao_id IS NULL</code> (linhas 312–314) — checagem que dispara <code>&#x27;Há protocolos não zoneados. Favor conferir.&#x27;</code> (linha 340). Nenhum filtro de valor, saldo, quantidade de títulos ou de CDAs aparece na classificação; o único uso de valor é o cálculo do boleto (linha 598).</p>
+<h3>4.8 Outras exceções/valores no PHP (não são exceção de classificação)</h3>
+<p><strong>FATO CONFIRMADO:</strong></p>
+<ol>
+<li><strong>Sentença judicial — só muda a data, não a categoria</strong> (linhas 389–399): <code>CASE WHEN</code> com <code>$dt_apres_sentenca_judicial</code> quando <code>protocolo.especietitulo_id</code> é igual ao valor de <code>ESPECIE_TITULO_SENTENCA_JUDICIAL</code> (valor <strong>DESCONHECIDO</strong>) ou quando <code>apresentante_id IS NULL</code> e o número está numa lista de 6 números de protocolo — lista <strong>mascarada como <code>[CEP_REMOVIDO]</code> na linha 394</strong>, irrecuperável nesta cópia.</li>
+<li><strong>Espécie 10 (cheque) — regra desativada, comentada</strong> (linhas 655–676): &quot;DESATIVADO POR SOLICITAÇÃO JUSSARA - LUIZ 20/10/2023&quot;. Não afeta a classificação nem o fluxo ativo.</li>
+<li><strong>Massa falida — desvio de fluxo</strong> (linhas 471–503): devedor com <code>fl_falido = &#x27;S&#x27;</code> e documento em <code>magistrado</code>/<code>procuracao</code> vai direto para INTIMADO. Não reclassifica.</li>
+<li><strong>Coobrigado via correio em zona 20 — notificação sem boleto</strong> (linhas 619–626). Não reclassifica.</li>
+<li><strong>Travas por opção/dia</strong> (linhas 345–367): cada opção só executa 1×/dia; G/GC exigem <code>ConsolidacaoGrandes</code> no dia, P exige <code>ConsolidacaoPequenos</code>. São travas do processo de emissão, não critérios de classificação.</li>
+<li>Nenhum outro valor de espécie ou de apresentante é fixado no código além de 9, 61, 10 (comentado) e 274, 287.</li>
+</ol>
+<h3>4.9 Dependências do PHP — o que falta para validar a regra</h3>
+<p><strong>FATO CONFIRMADO</strong> (pacotes 04D/04E): o pacote continha <strong>1 único arquivo PHP</strong>; <code>INCLUDE_REQUIRE: 0</code>, <code>CLASSES_IMPORTADAS: 0</code>, 63 instanciações + 1 herança = 64 referências, <strong>todas &quot;NAO LOCALIZADO PELO NOME&quot;</strong>. Herança: <code>class EmitirIntimacaoForm extends TPage</code> (linha 6). Framework (HIPÓTESE Adianti, pelas classes <code>T*</code>) e classes de domínio (<code>Protocolo</code>, <code>Configuracao</code>, <code>Boleto</code>, <code>Processo</code>, <code>EnderecoHandler</code>, <code>FormatacaoHandler</code>, entre outras) <strong>não estão no pacote</strong>.</p>
+<p><strong>Ressalva sobre o 04E:</strong> <code>02_LISTA_UNICA_DE_CLASSES.txt</code> lista 22 nomes distintos e é mecanicamente correta nesse escopo, mas <strong>não cobre classes usadas só estaticamente</strong> — <code>Configuracao</code>, <code>Processo</code>, <code>BloquetosCorreioUbuntu</code>, <code>TTransaction</code>, <code>TSession</code>, <code>EnderecoHandler</code>, <code>FormatacaoHandler</code>, <code>HistoricoProtocolo</code>, <code>OcorrenciaIntimacao</code>, <code>EnvioBoletoBradesco</code> e <code>GerarPinpag</code> não aparecem nela. Quem somar 04D + 04E sem notar os escopos subconta as dependências.</p>
+<p><strong>Consequência prática:</strong> sem a classe <code>Protocolo</code>, sem o schema do banco <code>tab</code> e sem os valores de <code>Configuracao</code>, não dá para executar nem validar por execução nada do que foi transcrito — só por leitura. Isso não enfraquece a transcrição da regra (o texto do filtro é literal e duplicado), mas impede confirmar tipos de coluna, FKs e os valores de configuração que a cercam.</p>
+<hr>
+<h2>5. Matriz de classificação G, GC e P</h2>
+<h3>5.1 Matriz técnica (origem no &quot;.261&quot; → identificador legado → utilização)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Informação</th>
+<th>Origem no &quot;.261&quot;</th>
+<th>Identificador no sistema legado</th>
+<th>Utilização</th>
+<th>Status</th>
+</tr></thead><tbody>
+<tr><td>Credor/apresentante</td><td><strong>Documento do credor, 005–018 (14 posições)</strong> — totalmente mascarado (<code>X</code>×14, 100%); nome do credor em 020–064 (único credor no arquivo)</td><td><code>apresentante_id</code> (coluna de <code>protocolo</code> no banco <code>tab</code>)</td><td>G, GC ou P</td><td><strong>FALTA:</strong> o documento real do credor (mascarado) + o cadastro de apresentantes (documento → <code>apresentante_id</code>, incluindo quem são 274/287). Sem eles, <strong>não é possível</strong> derivar <code>apresentante_id</code> do arquivo.</td></tr>
+<tr><td>Espécie do título</td><td><strong>Texto <code>CDA#### #/####</code> em 211/212–226</strong> (100% das fichas); a janela do manual para espécie (214–216) contém fragmentos do número da CDA, não <code>CDA</code></td><td><code>especietitulo_id</code> (coluna de <code>protocolo</code> no banco <code>tab</code>; 9 e 61 = espécies que definem GC)</td><td>G ou GC</td><td><strong>FALTA:</strong> a tabela de correspondência código FEBRABAN (<code>CDA</code>) → <code>especietitulo_id</code> (9? 61? outro?). Todos os títulos deste arquivo são textualmente <code>CDA</code>, mas não se sabe se correspondem a 9, a 61, ou a ambos — nem como distinguir 9 de 61.</td></tr>
+<tr><td>Categoria final</td><td>Regra PHP (§4.1), aplicada sobre <code>apresentante_id</code> + <code>especietitulo_id</code> do banco legado — <strong>não sobre posições do arquivo</strong></td><td>G / GC / P (opção do formulário no PHP; no AtoNexo, categoria computada por intimação na importação)</td><td>Classificação</td><td><strong>FALTA:</strong> validação oficial da regra pelo cartório + as duas tabelas auxiliares acima. Sem elas, a categoria <strong>não pode ser computada</strong> a partir do <code>.261</code>.</td></tr>
+</tbody></table></div>
+<h3>5.2 O que o arquivo permite classificar hoje (teste da classificação)</h3>
+<p><strong>FATO CONFIRMADO:</strong> aplicando-se a regra do PHP ao que o arquivo efetivamente contém:</p>
+<ul>
+<li><strong>Apresentante:</strong> 1 único credor em 100% das fichas, documento mascarado → <code>apresentante_id</code> <strong>indeterminável</strong> (não se sabe se é 274, 287, outro, ou se o credor sequer está cadastrado como apresentante).</li>
+<li><strong>Espécie:</strong> 100% dos títulos são textualmente <code>CDA</code> → <strong>se</strong> <code>CDA</code> corresponder a 9 ou 61 (hipótese não confirmada), e <strong>se</strong> o apresentante estiver informado e não for 274/287, todos seriam <strong>GC</strong>; se o apresentante for 274 ou 287, todos seriam <strong>G</strong>; se o apresentante não estiver cadastrado (<code>NULL</code>), todos seriam <strong>P</strong> — três resultados mutuamente excludentes, decididos por informações que <strong>não estão no arquivo</strong>.</li>
+<li><strong>Conclusão do teste:</strong> com apenas este arquivo, <strong>nenhum registro pode ser classificado em G/GC/P</strong>. O arquivo prova que os títulos são CDA e de um único credor; todo o resto da classificação depende de tabelas auxiliares externas.</li>
+</ul>
+<h3>5.3 Conflitos entre fontes relevantes para a matriz</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Conflito</th>
+<th>Fonte A</th>
+<th>Fonte B</th>
+<th>Impacto na classificação</th>
+</tr></thead><tbody>
+<tr><td>CEP do sacador: 169–176 (manual) vs 161–168 (relatório anonimizado)</td><td>Manual 4.3, campo 08 + 04B (CEP em 169–176 em 4.968/4.968)</td><td>Relatório anonimizado (CEP legível em 161–168; 169–176 = <code>PORT</code>)</td><td><strong>Não resolvido.</strong> Afeta a validação do layout, não a classificação diretamente — mas mostra que o arquivo pode seguir variante de layout, o que enfraquece qualquer mapeamento posicional não validado. <strong>PENDÊNCIA</strong> (D-01 em §7).</td></tr>
+<tr><td>Espécie em 214–216 (manual) vs identificador CDA em 211/212–226 (arquivo)</td><td>Manual, campo 12 + Anexo 1</td><td>Contagem exata no anonimizado</td><td><strong>Não resolvido.</strong> O arquivo não segue o manual literalmente nessa janela; a espécie só é identificável pelo texto <code>CDA</code>, não pela posição 214–216.</td></tr>
+<tr><td>Declaração do portador <code>I</code> para CDA (manual) vs branco em 477 (arquivo, 100%)</td><td>Manual, campo 36</td><td>Contagem exata no anonimizado</td><td>O marcador <code>I</code> não se confirma; não usar como detector de CDA.</td></tr>
+<tr><td>Campo 37 (478–485) e campo 40 (508–517) devem ser zeros na Remessa (manual) vs padrões de 8 dígitos no 04B</td><td>Manual</td><td>04B (CEP/TELEFONE em 478–485 e 508–517, 4.968/4.968)</td><td><strong>Resolvido como artefato:</strong> no anonimizado, 478–485 = <code>00000000</code> (zeros — compatível com o manual; o &quot;padrão CEP/telefone&quot; do 04B é a regex casando zeros) e 508–517 contém o token <code>P00</code> (nunca só zeros — <strong>não resolvido</strong>, significado DESCONHECIDO).</td></tr>
+<tr><td>Classificação: critério pendente (documentação, <code>criterio: null</code>) vs critério implementado no PHP</td><td>Pacote 03 (dicionário/manual)</td><td>PHP, linhas 316–330 / 399–414</td><td><strong>Não resolvido.</strong> O PHP implementa um critério que nunca foi validado como regra oficial do cartório. Não transplantar como definitivo.</td></tr>
+<tr><td>CHECK do banco <code>categoria IN (&#x27;prioritario&#x27;,&#x27;comum&#x27;)</code> vs 3 grupos G/GC/P</td><td>Supabase (<code>05_CONSTRAINTS.csv</code>)</td><td>Documentação + PHP</td><td><strong>Não resolvido.</strong> Sem mapeamento entre os dois vocabulários; a nova arquitetura deve resolver (ver §8).</td></tr>
+</tbody></table></div>
+<hr>
+<h2>6. Exemplos técnicos de registros</h2>
+<p>Os exemplos usam fichas reais do arquivo anonimizado, citadas por número e linha original, mas <strong>só com padrões/posições</strong> — documento, nome e endereço de pessoa <strong>não</strong> são reproduzidos (onde o valor é pessoal, indica-se apenas o padrão, ex.: <code>[documento de 14 dígitos]</code>).</p>
+<h3>6.1 Ficha 0001 (linha original 2) — variante <code>CDA</code> em 211</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Janela</th>
+<th>Valor (padrão)</th>
+<th>Leitura</th>
+</tr></thead><tbody>
+<tr><td>001–004</td><td><code>1D29</code></td><td>Detalhe, tipo 1</td></tr>
+<tr><td>005–018</td><td><code>X</code>×14</td><td>Documento do credor — mascarado</td></tr>
+<tr><td>020–064 / 065–109</td><td>Nome do credor (ente municipal), repetido nos dois campos</td><td>Cedente = sacador</td></tr>
+<tr><td>110–123</td><td><code>XX</code> + espaços + <code>160</code></td><td>Documento do sacador — parcialmente mascarado</td></tr>
+<tr><td>161–168</td><td>CEP do credor (8 dígitos)</td><td>Posição diverge do manual (169–176)</td></tr>
+<tr><td>169–188 / 190–191</td><td><code>PORT</code> + espaços + <code>O ALEGRE</code> / <code>RS</code></td><td>Cidade/UF do credor (renderização com lacuna interna — ver §1.2 e D-01)</td></tr>
+<tr><td>199–227</td><td><code>  022654563 CDA8734   8/2026 </code></td><td>Nº de 9 dígitos (201–209) + <code>CDA</code> em 211–213 + sequencial <code>8734</code> + <code>8/2026</code> → <strong>CDA nº 87348/2026</strong></td></tr>
+<tr><td>228–235 / 236–243</td><td><code>09072026</code> / <code>01012003</code></td><td>Emissão 09/07/2026; vencimento 01/01/2003</td></tr>
+<tr><td>244–246 / 247–260</td><td><code>001</code> / <code>00000000062931</code></td><td>Moeda Real; valor R$ 629,31</td></tr>
+<tr><td>261–274</td><td><code>X</code>×14</td><td>Saldo — mascarado</td></tr>
+<tr><td>275–294</td><td><code>PORTO ALEGRE A1ALE  </code></td><td>Praça + <code>A1</code> (1º devedor) + código de 3 letras</td></tr>
+<tr><td>343–345 (literal)</td><td><code>200</code></td><td><strong>Artefato</strong> — cruza 2 campos; leitura corrigida: tipo <code>002</code> em 341–343</td></tr>
+<tr><td>346–359</td><td><code>[documento de 14 dígitos, com zeros à esquerda]</code></td><td>Documento do devedor (tipo <code>002</code> = CPF, cf. manual)</td></tr>
+<tr><td>416–423</td><td><code>     XXX</code></td><td>CEP do devedor — sufixo mascarado</td></tr>
+<tr><td>424–435 / 441–442</td><td><code>PORTO ALEGRE</code> / <code>RS</code></td><td>Município/UF do devedor</td></tr>
+<tr><td>448–457</td><td><code>1111215 10</code></td><td>Protocolo (7 dígitos + <code>10</code>)</td></tr>
+<tr><td>459–466</td><td><code>  072026</code></td><td>Data <code>072026</code> (mês/ano, sem dia)</td></tr>
+<tr><td>477</td><td>(espaço)</td><td>Declaração do portador — em branco (manual prevê <code>I</code> p/ CDA)</td></tr>
+<tr><td>478–485</td><td><code>00000000</code></td><td>Zeros — compatível com o manual</td></tr>
+<tr><td>486–487</td><td><code> P</code></td><td>Espaço + letra (primeira letra do bairro seguinte, ver §1.2)</td></tr>
+<tr><td>508–517</td><td><code>00000P00  </code></td><td>Token <code>P00</code> — significado DESCONHECIDO</td></tr>
+<tr><td>578–596</td><td><code>   0002</code></td><td>Sequencial — valor = nº da ficha + 1 (posição incerta, ver §0.1)</td></tr>
+</tbody></table></div>
+<p><strong>Classificação desta ficha pelo teste do §5.2:</strong> credor único, documento mascarado → <code>apresentante_id</code> indeterminável; título textualmente CDA → espécie textual <code>CDA</code>, <code>especietitulo_id</code> (9? 61?) indeterminável. <strong>Resultado: não classificável com os dados do arquivo.</strong></p>
+<h3>6.2 Ficha 0017 (linha original 18) — variante <code>CDA</code> em 212 (a maioria, 98,91%)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Janela</th>
+<th>Valor (padrão)</th>
+<th>Leitura</th>
+</tr></thead><tbody>
+<tr><td>199–227</td><td><code>  2101257073 CDA8992  1/2026 </code></td><td>Nº de 10 dígitos (201–210) + <code>CDA</code> em 212–214 + sequencial <code>8992</code> + <code>1/2026</code> → <strong>CDA nº 89921/2026</strong></td></tr>
+<tr><td>236–243 / 247–260</td><td><code>11032021</code> / <code>00000000067213</code></td><td>Vencimento 11/03/2021; valor R$ 672,13</td></tr>
+<tr><td>275–294</td><td><code>PORTO ALEGRE A1DOR  </code></td><td>Praça + <code>A1</code> (1º devedor)</td></tr>
+<tr><td>448–457</td><td><code>1111339 10</code></td><td>Protocolo</td></tr>
+<tr><td>508–517</td><td><code>000P00    </code></td><td>Token <code>P00</code> em outra posição (511–513) — correlaciona com o comprimento do bairro</td></tr>
+</tbody></table></div>
+<p><strong>Diferença para a ficha 0001:</strong> o caractere 210 é dígito (não espaço), deslocando <code>CDA</code> para 212–214; o número do título tem 10 dígitos em vez de 9. A âncora <code>/AAAA</code> permanece fixa em 222–226 (<code>/2026</code>).</p>
+<h3>6.3 Ficha 4968 (última ficha, linha original 4.969) — variante <code>CDA</code> em 211 + <code>RS22</code></h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Janela</th>
+<th>Valor (padrão)</th>
+<th>Leitura</th>
+</tr></thead><tbody>
+<tr><td>192–193</td><td><code>22</code> (em vez de <code>20</code>, como nas outras 4.930 fichas)</td><td><strong>DESCONHECIDO</strong> — marca de lote/fim de arquivo? (fids 4.931–4.968)</td></tr>
+<tr><td>199–227</td><td><code>  025001807 CDA8564   2/2026 </code></td><td>Nº de 9 dígitos + <code>CDA</code> em 211–213 → <strong>CDA nº 85642/2026</strong></td></tr>
+<tr><td>236–243 / 247–260</td><td><code>04072025</code> / <code>00000000154817</code></td><td>Vencimento 04/07/2025; valor R$ 1.548,17</td></tr>
+<tr><td>275–294</td><td><code>PORTO ALEGRE A2ZUL  </code></td><td>Praça + <code>A2</code> (2º devedor do mesmo título)</td></tr>
+<tr><td>448–457</td><td><code>1144229 10</code></td><td>Protocolo</td></tr>
+<tr><td>578–596</td><td><code>   4969</code></td><td>Sequencial — valor = 4.968 + 1</td></tr>
+</tbody></table></div>
+<h3>6.4 O que os exemplos demonstram (e o que não demonstram)</h3>
+<p><strong>FATO CONFIRMADO:</strong> os três exemplos confirmam o padrão <code>CDA#### #/####</code> com âncora <code>/AAAA</code> fixa, a bijeção título ↔ CDA ↔ protocolo, e o rank de devedor (<code>A1</code>/<code>A2</code>). <strong>Não demonstram:</strong> quem é o apresentante (documento mascarado, credor único), qual <code>especietitulo_id</code> corresponde a cada título (9? 61?), nem a categoria G/GC/P de nenhum registro — essas informações <strong>não existem</strong> nas fichas.</p>
+<hr>
+<h2>7. Pendências e perguntas para o cartório — e as 7 respostas objetivas</h2>
+<h3>7.1 As 7 respostas objetivas</h3>
+<p><strong>1. Conseguimos identificar o apresentante pelo documento do credor?</strong></p>
+<p><strong>NÃO.</strong> O documento do credor está 100% mascarado (005–018, <code>X</code>×14, em todas as fichas); há um único credor no arquivo; o PHP não contém nenhum mapeamento documento→apresentante; e o manual não tem campo &quot;credor&quot; nem tabela de apresentantes. Falta: o documento real do credor + o cadastro de apresentantes do cartório.</p>
+<p><strong>2. Conseguimos identificar a espécie do título diretamente no &quot;.261&quot;?</strong></p>
+<p><strong>SIM, textualmente — mas não como <code>especietitulo_id</code>.</strong> Todos os 3.302 títulos são textualmente <code>CDA</code> (<code>CDA#### #/####</code> em 211/212–226, 100% das fichas). Mas a janela do manual para espécie (214–216) contém fragmentos do número da CDA, não <code>CDA</code>; e não existe correspondência entre o código FEBRABAN <code>CDA</code> e os IDs 9/61 em nenhuma fonte. Falta: a tabela de equivalência <code>CDA</code> → 9 e/ou 61.</p>
+<p><strong>3. Existem códigos específicos no arquivo que representam as categorias G, GC e P?</strong></p>
+<p><strong>NÃO.</strong> Nenhum campo do arquivo contém G, GC, P, nem os valores 9, 61, 274 ou 287 como valor de campo (busca exaustiva — qualquer casamento é coincidência numérica). A classificação depende de <code>apresentante_id</code> + <code>especietitulo_id</code> do banco legado, que não existem no arquivo.</p>
+<p><strong>4. A classificação depende de uma tabela auxiliar de apresentantes e espécies?</strong></p>
+<p><strong>SIM — de duas.</strong> (a) Cadastro de apresentantes: documento do credor → <code>apresentante_id</code> (incluindo quem são 274 e 287 e por que escapam de GC). (b) Tabela de espécies: código FEBRABAN (<code>CDA</code>, e demais do Anexo 1) → <code>especietitulo_id</code> (incluindo o que são 9 e 61 e como distinguir um do outro). Nenhuma das duas existe nos materiais.</p>
+<p><strong>5. É possível automatizar a classificação durante a importação?</strong></p>
+<p><strong>SIM, mas só depois de criadas as duas tabelas auxiliares e validada a regra pelo cartório.</strong> O mecanismo é: parser posicional do <code>.261</code> → extração do documento do credor e do texto da espécie → lookup nas tabelas auxiliares → aplicação da regra do PHP (computada por intimação, com regra, versão e evidência registradas) → <code>não classificado</code> + fila de revisão quando o lookup falhar. <strong>Hoje, não</strong> — faltam as tabelas e a validação oficial. E atenção: o PHP nunca automatizou isso (a opção era escolhida pelo operador); a automação é comportamento novo do AtoNexo.</p>
+<p><strong>6. Quais informações ainda dependem do cartório?</strong></p>
+<p>Ver §7.2 (D-01 a D-15 desta investigação, além de D-01 a D-40 e P-01 a P-22 da análise completa). As mais críticas: validação oficial da regra G/GC/P; identidade de 274/287 e de 9/61; tabela de apresentantes e de espécies; valor correto do vencimento à vista; o que é o &quot;número da CDA&quot; e onde ele fica; a divergência de layout do bloco do sacador (CEP em 161–168 vs 169–176); o significado de <code>P00</code>, <code>160</code>, <code>08</code>, <code>20</code>/<code>22</code> e do dígito em 221.</p>
+<p><strong>7. Qual é o mapeamento mínimo necessário para implementar essa regra no novo Supabase?</strong></p>
+<p>Ver §8.3. Em resumo: (i) tabela <code>apresentantes</code> (id legado, documento, nome, ativo, origem); (ii) tabela <code>especies_titulo</code> (id legado 9/61/…, código FEBRABAN, descrição, <code>eh_cda</code>); (iii) na intimação, colunas <code>apresentante_id</code>, <code>especie_titulo_id</code>, <code>categoria</code> (<code>G</code>/<code>GC</code>/<code>P</code>/<code>nao_classificado</code>), <code>classificacao_regra_versao</code>, <code>classificacao_evidencia</code> (JSON) e <code>classificacao_em</code>; (iv) função de classificação versionada aplicada na importação; (v) fila de revisão para <code>nao_classificado</code>. Sem (i) e (ii) populadas, a regra não é implementável.</p>
+<h3>7.2 Dúvidas numeradas desta investigação (D-01 a D-15)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Dúvida</th>
+<th>Pergunta</th>
+<th>O que a resolveria</th>
+</tr></thead><tbody>
+<tr><td>D-01</td><td>O arquivo <code>.261</code> segue o FEBRABAN 4.3 posicional? Por que o bloco do sacador diverge em ~8 posições (CEP em 161–168, cidade em 169–188, UF em 190–191, vs manual 169–176 / 177–196 / 197–198) — e por que o 04B afirmava CEP em 169–176 em 4.968/4.968, enquanto o relatório anonimizado mostra <code>PORT</code> nessa janela? É variante de layout, erro do 04B, ou deslocamento introduzido pela anonimização/relatório?</td><td>Conferência campo a campo do arquivo original (não anonimizado) contra o manual 4.3, com registros conhecidos; republicação da contagem do 04B a partir do arquivo original.</td></tr>
+<tr><td>D-02</td><td>O que é o dígito em 221 (0–9, uniforme) no identificador <code>CDA#### #/####</code>? Parcela, dígito verificador ou sequencial dentro do ano?</td><td>Confirmação do cartório/CRA com registros conhecidos (CDA sabida → dígito sabido).</td></tr>
+<tr><td>D-03</td><td>O que é o dígito em 210 (<code>0</code> em ~19% vs ~9% nos demais dígitos)? Parte do número do título ou campo próprio?</td><td>Idem D-02; verificar se o número do título tem 9 ou 10 dígitos e qual é a regra de preenchimento.</td></tr>
+<tr><td>D-04</td><td>Qual é o valor correto de vencimento à vista (manual campo 15)? O texto protegido o destruiu e o exemplo XML exibe 7 dígitos para um campo de 8.</td><td>Manual original em PDF (não protegido) ou confirmação FEBRABAN/CRA.</td></tr>
+<tr><td>D-05</td><td>O que é o &quot;número da CDA&quot; e onde ele fica? É o campo 13 (Número do Título, 217–227), o campo 11 (Nosso Número, 199–213), o número de 9 dígitos em 201–209, ou o identificador textual <code>CDA#### #/####</code>?</td><td>Confirmação do cartório com uma CDA conhecida, rastreada no arquivo.</td></tr>
+<tr><td>D-06</td><td>O código do portador (campo 02, 002–004) é o código do apresentante? Os IDs <code>274</code> e <code>287</code> correspondem a quais códigos/nomes de apresentante? Há tabela de apresentantes do cartório para confrontar?</td><td>Cadastro de apresentantes do cartório (código, nome, documento) + confirmação da equivalência campo 02 = apresentante.</td></tr>
+<tr><td>D-07</td><td>As espécies <code>especietitulo_id</code> 9 e 61 correspondem a quais códigos do Anexo 1? São <code>CDA</code>? Há outra espécie entre 9/61 que não seja CDA? A equivalência 9/61 = CDA é oficial ou inferência do PHP?</td><td>Cadastro de espécies do banco <code>tab</code> (id + descrição) + tabela de equivalência espécie legada ↔ Anexo 1, confirmada pelo cartório.</td></tr>
+<tr><td>D-08</td><td>A regra G/GC/P do PHP (apresentante não-nulo + espécie 9/61 + exceção 274/287) é a regra oficial do cartório, ou implementação legada nunca validada? E qual é o nome oficial do grupo residual — &quot;Pequenos&quot; (PHP) ou &quot;Simples/Outros&quot; (documentação)?</td><td>Confirmação escrita do cartório validando (ou corrigindo) a regra transcrita em §4.1, incluindo se há outros critérios (valor, quantidade de CDAs, tipo de cliente) e se a regra varia por origem do arquivo.</td></tr>
+<tr><td>D-09</td><td>A &quot;regra candidata de CDA (vencimento à vista + moeda vazia)&quot; é válida? De onde veio a &quot;moeda vazia&quot;, se o manual prevê moeda <code>001</code> e vencimento sempre à vista para CDA?</td><td>Teste com registros conhecidos de CDA + valor original de vencimento à vista + confirmação do campo de moeda para CDA.</td></tr>
+<tr><td>D-10</td><td>O que significam <code>160</code> (121–123), <code>08</code> (446–447), <code>20</code>/<code>22</code> (192–193), o token <code>P00</code> (508–517) e o <code>10</code> em 456–457? O <code>10</code> faz parte do protocolo ou é o dia de uma data? E <code>072026</code> (459–466) é mês/ano sem dia?</td><td>Registros conhecidos com valores sabidos nesses campos + confirmação do cartório/CRA.</td></tr>
+<tr><td>D-11</td><td>Qual é a posição verdadeira do sequencial do registro: 581–584 (reconstrução) ou 597–600 (manual)? O valor (nº da ficha + 1) é certo; a coluna, não.</td><td>Arquivo original (não anonimizado) com o registro e o sequencial conhecidos.</td></tr>
+<tr><td>D-12</td><td>A leitura corrigida do tipo de identificação do devedor (<code>001</code>: 929; <code>002</code>: 4.039) está certa? E o documento do devedor (14 caracteres, zeros à esquerda) é CPF zero-padded / CNPJ? Confirmar a regra de preenchimento, sobretudo as 30 fichas ambíguas (tipo em 342–344).</td><td>Registros conhecidos de devedor PF e PJ, com tipo e documento sabidos.</td></tr>
+<tr><td>D-13</td><td>Por que a declaração do portador <code>I</code> (posição 477) está em branco em 100% das fichas, se o manual a prevê para CDA? O arquivo segue o manual 4.3 ou uma variante?</td><td>Confirmação do cartório/CRA sobre o layout efetivamente usado (posicional 4.3, variante, ou outro) e sobre o preenchimento do campo 36.</td></tr>
+<tr><td>D-14</td><td>Onde e quando <code>apresentante_id</code> e <code>especietitulo_id</code> são preenchidos no protocolo? Em qual importação/apontamento (há outro código que lê o <code>.261</code> e grava esses campos)? Existe, nesse outro código, alguma correspondência documento do credor → <code>apresentante_id</code> ou código FEBRABAN → espécie?</td><td>Código/schema do apontamento/importação do banco <code>tab</code> (fora do pacote atual) ou confirmação de que esses campos são preenchidos manualmente/cadastralmente.</td></tr>
+<tr><td>D-15</td><td>O que é o código de 3 letras em 290–292 (estável por devedor, 0/3.720 documentos com &gt;1 código)? É o prefixo do nome do devedor? Por que sobreviveu à anonimização?</td><td>Confirmação do cartório sobre o campo 19 (Praça de Protesto, 275–294) — se o código é parte da praça ou do nome do devedor — e revisão da anonimização.</td></tr>
+</tbody></table></div>
+<h3>7.3 Relação com as dúvidas e pendências anteriores</h3>
+<p><strong>FATO CONFIRMADO:</strong> esta investigação <strong>não resolve</strong> nenhuma das dúvidas D-01 a D-40 nem das pendências P-01 a P-22 da análise completa — ela as <strong>precisa</strong> (em especial D-07/D-08/D-15/D-23, P-02/P-04/P-08/P-09/P-17) e acrescenta D-01 a D-15 acima. Em particular:</p>
+<ul>
+<li><strong>D-07/D-11 (análise completa)</strong> — nome oficial da 3ª categoria e validade oficial da regra — continuam abertas e são pré-requisito para implementar a classificação.</li>
+<li><strong>D-15/D-23 (análise completa)</strong> — qual código de <code>codigos_ocorrencia</code> representa ASSINADA — continua aberto e não tem relação com esta investigação (não confundir código de ocorrência com código de espécie).</li>
+<li><strong>P-09 (análise completa)</strong> — &quot;número da CDA&quot; e divisão do endereço — continua aberto (D-05 e D-12 acima).</li>
+</ul>
+<hr>
+<h2>8. Recomendação de implementação no AtoNexo</h2>
+<h3>8.1 Princípios</h3>
+<ol>
+<li><strong>Não transplantar o PHP como está:</strong> o PHP filtra lotes por opção escolhida pelo operador; o AtoNexo deve <strong>computar a categoria por intimação, na importação</strong>, com regra, versão e evidência registradas (recomendação já feita na análise completa, §C.1 e §D).</li>
+<li><strong>Não classificar sem as tabelas auxiliares:</strong> enquanto <code>apresentantes</code> e <code>especies_titulo</code> não estiverem populadas e validadas, toda intimação importada do <code>.261</code> deve ficar <code>nao_classificado</code> e ir para fila de revisão — nunca inventar <code>apresentante_id</code> ou <code>especietitulo_id</code> a partir de coincidência numérica.</li>
+<li><strong>Não validar layout a partir do relatório anonimizado:</strong> as posições certificáveis são as de valores não-espaçosos; o layout posicional do parser deve ser validado contra o <strong>arquivo original</strong> (ou registros conhecidos), não contra este relatório.</li>
+<li><strong>Preservar o original:</strong> guardar o arquivo <code>.261</code> original (Storage), o lote de importação, os dados originais (posições brutas) e os dados normalizados, com hash e rastreabilidade — conforme a análise completa (§D.4).</li>
+</ol>
+<h3>8.2 O que pode ser automatizado agora (sem confirmação do cartório)</h3>
+<p><strong>FATO (baseado nas contagens):</strong> com o parser posicional validado, já é possível extrair automaticamente, com confiança alta:</p>
+<ul>
+<li>Identificador do título: número (201–209/210) + texto <code>CDA#### #/####</code> (211/212–226), com âncora <code>/AAAA</code> em 222–226.</li>
+<li>Espécie textual: <code>CDA</code> (100% dos títulos deste arquivo) — registrar como <code>especie_texto = &#x27;CDA&#x27;</code>, <strong>sem</strong> mapear para 9/61 até existir a tabela de equivalência.</li>
+<li>Data de emissão (228–235), vencimento (236–243), moeda <code>001</code> (244–246), valor (247–260), protocolo (448–457), município/UF do devedor (424–435 / 441–442), tipo de identificação corrigido (<code>001</code>/<code>002</code>) e documento do devedor (344–357, 14 caracteres).</li>
+<li>Deduplicação por título: 3.302 títulos em 4.968 fichas — o parser deve agrupar fichas por título (número + CDA + protocolo) e criar <strong>1 intimação por título</strong>, com <strong>1 ficha por devedor</strong> (diligência por devedor), e não 1 intimação por ficha.</li>
+</ul>
+<p><strong>O que NÃO pode ser automatizado agora:</strong> a categoria G/GC/P (depende das tabelas auxiliares e da validação oficial) e a divisão do endereço do devedor (371–415, campo único de 45 posições, sem regra no manual).</p>
+<h3>8.3 Mapeamento mínimo necessário no novo Supabase</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Elemento</th>
+<th>Finalidade</th>
+<th>Campos mínimos</th>
+<th>Origem / dependência</th>
+</tr></thead><tbody>
+<tr><td><code>apresentantes</code> (nova)</td><td>Cadastro canônico de apresentantes</td><td><code>id</code> (PK, UUID), <code>id_legado</code> (integer, único — ex.: 274, 287), <code>documento</code> (único, normalizado — CPF/CNPJ sem máscara), <code>nome</code>, <code>ativo</code>, <code>origem</code></td><td><strong>Depende do cartório</strong> (D-06, D-14). Popular a partir do cadastro do banco <code>tab</code>.</td></tr>
+<tr><td><code>especies_titulo</code> (nova)</td><td>Cadastro canônico de espécies</td><td><code>id</code> (PK, UUID), <code>id_legado</code> (integer, único — ex.: 9, 61), <code>codigo_febraban</code> (3 letras, ex.: <code>CDA</code>), <code>descricao</code>, <code>eh_cda</code> (boolean), <code>ativo</code></td><td><strong>Depende do cartório</strong> (D-07). Popular a partir do cadastro do banco <code>tab</code> + Anexo 1.</td></tr>
+<tr><td><code>intimacoes.apresentante_id</code></td><td>FK para <code>apresentantes</code> (nulo permitido)</td><td>UUID, FK</td><td>Preenchido pelo lookup do documento do credor na importação; <code>NULL</code> → candidato a P (após validação) ou a revisão.</td></tr>
+<tr><td><code>intimacoes.especie_titulo_id</code></td><td>FK para <code>especies_titulo</code> (nulo permitido)</td><td>UUID, FK</td><td>Preenchido pelo lookup do código FEBRABAN na importação; <code>NULL</code> → revisão.</td></tr>
+<tr><td><code>intimacoes.categoria</code></td><td>Categoria operacional</td><td><code>G</code> / <code>GC</code> / <code>P</code> / <code>nao_classificado</code> (CHECK)</td><td>Computada pela função de classificação na importação. <strong>Atenção:</strong> resolver o conflito com o CHECK atual <code>categoria IN (&#x27;prioritario&#x27;,&#x27;comum&#x27;)</code> — sem mapeamento entre os dois vocabulários (ver análise completa, §7.3).</td></tr>
+<tr><td><code>intimacoes.classificacao_regra_versao</code></td><td>Versão da regra aplicada</td><td>texto (ex.: <code>g-gc-p-v1</code>)</td><td>Registrado na importação.</td></tr>
+<tr><td><code>intimacoes.classificacao_evidencia</code></td><td>Evidência da classificação</td><td>JSONB: <code>{apresentante_documento, apresentante_id, especie_codigo, especie_id, regra, posicoes}</code></td><td>Registrado na importação; permite auditoria e reclassificação.</td></tr>
+<tr><td><code>intimacoes.classificacao_em</code></td><td>Data/hora da classificação</td><td>timestamptz</td><td>Registrado na importação.</td></tr>
+<tr><td>Função de classificação (lista, sem SQL definitivo)</td><td>Aplicar a regra do §4.1 sobre <code>apresentante_id</code> + <code>especie_titulo_id</code></td><td>—</td><td>Implementar após validação oficial da regra (D-08). Regra: G/GC/P conforme §4.1; <code>nao_classificado</code> quando <code>apresentante_id</code> ou <code>especie_titulo_id</code> for nulo por falha de lookup (revisão humana).</td></tr>
+<tr><td>Fila de revisão</td><td>Intimações <code>nao_classificado</code> + credores não cadastrados + documentos repetidos/ambíguos</td><td>—</td><td>Interface da TI/administrador (análise completa, §F).</td></tr>
+</tbody></table></div>
+<h3>8.4 Função de classificação (pseudocódigo, sem SQL definitivo)</h3>
+<pre><code>
+# Entrada: apresentante_id (ou NULL), especie_id (ou NULL)
+
+# Saída: categoria + evidência
+
+se apresentante_id é NULL:
+
+    categoria = &#x27;P&#x27;          # conforme o PHP — MAS: ver ressalva abaixo
+
+senão se especie_id em (9, 61) e apresentante_id não em (274, 287):
+
+    categoria = &#x27;GC&#x27;
+
+senão:
+
+    categoria = &#x27;G&#x27;
+
+</code></pre>
+<p><strong>Ressalva obrigatória (PENDÊNCIA):</strong> no PHP, <code>apresentante_id IS NULL</code> significa &quot;protocolo sem apresentante no cadastro legado&quot;. Na importação do AtoNexo, <code>apresentante_id</code> nulo pode significar <strong>duas coisas diferentes</strong>: (a) o título realmente não tem apresentante (→ P, conforme o PHP); ou (b) o credor não foi encontrado no cadastro de apresentantes (→ <strong>revisão</strong>, não P). <strong>A função deve distinguir (a) de (b)</strong> — e essa distinção depende de confirmação do cartório (D-08, D-14). Enquanto não houver confirmação, o comportamento seguro é: lookup sem correspondência → <code>nao_classificado</code> + fila de revisão; P só quando o cartório confirmar que o título não tem apresentante.</p>
+<h3>8.5 Plano mínimo (ordem)</h3>
+<ol>
+<li><strong>Fase 0 — validação com o cartório (antes de qualquer código):</strong> responder D-06, D-07, D-08, D-14 (cadastros e regra oficial) e D-01, D-05 (layout e número da CDA). Sem isso, não escrever o parser de classificação.</li>
+<li><strong>Popular <code>apresentantes</code> e <code>especies_titulo</code></strong> a partir do banco <code>tab</code> (export anonimizado: id + descrição/documento), com a tabela de equivalência FEBRABAN ↔ legado.</li>
+<li><strong>Validar o parser posicional</strong> contra o arquivo original (não anonimizado) com registros conhecidos — em especial o bloco do sacador (161–200), a janela 201–227 e a posição do sequencial.</li>
+<li><strong>Implementar a importação</strong> (parser → JSON → <code>importar_intimacoes</code> evoluída) com classificação versionada + evidência + <code>nao_classificado</code> + fila de revisão.</li>
+<li><strong>Piloto com o arquivo <code>CD291007.261</code>:</strong> conferir que os 3.302 títulos viram 3.302 intimações, que cada título tem 1–5 devedores, e que a distribuição G/GC/P/<code>nao_classificado</code> é explicável título a título.</li>
+<li><strong>Só então</strong> distribuir por categoria aos administradores/intimadores (fluxos da análise completa, §F).</li>
+</ol>
+<hr>
+<h2>Anexo — Cobertura e verificação</h2>
+<ul>
+<li><strong>Arquivo novo lido por script:</strong> <code>RELATORIO_261_ANONIMIZADO.txt</code> — 273.239 linhas, <strong>4.968 fichas <code>1D29</code> reconstruídas e contadas</strong> (fids 1–4.968, sem lacunas; todos os <code>rec</code> com 600 caracteres). Registros reconstruídos em <code>~/workspace/atonexo/registros-261-reconstruidos.jsonl</code>.</li>
+<li><strong>Arquivos anteriores reutilizados:</strong> <code>relatorio-integrado.md</code> (451 linhas), <code>analise-completa-atonexo.md</code> (2.804 linhas), <code>instrucoes-analise-atonexo.html</code>, e os 41 arquivos extraídos em <code>~/workspace/atonexo/extraido/</code> (pacotes inicial, 02, 03, 04A–04E, 05).</li>
+<li><strong>Correções a relatórios anteriores registradas nesta investigação:</strong> (i) a formulação da regra G/GC/P foi corrigida — 274/287 são uma única regra de fronteira com polaridade oposta nas duas branches, não &quot;exceção de G&quot; ou &quot;exceção de GC&quot; isoladamente; (ii) o campo 12 do manual é <strong>Alfabético</strong>, não Alfanumérico; (iii) o 04B como padrões, não campos — com a ressalva nova de que o 04B <strong>conflita</strong> com o relatório anonimizado na janela 169–176 (CEP do sacador); (iv) a lista de classes do 04E não cobre classes usadas só estaticamente; (v) a &quot;regra candidata de CDA (vencimento à vista + moeda vazia)&quot; <strong>contradiz</strong> o manual (moeda <code>001</code>, sem moeda vazia).</li>
+<li><strong>Verificação final:</strong> as 7 respostas objetivas estão na seção 7.1; a matriz de classificação está na seção 5.1 (com &quot;FALTA&quot; explícito onde não há dado); nenhum documento, nome completo ou endereço de pessoa foi reproduzido; nenhuma posição ou significado foi inventado — hipóteses e desconhecidos estão marcados como tal em cada seção.</li>
+</ul>
+<hr>
+<h2>Decisão registrada — 05/12/2026 (Rodrigo)</h2>
+<p><strong>Decisão:</strong> os apresentantes 274 e 287 ficam incluídos na mesma regra da categoria em que já caem, sem alteração.</p>
+<p><strong>Fundamento (FATO CONFIRMADO, PHP, <code>EmitirIntimacaoForm.class.php</code>, linhas 318–328 e 401–411):</strong> 274 e 287 têm o mesmo tratamento na regra — com espécie 9 ou 61, o título apresentado por 274 ou 287 fica em <strong>G</strong> (não em GC); com outra espécie, também fica em <strong>G</strong>, como qualquer apresentante informado. Eles nunca caem em GC nem em P pela regra do PHP.</p>
+<p><strong>Consequência para a implementação:</strong> a regra de classificação mantém a exceção <code>apresentante_id IN (274, 287)</code> exatamente como está no PHP, dentro de <strong>G</strong>. Não se cria categoria própria para 274/287, não se separa um do outro, e não se altera a fronteira G/GC. O padrão observado (G = títulos de bancos/apresentantes, GC = CDA) é preservado como está.</p>
+</main>
+<footer>Documento de investigação técnica — AtoNexo</footer>
+</body>
+</html>
