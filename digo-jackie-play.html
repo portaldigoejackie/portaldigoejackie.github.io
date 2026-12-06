@@ -1796,8 +1796,67 @@
         playerTitle: document.getElementById("playerTitle")
       };
 
-      const categoryModal = new bootstrap.Modal(elements.categoryModal);
-      const playerModal = new bootstrap.Modal(elements.playerModal);
+      /* CORREÇÃO TRAVAMENTO (2026-12-05): uma única instância de Modal por
+         elemento. Antes a página criava uma instância aqui e o djbot.js
+         criava uma SEGUNDA para o mesmo elemento — as duas brigavam por
+         backdrop, focus trap e pelo fechar. Agora a instância é obtida com
+         getInstance() ou criada uma só vez, e é exposta em
+         window.__djModals para o djbot.js reutilizar. */
+      function getModalInstance(modalEl) {
+        if (!window.bootstrap || !modalEl) return null;
+        try { return bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl); }
+        catch (e) { return null; }
+      }
+      const categoryModal = getModalInstance(elements.categoryModal);
+      const playerModal = getModalInstance(elements.playerModal);
+      window.__djModals = { category: categoryModal, player: playerModal };
+
+      function isModalShown(modalEl) {
+        return !!(modalEl && modalEl.classList.contains("show"));
+      }
+      function cleanupStuckBackdrop() {
+        /* Só limpa se nenhum modal estiver aberto: backdrop preso é o que
+           deixa a página escura e travada depois de fechar. */
+        if (document.querySelector(".modal.show")) return;
+        document.querySelectorAll(".modal-backdrop").forEach(b => b.remove());
+        document.body.classList.remove("modal-open");
+        document.body.style.overflow = "";
+        document.body.style.paddingRight = "";
+      }
+      function forceCloseModal(modalEl) {
+        if (!modalEl) return;
+        const inst = window.bootstrap ? bootstrap.Modal.getInstance(modalEl) : null;
+        if (inst) { try { inst.hide(); return; } catch (e) {} }
+        modalEl.classList.remove("show");
+        modalEl.style.display = "none";
+        modalEl.setAttribute("aria-hidden", "true");
+        modalEl.removeAttribute("aria-modal");
+        setTimeout(cleanupStuckBackdrop, 50);
+      }
+      function showModalOnce(instance, modalEl) {
+        if (!instance || !modalEl || isModalShown(modalEl)) return;
+        instance.show();
+      }
+      function hideModal(instance, modalEl) {
+        if (instance) { try { instance.hide(); } catch (e) {} }
+      }
+      /* Fallback do botão X: se o Bootstrap não fechar em 350 ms
+         (instância confusa / CDN instável), fecha manualmente. */
+      document.addEventListener("click", (event) => {
+        const btn = event.target.closest('[data-bs-dismiss="modal"]');
+        if (!btn) return;
+        const modalEl = btn.closest(".modal");
+        if (!modalEl) return;
+        setTimeout(() => { if (isModalShown(modalEl)) forceCloseModal(modalEl); }, 350);
+      });
+      /* Fallback do Esc para os modais (o Bootstrap já trata, este é o
+         plano B caso a instância não responda). Fecha o player primeiro. */
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        const top = isModalShown(elements.playerModal) ? elements.playerModal
+          : isModalShown(elements.categoryModal) ? elements.categoryModal : null;
+        if (top) setTimeout(() => { if (isModalShown(top)) forceCloseModal(top); }, 350);
+      });
 
       /* UTILITÁRIOS */
 
@@ -2248,7 +2307,7 @@
           categoryName: name
         })));
 
-        categoryModal.show();
+        showModalOnce(categoryModal, elements.categoryModal);
       }
 
       function openAllCatalog() {
@@ -2261,7 +2320,7 @@
 
         renderModalVideos(entries);
 
-        categoryModal.show();
+        showModalOnce(categoryModal, elements.categoryModal);
       }
 
       /* PLAYER */
@@ -2274,11 +2333,22 @@
         elements.playerFrame.src =
           `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
 
-        playerModal.show();
+        const showPlayerNow = () => showModalOnce(playerModal, elements.playerModal);
+        if (isModalShown(elements.categoryModal)) {
+          elements.categoryModal.addEventListener("hidden.bs.modal", showPlayerNow, { once: true });
+          hideModal(categoryModal, elements.categoryModal);
+          setTimeout(() => { if (!isModalShown(elements.playerModal)) showPlayerNow(); }, 500);
+        } else {
+          showPlayerNow();
+        }
       }
 
       elements.playerModal.addEventListener("hidden.bs.modal", () => {
         elements.playerFrame.src = "about:blank";
+        cleanupStuckBackdrop();
+      });
+      elements.categoryModal.addEventListener("hidden.bs.modal", () => {
+        cleanupStuckBackdrop();
       });
 
       
@@ -2295,7 +2365,7 @@
 
   <script>
 /* DJ Bot 2.0 — motor do chatbot do Digo&Jackie Play
-   Regra: o cérebro é o JSON (dados/djbot.json). Este arquivo é só o motor.
+   Regra: o cérebro é o JSON (djbot.json). Este arquivo é só o motor.
    Sem IA, sem dependências além do Bootstrap da página e dos IDs já existentes.
    Conteúdo dinâmico (títulos e categorias) vem SEMPRE do catálogo ao vivo,
    nunca fixado aqui nem no JSON. Se o fetch do JSON falhar, usa a cópia
@@ -2303,11 +2373,11 @@
 (() => {
   "use strict";
 
-  var BOT_JSON_URL = "dados/djbot.json";
+  var BOT_JSON_URL = "djbot.json";
   var CATALOG_URL = "https://portaldigoejackie.github.io/catalogo_digoejackie.json";
   var FALLBACK_THUMBNAIL = "https://placehold.co/640x360/202039/ffffff?text=Digo%26Jackie+Play";
 
-  /* Cópia embutida de dados/djbot.json — usada só se o fetch falhar. */
+  /* Cópia embutida de djbot.json — usada só se o fetch falhar. */
   var DJBOT_EMBEDDED = {"acoes_dinamicas": {"abrir_catalogo_todos": {"descricao": "Abre o modal com todos os vídeos do catálogo e rola até #catalogo.", "origem": "catalogo_digoejackie.json"}, "abrir_categoria": {"descricao": "Abre o modal com todos os vídeos de uma categoria (o mesmo modal da página) e rola até o catálogo.", "origem": "catalogo_digoejackie.json"}, "buscar_dinamico": {"descricao": "Busca parcial no catálogo ao vivo (títulos E nomes de categoria), sem fixar títulos no JSON. Mostra até 5 resultados como botões que abrem o player.", "limite_resultados": 5, "origem": "catalogo_digoejackie.json", "pontuacao_resultado": "titulo exato vale mais; depois título parcial; depois nome da categoria"}, "listar_categorias": {"descricao": "Lista as categorias que existem HOJE no catálogo, com a contagem de vídeos de cada uma. Os nomes vêm do catálogo, não do JSON do bot.", "origem": "catalogo_digoejackie.json"}, "navegar_secao": {"descricao": "Rola a página até #inicio, #explorar, #catalogo ou #sobre, conforme a palavra usada na mensagem.", "secoes": ["#inicio", "#explorar", "#catalogo", "#sobre"]}, "sortear_video": {"descricao": "Sorteia um vídeo público do catálogo inteiro. Se houver uma última categoria ou busca, sorteia dentro dela primeiro.", "origem": "catalogo_digoejackie.json"}}, "config": {"catalogo_url": "https://portaldigoejackie.github.io/catalogo_digoejackie.json", "fallback": "Hmm, não achei nada com esse nome por aqui. Mas olha o que posso fazer por você: {sugestoes}. Ou digita um tema, por exemplo: misterios, cinema ou espaco.", "limiar": 10, "nome": "DJ Bot", "portal_url": "https://portaldigoejackie.github.io/", "saudacao": "Opa! Eu sou o DJ Bot, o assistente do Digo&Jackie Play. Posso te ajudar a achar um vídeo, conhecer as categorias ou te surpreender com algo novo. O que você quer assistir hoje?", "versao": "2.0.0", "youtube_url": "https://www.youtube.com/"}, "fluxos": {"buscar_guiada": {"descricao": "1) O visitante diz um tema. 2) O bot mostra até 5 resultados. 3) O visitante toca num vídeo para assistir, pede 'outro' para ver mais resultados, ou muda o tema.", "passos": ["perguntar_tema", "mostrar_top_5", "abrir_video_ou_mostrar_mais"]}, "navegacao_guiada": {"descricao": "1) O visitante diz para onde quer ir. 2) O bot rola até a seção e oferece categorias ou um vídeo aleatório.", "passos": ["perguntar_destino", "rolar_para_secao", "oferecer_categorias_ou_aleatorio"]}, "surpreenda": {"descricao": "1) O visitante pede para ser surpreendido. 2) O bot sorteia um vídeo e mostra o título e a categoria. 3) 'Outro' sorteia de novo, de preferência na mesma categoria.", "passos": ["sortear_video", "mostrar_titulo_e_categoria", "outro_ou_assistir"]}}, "intencoes": [{"acao": "saudar", "botoes": [{"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "Buscar um vídeo", "texto": "quero buscar um vídeo"}], "exemplos": ["oi", "ola", "opa", "eai", "bom dia", "boa tarde", "boa noite", "hey", "hello"], "id": "saudacao", "palavras_chave": ["oi", "ola", "opa", "eai", "bom dia", "boa tarde", "boa noite", "hey"], "prioridade": 8, "resposta": "Opa! Que bom te ver por aqui. Eu sou o DJ Bot. Quer que eu mostre as categorias, busque um vídeo por tema ou te surpreenda com um vídeo aleatório?", "sinonimos": ["olá", "eae", "salve", "opa!"]}, {"acao": "mostrar_ajuda", "botoes": [{"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "Abrir catálogo", "texto": "abrir catálogo completo"}], "exemplos": ["ajuda", "o que voce faz", "o que voce pode fazer", "como funciona", "me ajuda", "comandos", "o que posso perguntar"], "id": "ajuda", "palavras_chave": ["ajuda", "ajudar", "comandos", "funciona", "pode fazer", "o que voce faz"], "prioridade": 8, "resposta": "Claro! Eu posso:\n\n• Mostrar as categorias do catálogo\n• Buscar um vídeo por tema ou por parte do título — não precisa digitar o nome exato\n• Te surpreender com um vídeo aleatório\n• Abrir o catálogo completo\n• Te levar para o início, para explorar, para o catálogo ou para a seção Sobre o Play\n\nÉ só escrever como você falaria, por exemplo: \"quero ver um vídeo de mistérios\".", "sinonimos": ["help", "como usar", "como funciona o bot", "o que vc faz"]}, {"acao": "listar_categorias", "botoes": [{"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "Abrir catálogo", "texto": "abrir catálogo completo"}], "exemplos": ["quais categorias tem", "ver categorias", "mostrar categorias", "categorias disponiveis", "que categorias tem", "lista de categorias", "temas"], "id": "categorias", "palavras_chave": ["categoria", "categorias", "temas", "tema", "assuntos", "secoes"], "prioridade": 9, "resposta": "Temos {total_categorias} categorias no catálogo, com {total_videos} vídeos no total. Escolhe uma para ver os vídeos dela:", "sinonimos": ["categorias disponíveis", "quais temas", "o que tem no catalogo", "tipos de video"]}, {"acao": "buscar_dinamico", "botoes": [{"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "Ver categorias", "texto": "quais categorias tem?"}], "exemplos": ["quero ver um video de misterios", "buscar video", "procurar video", "tem video sobre espaco", "quero assistir um filme", "video de cinema", "achar um video", "pesquisar video", "quero ver algo de historia"], "id": "buscar_video", "palavras_chave": ["video", "videos", "ver", "assistir", "buscar", "procurar", "achar", "pesquisar", "sobre", "misterio", "misterios", "cinema", "filme", "filmes", "espaco", "espacial", "historia", "historias", "curiosidade", "curiosidades", "teoria", "teorias", "shorts", "curto"], "prioridade": 9, "resposta": "Busquei por \"{termo}\" e achei {total_resultados} resultado(s). Toca em um para assistir:", "sinonimos": ["quero assistir", "tem algum video", "mostra um video", "procura pra mim", "sugere um video"]}, {"acao": "sortear_video", "botoes": [{"rotulo": "Outro, por favor", "texto": "outro"}, {"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Abrir catálogo", "texto": "abrir catálogo completo"}], "exemplos": ["me surpreenda", "surpreenda-me", "video aleatorio", "qualquer video", "escolhe um video pra mim", "nao sei o que assistir", "me indica um video", "sorteia um video", "aleatorio"], "id": "video_aleatorio", "palavras_chave": ["surpreenda", "surpreender", "aleatorio", "aleatoria", "qualquer", "sorteia", "sortear", "indica", "indicacao", "nao sei o que assistir"], "prioridade": 9, "resposta": "Boa! Girei a roleta e caiu este aqui: \"{video_titulo}\", da categoria {categoria}. Quer assistir?", "sinonimos": ["me surpreende", "escolhe por mim", "qualquer coisa", "tanto faz", "me mostra algo novo"]}, {"acao": "abrir_catalogo_todos", "botoes": [{"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "Ver categorias", "texto": "quais categorias tem?"}], "exemplos": ["abrir catalogo completo", "ver todos", "mostrar tudo", "catalogo completo", "ver todos os videos", "abrir o catalogo", "mostrar todos"], "id": "ver_todos", "palavras_chave": ["catalogo", "todos", "tudo", "completo", "ver todos", "mostrar tudo"], "prioridade": 9, "resposta": "Abrindo o catálogo completo para você: são {total_videos} vídeos em {total_categorias} categorias. É só rolar e escolher o seu.", "sinonimos": ["todo o catalogo", "todos os videos", "abrir tudo", "ver tudo"]}, {"acao": "rolar_para_sobre", "botoes": [{"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "Ir para o Portal", "texto": "ir para o portal"}], "exemplos": ["o que e o digo e jackie play", "sobre o play", "o que e o play", "me conta sobre o play", "o que tem aqui", "sobre o site"], "id": "sobre_play", "palavras_chave": ["sobre", "play", "o que e", "site", "plataforma"], "prioridade": 8, "resposta": "O Digo&Jackie Play é o seu universo de entretenimento: cinema, curiosidades, histórias, mistérios e muito mais. É um espaço para descobrir conteúdos, explorar histórias e aproveitar o melhor do entretenimento. Quer que eu te leve para a seção Sobre o Play ou já quer escolher um vídeo?", "sinonimos": ["o que é o Play", "fala do Play", "o que é isso aqui"]}, {"acao": "abrir_link_portal", "botoes": [{"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}], "exemplos": ["ir para o portal", "abrir o portal", "portal digo e jackie", "site principal", "pagina principal", "voltar ao portal"], "id": "ir_portal", "palavras_chave": ["portal", "pagina principal", "site principal"], "prioridade": 8, "resposta": "O Portal Digo&Jackie é a página principal, com notícias, curiosidades e mais conteúdos. Aqui está: {portal}", "sinonimos": ["portal Digo&Jackie", "acessar o portal", "ir pro portal"]}, {"acao": "abrir_link_youtube", "botoes": [{"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}], "exemplos": ["youtube", "canal no youtube", "ver no youtube", "abrir youtube", "onde assisto no youtube"], "id": "youtube", "palavras_chave": ["youtube", "canal"], "prioridade": 8, "resposta": "Os vídeos do Play são vídeos do YouTube, abertos aqui mesmo no player da página. Se quiser abrir o YouTube, é aqui: {youtube}", "sinonimos": ["yt", "YouTube Digo&Jackie", "assistir no YouTube"]}, {"acao": "reabrir_bot", "botoes": [{"rotulo": "Ir para o Portal", "texto": "ir para o portal"}, {"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}], "exemplos": ["falar com voces", "contato", "falar com o digo e jackie", "como falo com voces", "falar com alguem", "entrar em contato", "falar com o bot", "chamar o dj bot"], "id": "contato", "palavras_chave": ["contato", "falar", "conversar", "atendimento", "suporte"], "prioridade": 8, "resposta": "Você já está falando comigo, o DJ Bot! Por aqui eu te ajudo a navegar no Play e a achar vídeos. Para conhecer mais conteúdos e o Portal Digo&Jackie, é só pedir \"ir para o portal\". Quer que eu te mostre as categorias?", "sinonimos": ["falar com vocês", "entrar em contato", "como falo com o Digo&Jackie"]}, {"acao": "agradecer", "botoes": [{"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "Ver categorias", "texto": "quais categorias tem?"}], "exemplos": ["obrigado", "obrigada", "valeu", "brigado", "muito obrigado", "agradeco"], "id": "agradecimento", "palavras_chave": ["obrigado", "obrigada", "valeu", "brigado", "agradeço", "agradeco"], "prioridade": 7, "resposta": "Por nada! Foi um prazer te ajudar. Se quiser mais uma dica, é só pedir um vídeo aleatório ou me dizer um tema. Bom play!", "sinonimos": ["vlw", "brigadão", "muito obrigado!"]}, {"acao": "despedir", "botoes": [{"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "Ver categorias", "texto": "quais categorias tem?"}], "exemplos": ["tchau", "adeus", "ate mais", "ate logo", "flw", "vou sair", "xau"], "id": "despedida", "palavras_chave": ["tchau", "adeus", "ate mais", "ate logo", "flw", "xau"], "prioridade": 7, "resposta": "Tchau! Volte sempre que quiser descobrir algo novo no Digo&Jackie Play. O próximo play é seu!", "sinonimos": ["falou", "até mais!", "vou nessa"]}, {"acao": "apresentar_play", "botoes": [{"rotulo": "Ir para o Portal", "texto": "ir para o portal"}, {"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}], "exemplos": ["quem sao digo e jackie", "quem e o digo", "quem e a jackie", "quem faz o canal", "quem sao voces", "sobre o digo e jackie"], "id": "quem_sao_digo_jackie", "palavras_chave": ["quem sao", "quem e", "digo", "jackie"], "prioridade": 8, "resposta": "O Digo&Jackie Play é o espaço de vídeos do Digo&Jackie: cinema, curiosidades, histórias, mistérios e muito mais, reunidos num só lugar para você explorar. Para conhecer a página principal e mais conteúdos, acesse o Portal: {portal}", "sinonimos": ["quem são vocês", "quem é o Digo", "quem é a Jackie"]}, {"acao": "navegar_secao", "botoes": [{"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}], "exemplos": ["ir para o inicio", "voltar ao inicio", "ir para explorar", "ir para o catalogo", "ir para sobre", "me leva para o catalogo", "mostrar o inicio"], "id": "navegar", "palavras_chave": ["inicio", "explorar", "catalogo", "sobre", "ir para", "me leva", "voltar"], "prioridade": 8, "resposta": "Te levando para lá agora. {destino}", "sinonimos": ["leva-me ao catálogo", "ir pro começo", "mostra o catálogo"]}, {"acao": "fallback", "botoes": [{"rotulo": "Ver categorias", "texto": "quais categorias tem?"}, {"rotulo": "Me surpreenda", "texto": "me surpreenda"}, {"rotulo": "O que você faz?", "texto": "ajuda"}], "exemplos": [], "id": "fallback", "palavras_chave": [], "prioridade": 0, "resposta": "Hmm, não achei nada com esse nome por aqui. Mas olha o que posso fazer por você: {sugestoes}. Ou digita um tema, por exemplo: misterios, cinema ou espaco.", "sinonimos": []}], "sugestoes_rapidas": ["Quais categorias tem?", "Me surpreenda", "Quero ver um vídeo de mistérios", "Abrir catálogo completo", "O que é o Digo&Jackie Play?"]};
 
   var brain = DJBOT_EMBEDDED || null;
@@ -2341,12 +2411,48 @@
 
   if (!el.window || !el.messages || !el.form || !el.input) return;
 
-  var categoryModal = null;
-  var playerModal = null;
-  try {
-    if (window.bootstrap && el.categoryModal) categoryModal = new bootstrap.Modal(el.categoryModal);
-    if (window.bootstrap && el.playerModal) playerModal = new bootstrap.Modal(el.playerModal);
-  } catch (e) { /* sem Bootstrap, os modais simplesmente não abrem */ }
+  /* CORREÇÃO TRAVAMENTO (2026-12-05): NÃO criar uma segunda instância de
+     Modal para categoryModal/playerModal — a página já cria uma (e a expõe
+     em window.__djModals). Reutiliza com getInstance(). Antes, as duas
+     instâncias brigavam por backdrop, focus trap e pelo fechar. */
+  function getModalInstance(modalEl) {
+    if (!window.bootstrap || !modalEl) return null;
+    try {
+      if (window.__djModals) {
+        var shared = modalEl === el.categoryModal ? window.__djModals.category
+          : modalEl === el.playerModal ? window.__djModals.player : null;
+        if (shared) return shared;
+      }
+      return bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    } catch (e) { return null; }
+  }
+  var categoryModal = getModalInstance(el.categoryModal);
+  var playerModal = getModalInstance(el.playerModal);
+  function isModalShown(modalEl) { return !!(modalEl && modalEl.classList.contains("show")); }
+  function cleanupStuckBackdrop() {
+    if (document.querySelector(".modal.show")) return;
+    document.querySelectorAll(".modal-backdrop").forEach(function (b) { b.remove(); });
+    document.body.classList.remove("modal-open");
+    document.body.style.overflow = "";
+    document.body.style.paddingRight = "";
+  }
+  function forceCloseModal(modalEl) {
+    if (!modalEl) return;
+    var inst = window.bootstrap ? bootstrap.Modal.getInstance(modalEl) : null;
+    if (inst) { try { inst.hide(); return; } catch (e) {} }
+    modalEl.classList.remove("show");
+    modalEl.style.display = "none";
+    modalEl.setAttribute("aria-hidden", "true");
+    modalEl.removeAttribute("aria-modal");
+    setTimeout(cleanupStuckBackdrop, 50);
+  }
+  function showModalOnce(instance, modalEl) {
+    if (!instance || !modalEl || isModalShown(modalEl)) return;
+    instance.show();
+  }
+  function hideModal(instance, modalEl) {
+    if (instance) { try { instance.hide(); } catch (e) {} }
+  }
 
   /* ---------- utilitários ---------- */
 
@@ -2620,7 +2726,15 @@
     if (!videoId || !el.playerFrame || !el.playerTitle) return;
     el.playerTitle.textContent = title || "Assistindo agora";
     el.playerFrame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
-    if (playerModal) playerModal.show();
+    if (isModalShown(el.playerModal)) return;
+    var showNow = function () { showModalOnce(playerModal, el.playerModal); };
+    if (isModalShown(el.categoryModal)) {
+      el.categoryModal.addEventListener("hidden.bs.modal", showNow, { once: true });
+      hideModal(categoryModal, el.categoryModal);
+      setTimeout(function () { if (!isModalShown(el.playerModal)) showNow(); }, 500);
+    } else {
+      showNow();
+    }
   }
 
   function renderModalVideos(entries) {
@@ -2648,8 +2762,10 @@
     el.categoryTitle.textContent = name;
     if (el.categoryCount) el.categoryCount.textContent = videos.length + " conteúdo(s) disponíveis";
     renderModalVideos(videos.map(function (v) { return { video: v, categoryName: name }; }));
-    if (categoryModal) categoryModal.show();
-    scrollToSection("#catalogo");
+    /* CORREÇÃO: sem scrollToSection("#catalogo") depois do show() — rolar
+       a página por trás do modal aberto brigava com o scroll-lock do
+       Bootstrap. O modal é fixo na tela, não precisa rolar a página. */
+    showModalOnce(categoryModal, el.categoryModal);
   }
 
   function openAllCatalog() {
@@ -2657,8 +2773,8 @@
     if (el.categoryTitle) el.categoryTitle.textContent = "Catálogo completo";
     if (el.categoryCount) el.categoryCount.textContent = entries.length + " vídeo(s) em " + catalog.categorias.length + " categoria(s)";
     renderModalVideos(entries);
-    if (categoryModal) categoryModal.show();
-    scrollToSection("#catalogo");
+    /* CORREÇÃO: sem scroll após o show() — ver openCategoryModal. */
+    showModalOnce(categoryModal, el.categoryModal);
   }
 
   function scrollToSection(selector) {
@@ -2878,7 +2994,17 @@
   if (footerBotLink) footerBotLink.addEventListener("click", function (e) { e.preventDefault(); openBot(); });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && el.window.classList.contains("open")) closeBot();
+    if (e.key !== "Escape") return;
+    var topModal = isModalShown(el.playerModal) ? el.playerModal
+      : isModalShown(el.categoryModal) ? el.categoryModal : null;
+    if (topModal) {
+      setTimeout(function () {
+        var m = isModalShown(el.playerModal) ? el.playerModal : el.categoryModal;
+        if (isModalShown(m)) forceCloseModal(m);
+      }, 350);
+      return;
+    }
+    if (el.window.classList.contains("open")) closeBot();
   });
 
   el.form.addEventListener("submit", function (e) {
@@ -2898,6 +3024,19 @@
 
   if (el.playerModal) el.playerModal.addEventListener("hidden.bs.modal", function () {
     if (el.playerFrame) el.playerFrame.src = "about:blank";
+    cleanupStuckBackdrop();
+  });
+  if (el.categoryModal) el.categoryModal.addEventListener("hidden.bs.modal", function () {
+    cleanupStuckBackdrop();
+  });
+  /* Fallback do botão X: se o Bootstrap não fechar em 350 ms, fecha
+     manualmente (remove .show, backdrop preso e modal-open do body). */
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-bs-dismiss="modal"]') : null;
+    if (!btn) return;
+    var modalEl = btn.closest(".modal");
+    if (!modalEl) return;
+    setTimeout(function () { if (isModalShown(modalEl)) forceCloseModal(modalEl); }, 350);
   });
 
   /* ---------- carregamento ---------- */
@@ -2908,7 +3047,7 @@
       .then(function (data) { brain = data; })
       .catch(function () {
         if (DJBOT_EMBEDDED) brain = DJBOT_EMBEDDED;
-        else console.warn("DJ Bot: não foi possível carregar dados/djbot.json nem a cópia embutida.");
+        else console.warn("DJ Bot: não foi possível carregar djbot.json nem a cópia embutida.");
       });
   }
 
