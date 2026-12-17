@@ -36,7 +36,7 @@
   <!-- Fontes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Conexões antecipadas -->
   <link rel="preconnect" href="https://i.ytimg.com">
@@ -3053,6 +3053,168 @@ document.getElementById('currentYear').textContent =
 
 renderNews(news);
 
+</script>
+
+
+<style>
+    /* ===== REBRANDING CHAMA DJ ===== */
+    :root{
+      --chama-bg:#0d0d10; --chama-bg2:#121218; --chama-surface:#17171f;
+      --chama-surface2:#1e1e28; --chama-border:rgba(255,255,255,.09);
+      --chama-text:#f2f2f5; --chama-muted:#a7a7b3;
+      --chama-ouro:#ffb300; --chama-laranja:#ff6a00; --chama-vermelho:#ff3d00;
+      --chama-grad:linear-gradient(120deg,var(--chama-ouro),var(--chama-laranja) 55%,var(--chama-vermelho));
+      --chama-prata:linear-gradient(180deg,#ffffff 0%,#d7dbe2 45%,#9aa3b2 70%,#e8ecf2 100%);
+      --chama-glow:0 10px 34px rgba(255,106,0,.28);
+    }
+    body{background:var(--chama-bg)!important;color:var(--chama-text)!important;
+      font-family:'Inter',sans-serif!important}
+    h1,h2,h3,h4,h5,.display-font,.section-title,.brand-name{
+      font-family:'Archivo','Inter',sans-serif!important}
+    ::selection{background:var(--chama-laranja);color:#fff}
+    :focus-visible{outline:2px solid var(--chama-laranja)!important;outline-offset:2px}
+    .chama-brasas{position:absolute;inset:0;width:100%;height:100%;
+      pointer-events:none;z-index:1}
+
+    .main-header{background:rgba(13,13,16,.92)!important;backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--chama-border);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+    .brand-name{color:#fff!important}
+    .brand-name span{color:var(--chama-laranja)!important}
+    .brand-logo{filter:drop-shadow(0 0 10px rgba(255,106,0,.45))}
+    .navbar .nav-link{color:rgba(255,255,255,.78)!important}
+    .navbar .nav-link:hover{color:var(--chama-ouro)!important}
+    .btn-play{background:var(--chama-grad)!important;color:#fff!important;border:0}
+    .btn-play:hover{box-shadow:var(--chama-glow)!important}
+    .hero-section{background:var(--chama-bg)!important}
+    .hero-background{background-image:
+      linear-gradient(90deg,rgba(13,13,16,.96) 0%,rgba(13,13,16,.82) 47%,rgba(13,13,16,.28) 100%),
+      url('https://portaldigoejackie.github.io/digo-jackie-play-review.jpg')!important}
+    .hero-content{z-index:2}
+    .hero-tag{background:rgba(255,106,0,.14)!important;border:1px solid rgba(255,140,40,.45)!important;
+      color:#ffb37a!important}
+    .hero-content h1{color:#fff;font-weight:900}
+    .hero-content h1 span{background:var(--chama-grad);-webkit-background-clip:text;
+      background-clip:text;color:transparent!important}
+    .btn-hero-primary{background:var(--chama-grad)!important;color:#fff!important;border:0}
+    .btn-hero-primary:hover{box-shadow:var(--chama-glow)}
+    .btn-hero-outline{border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
+    .btn-hero-outline:hover{border-color:var(--chama-laranja)!important;
+      background:rgba(255,106,0,.12)!important}
+
+    .dj-main{background:var(--chama-bg)!important;color:var(--chama-text)!important}
+    .dj-main .section-eyebrow{color:#ffb37a!important;background:rgba(255,106,0,.12)!important;
+      border:1px solid rgba(255,140,40,.4)!important}
+    .dj-main .section-title{color:#fff!important;font-weight:800}
+    .dj-main .section-description{color:var(--chama-muted)!important}
+    .dj-main .live-section,.dj-main .news-section{background:var(--chama-bg)!important}
+    .dj-main .curiosity-section{background:linear-gradient(180deg,var(--chama-bg),var(--chama-bg2))!important}
+    .dj-main .live-card{background:linear-gradient(145deg,#1a140f,#141419 55%,#101014)!important;
+      border:1px solid rgba(255,140,40,.28);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+    .dj-main .live-card:after{background:var(--chama-grad)!important}
+    .dj-main .live-screen{background:#000!important}
+    .dj-main .live-play-icon{background:var(--chama-grad)!important;color:#fff!important}
+    .dj-main .live-label{color:#ffb37a!important;background:rgba(255,106,0,.14)!important;
+      border-color:rgba(255,140,40,.45)!important}
+    .dj-main .live-label-dot{background:var(--chama-laranja)!important}
+    .dj-main .live-schedule{background:rgba(255,255,255,.05)!important;
+      border-color:var(--chama-border)!important}
+    .dj-main .live-schedule-item{color:#e8e8ee!important}
+    .dj-main .live-schedule-item i,.dj-main .live-status i,.dj-main .live-footnote i,
+    .dj-main .live-screen-label i{color:var(--chama-ouro)!important}
+    .dj-main .countdown-caption{color:#b9b9c4!important}
+    .dj-main .live-status,.dj-main .live-footnote{color:#a7a7b3!important}
+    .dj-main .btn-live{background:var(--chama-grad)!important;color:#fff!important}
+    .dj-main .btn-live:hover{box-shadow:var(--chama-glow)}
+    .dj-main .news-toolbar{background:var(--chama-surface)!important;
+      border:1px solid var(--chama-border)}
+    .dj-main .filter-btn{background:var(--chama-surface2)!important;
+      border:1px solid var(--chama-border)!important;color:#c9c9d4!important}
+    .dj-main .filter-btn:hover,.dj-main .filter-btn.active{
+      background:var(--chama-grad)!important;border-color:transparent!important;color:#fff!important;
+      box-shadow:0 6px 18px rgba(255,106,0,.3)}
+    .dj-main .search-box input{background:var(--chama-surface2)!important;
+      border:1px solid var(--chama-border)!important;color:#fff!important}
+    .dj-main .search-box input::placeholder{color:#8b8b98}
+    .dj-main .search-box input:focus{border-color:var(--chama-laranja)!important;
+      box-shadow:0 0 0 4px rgba(255,106,0,.16)!important}
+    .dj-main .search-box i{color:#8b8b98!important}
+    .dj-main .news-card{background:var(--chama-surface)!important;
+      border:1px solid var(--chama-border)!important}
+    .dj-main .news-card:before{background:var(--chama-grad)!important}
+    .dj-main .news-card:hover{border-color:rgba(255,140,40,.55)!important;
+      box-shadow:0 18px 44px rgba(255,106,0,.18)}
+    .dj-main .news-image-wrap{background:#1c1c24!important}
+    .dj-main .news-category{background:var(--chama-grad)!important;color:#fff!important}
+    .dj-main .news-category.history{background:linear-gradient(120deg,#b66a2c,#8a4d16)!important}
+    .dj-main .news-category.science{background:linear-gradient(120deg,#ff8a00,#e65100)!important}
+    .dj-main .news-category.entertainment{background:linear-gradient(120deg,#ff5722,#c62828)!important}
+    .dj-main .news-category.curiosities{background:linear-gradient(120deg,#ffb300,#f57c00)!important}
+    .dj-main .news-meta{color:#8f8f9c!important}
+    .dj-main .news-title{color:#fff!important}
+    .dj-main .news-description{color:var(--chama-muted)!important}
+    .dj-main .news-read{border-top:1px solid var(--chama-border)!important;color:#ff8a3d!important}
+    .dj-main .no-results{background:var(--chama-surface)!important;color:var(--chama-muted)!important}
+    .dj-main .no-results h3{color:#fff!important}
+    .dj-main .curiosity-banner{background:linear-gradient(120deg,#1c130b,#17171f 60%)!important;
+      border:1px solid rgba(255,140,40,.35)}
+    .dj-main .curiosity-icon{color:var(--chama-ouro)!important}
+    .play-promo-section{background:var(--chama-bg2)!important}
+    .dj-main .play-promo{background:linear-gradient(120deg,#1c130b,#17171f 60%)!important;
+      border:1px solid rgba(255,140,40,.35)}
+    .dj-main .play-promo .section-title{color:#fff!important}
+    .dj-main .play-promo .section-description{color:var(--chama-muted)!important}
+    .main-footer{background:#0a0a0d!important;border-top:1px solid var(--chama-border)}
+    .footer-description,.footer-links a{color:#a7a7b3!important}
+    .footer-links a:hover{color:var(--chama-ouro)!important}
+    .social-links a{background:rgba(255,255,255,.07)!important;color:#fff!important}
+    .social-links a:hover{background:var(--chama-grad)!important}
+    .contact-section{background:linear-gradient(145deg,#17130f,#121218)!important;
+      border:1px solid rgba(255,140,40,.3)!important}
+    .contact-heading .section-eyebrow{color:#ffb37a!important}
+    .contact-heading p{color:#b9b9c4!important}
+    .contact-form label{color:#ececf1!important}
+    .contact-form .form-control{background:rgba(255,255,255,.06)!important;
+      border:1px solid rgba(255,255,255,.16)!important;color:#fff!important}
+    .contact-form .form-control::placeholder{color:#8b8b98!important}
+    .contact-form .form-control:focus{border-color:var(--chama-laranja)!important;
+      box-shadow:0 0 0 4px rgba(255,106,0,.16)!important}
+    .contact-counter,.contact-help{color:#9a9aa7!important}
+    .contact-submit{background:var(--chama-grad)!important;color:#fff!important}
+    .contact-submit:hover:not(:disabled){box-shadow:var(--chama-glow)}
+    .modal-content{background:var(--chama-surface)!important;color:var(--chama-text)!important;
+      border:1px solid var(--chama-border)}
+    .modal-header,.modal-footer{border-color:var(--chama-border)!important}
+    .btn-close{filter:invert(1) grayscale(1)}
+</style>
+
+<script>
+/* Brasas Chama DJ — canvas leve, respeita prefers-reduced-motion */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var hero=document.querySelector('.hero-section,.hero');
+  if(!hero)return;
+  var c=document.createElement('canvas');c.className='chama-brasas';
+  c.setAttribute('aria-hidden','true');hero.appendChild(c);
+  var ctx=c.getContext('2d'),W,H,parts=[];
+  function resize(){W=c.width=hero.clientWidth;H=c.height=hero.clientHeight;}
+  resize();window.addEventListener('resize',resize);
+  var N=Math.min(46,Math.max(18,Math.floor(hero.clientWidth/28)));
+  for(var i=0;i<N;i++)parts.push(spawn(true));
+  function spawn(any){return{x:Math.random()*W,y:any?Math.random()*H:H+6,
+    r:.8+Math.random()*2.1,s:.25+Math.random()*.75,drift:(Math.random()-.5)*.35,
+    a:.25+Math.random()*.6,hue:22+Math.random()*22};}
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){var p=parts[i];
+      p.y-=p.s;p.x+=p.drift+Math.sin(p.y/38)*.18;
+      if(p.y<-8)parts[i]=spawn(false);
+      var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      g.addColorStop(0,'hsla('+p.hue+',100%,62%,'+p.a+')');
+      g.addColorStop(1,'hsla('+p.hue+',100%,50%,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r*4,0,7);ctx.fill();}
+    requestAnimationFrame(tick);
+  })();
+})();
 </script>
 
 </body>
