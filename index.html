@@ -1698,96 +1698,36 @@
 }
 </style>
 
-<!-- TRANSMISSÃO AO VIVO -->
-<!-- Transmissão ao vivo -->
+<!-- ARTIGO EM DESTAQUE -->
 <section class="section-block live-section" id="live">
   <div class="container">
     <div class="section-heading">
-      <span class="section-eyebrow">
-        <i class="bi bi-broadcast"></i>
-        Nossa programação
-      </span>
-      <h2 class="section-title">Confira nossa última transmissão!</h2>
-      <p class="section-description">
-        Assista à gravação da nossa última live e descubra
-        mais um mistério com a gente.
-      </p>
+      <span class="section-eyebrow"><i class="bi bi-journal-richtext"></i> Artigo em destaque</span>
+      <h2 class="section-title">Leitura nova no portal!</h2>
+      <p class="section-description">Cinema, tecnologia e uma pergunta que continua atual mais de 25 anos depois.</p>
     </div>
-
     <div class="live-card">
       <div class="row g-0 align-items-stretch">
         <div class="col-lg-6 live-visual-column">
-          <div class="live-screen" id="liveScreen">
-            <img
-              id="liveThumbnail"
-              src="https://i.ytimg.com/vi/hZlWIHPu8Mw/maxresdefault.jpg"
-              alt="Thumbnail da transmissão ao vivo"
-            >
+          <a class="live-screen d-block" href="matrix-imersao-digital.html" aria-label="Ler o artigo Matrix: o filme que antecipou a nossa imersão no mundo digital">
+            <img src="https://www.slashfilm.com/img/gallery/10-most-influential-sci-fi-movies-of-all-time-ranked/the-matrix-1779826902.jpg" alt="Cena de Matrix (1999): Neo refletido nos óculos de Morpheus, entre a pílula vermelha e a azul" loading="lazy">
             <div class="live-screen-overlay"></div>
-            <button class="live-screen-button" id="playLiveButton" type="button" aria-label="Reproduzir transmissão">
-              <span class="live-play-icon"><i class="bi bi-play-fill"></i></span>
-            </button>
-            <span class="live-screen-label">
-              <i class="bi bi-broadcast"></i>
-              Digo&Jackie — Transmissão
-            </span>
-            <iframe
-              id="livePlayer"
-              class="live-player"
-              title="Transmissão ao vivo"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-          </div>
+            <span class="live-screen-label"><i class="bi bi-film"></i> Matrix (1999) — Warner Bros. / divulgação</span>
+          </a>
         </div>
-
         <div class="col-lg-6">
           <div class="live-info">
-            <span class="live-label" id="liveBadge">
-              <span class="live-label-dot"></span>
-              TRANSMISSÃO REALIZADA
-            </span>
-
-            <h2 class="live-title" id="liveTitle">
-              PTERODÁCTILOS SOBREVOANDO MÉXICO???
-            </h2>
-
-            <p class="live-description">
-              Uma criatura de aparência pré-histórica cruzando o céu do México,
-              vídeos de câmeras de segurança e relatos que intrigam a internet.
-              Assista à gravação e tire suas conclusões com a gente.
-            </p>
-
+            <span class="live-label"><span class="live-label-dot"></span> CINEMA &amp; TECNOLOGIA</span>
+            <h2 class="live-title">Matrix: o filme que antecipou a nossa imersão no mundo digital</h2>
+            <p class="live-description">Não estamos presos em cápsulas conectadas a computadores. Mas trabalhamos, socializamos e nos divertimos cada vez mais dentro de telas, algoritmos e inteligências artificiais. E se a Matrix já estivesse entre nós?</p>
             <div class="live-schedule">
-              <div class="live-schedule-item">
-                <i class="bi bi-calendar-event"></i>
-                <span>Segunda-feira, 30 de novembro de 2026</span>
-              </div>
-              <div class="live-schedule-item">
-                <i class="bi bi-clock"></i>
-                <span>21h34 — Brasília</span>
-              </div>
+              <div class="live-schedule-item"><i class="bi bi-person-fill"></i><span>Por Rodrigo Pontes</span></div>
+              <div class="live-schedule-item"><i class="bi bi-clock"></i><span>Leitura de 9 min</span></div>
             </div>
-<div class="live-status" id="liveStatus">
-              <i class="bi bi-info-circle"></i>
-              Transmissão encerrada. Assista à gravação completa no portal ou no YouTube.
-            </div>
-
             <div class="live-actions">
-              <button class="btn-live" id="watchOnSite" type="button">
-                <i class="bi bi-play-circle-fill"></i>
-                Assistir no portal
-              </button>
-              <a href="https://www.youtube.com/watch?v=hZlWIHPu8Mw" target="_blank" rel="noopener noreferrer" class="btn-live-secondary">
-                <i class="bi bi-youtube"></i>
-                YouTube
-              </a>
+              <a class="btn-live" href="matrix-imersao-digital.html"><i class="bi bi-book-half"></i> Ler mais</a>
             </div>
-
-            <div class="live-footnote">
-              <i class="bi bi-bell-fill"></i>
-              Ative o lembrete e não perca a próxima transmissão.
-            </div>
+            <div class="live-footnote"><i class="bi bi-stars"></i> Publicado em 27 de dezembro de 2026 no Portal Digo&amp;Jackie.</div>
           </div>
         </div>
       </div>
@@ -2334,8 +2274,8 @@ function startLivePlayer() {
 
 }
 
-playLiveButton.addEventListener('click', startLivePlayer);
-watchOnSite.addEventListener('click', startLivePlayer);
+if (playLiveButton) playLiveButton.addEventListener('click', startLivePlayer);
+if (watchOnSite) watchOnSite.addEventListener('click', startLivePlayer);
 
 
 /* ==========================================
