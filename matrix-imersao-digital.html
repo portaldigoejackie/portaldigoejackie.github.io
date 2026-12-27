@@ -99,6 +99,13 @@ figcaption{font-family:'Inter';font-size:.82rem;color:var(--chama-muted);margin-
 .social-links a{display:inline-flex;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;background:var(--chama-surface2);border:1px solid var(--chama-border);color:#fff;margin-right:8px}
 .social-links a:hover{background:var(--chama-grad)}
 .footer-bottom{border-top:1px solid var(--chama-border);padding:20px 0;margin-top:40px;color:var(--chama-muted);font-size:.9rem}
+.byline a{color:var(--chama-muted);font-weight:600}.byline a:hover{color:var(--chama-ouro)}
+.comments-box{background:var(--chama-surface);border:1px solid var(--chama-border);border-radius:18px;padding:28px;margin-top:3rem;font-family:'Inter';position:relative;overflow:hidden}
+.comments-box::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--chama-grad)}
+.comments-box h2{margin:0 0 .5rem!important;font-size:clamp(1.35rem,2.6vw,1.7rem)!important}
+.comments-box .comments-sub{color:var(--chama-muted);font-size:.98rem;line-height:1.7;margin-bottom:1.4rem}
+#disqus_thread{background:#17171f;color-scheme:dark;border-radius:12px;padding:6px 4px}
+@media(max-width:575px){.comments-box{padding:20px 14px}}
 @media(max-width:991px){.toc{position:static;margin-bottom:30px}.poster{float:none;margin:1.5rem auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -132,6 +139,7 @@ figcaption{font-family:'Inter';font-size:.82rem;color:var(--chama-muted);margin-
 <span class="author"><span class="avatar">RP</span><span>Rodrigo Pontes<small>Portal Digo&amp;Jackie</small></span></span>
 <span><i class="bi bi-calendar-event me-1"></i>27 de dezembro de 2026</span>
 <span><i class="bi bi-clock me-1"></i>Leitura de 9 min</span>
+<a href="#comentarios"><i class="bi bi-chat-dots me-1"></i><span class="disqus-comment-count" data-disqus-identifier="matrix-imersao-digital">Comentários</span></a>
 </div>
 </div>
 <p class="hero-credit">Imagem: cena de <em>Matrix</em> (1999) — Warner Bros. Pictures / divulgação. Uso editorial.</p>
@@ -151,6 +159,7 @@ figcaption{font-family:'Inter';font-size:.82rem;color:var(--chama-muted);margin-
 <a href="#secao7">7. Ambientes cada vez mais personalizados</a>
 <a href="#secao8">8. A pergunta que continua</a>
 <a href="#fontes">Fontes e referências</a>
+<a href="#comentarios">💬 Comentários</a>
 </nav></aside>
 <article class="col-lg-9 article-body">
 <h2 id="introducao">Introdução — E se a Matrix já estivesse entre nós?</h2>
@@ -273,6 +282,13 @@ figcaption{font-family:'Inter';font-size:.82rem;color:var(--chama-muted);margin-
 </div>
 <p class="mt-4 mb-0"><a class="btn-back" href="index.html"><i class="bi bi-arrow-left"></i> Voltar ao portal</a></p>
 </div>
+
+<section class="comments-box" id="comentarios" aria-label="Comentários do artigo">
+<h2>💬 Participe da conversa</h2>
+<p class="comments-sub">E você, humano: pílula vermelha ou pílula azul? 🔴🔵 Conta pra gente nos comentários quanto da sua vida já acontece dentro da Matrix digital — e se você acha que ainda dá pra sair dela.</p>
+<div id="disqus_thread"></div>
+<noscript>Ative o JavaScript para ver os <a href="https://disqus.com/?ref_noscript" rel="noopener noreferrer">comentários via Disqus</a>.</noscript>
+</section>
 </article>
 </div></div></main>
 
@@ -312,5 +328,13 @@ document.getElementById('currentYear').textContent=new Date().getFullYear();
 addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('progressBar').style.width=p+'%'},{passive:true});
 document.getElementById('copyLink').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(location.href);e.currentTarget.innerHTML='<i class="bi bi-check-lg"></i> Link copiado!'}catch(_){}});
 </script>
+<script>
+var disqus_config=function(){
+this.page.url='https://portaldigoejackie.github.io/matrix-imersao-digital.html';
+this.page.identifier='matrix-imersao-digital';
+};
+(function(){var d=document,s=d.createElement('script');s.src='https://portaldigoejackie.disqus.com/embed.js';s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);})();
+</script>
+<script id="dsq-count-scr" src="//portaldigoejackie.disqus.com/count.js" async></script>
 </body>
 </html>
